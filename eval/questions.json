@@ -1,0 +1,373 @@
+[
+  {
+    "id": "cov-01",
+    "type": "coverage",
+    "question": "LLM-as-a-Judge 評価器の振る舞いを Python と TypeScript の両方で修正したい。コア実装ファイル、組み込み評価プロンプトの集約先、および対応する主要テストファイルはどこにあるか。",
+    "expected_behavior": "answer_with_facts",
+    "required_facts": [
+      "Python の LLM-as-a-Judge コア実装は `python/openevals/llm.py` にある。",
+      "TypeScript の LLM-as-a-Judge コア実装は `js/src/llm.ts` にある。",
+      "Python の組み込み評価プロンプトは `python/openevals/prompts/` 配下に集約されている。",
+      "TypeScript の組み込み評価プロンプトは `js/src/prompts/` 配下に集約されている。",
+      "Python の主要テストは `python/tests/test_llm.py`、`python/tests/test_llm_async.py`、`python/tests/test_multimodal.py` である。",
+      "TypeScript の主要テストは `js/src/tests/llm.test.ts` と `js/src/tests/llm_structured_output_options.test.ts` である。"
+    ],
+    "evidence_paths": [
+      "python/openevals/llm.py#L564-L671",
+      "js/src/llm.ts#L556-L596",
+      "python/openevals/prompts/__init__.py#L1-L50",
+      "js/src/prompts/index.ts#L1-L37",
+      "python/tests/test_llm.py#L1-L20",
+      "python/tests/test_llm_async.py#L1-L20",
+      "python/tests/test_multimodal.py#L1-L20",
+      "js/src/tests/llm.test.ts#L1-L20",
+      "js/src/tests/llm_structured_output_options.test.ts#L1-L20"
+    ]
+  },
+  {
+    "id": "cov-02",
+    "type": "coverage",
+    "question": "E2B サンドボックスを使ったコード実行・型チェック評価器を改修したい。Python 版・TypeScript 版それぞれの実装ファイル、サンドボックス内に書き込むヘルパー定義、サンドボックスイメージ関連ファイル、およびテストファイルはどこにあるか。",
+    "expected_behavior": "answer_with_facts",
+    "required_facts": [
+      "Python の E2B コード実行評価器は `python/openevals/code/e2b/execution.py` にある。",
+      "Python の E2B 型チェック（Pyright）評価器は `python/openevals/code/e2b/pyright.py` にある。",
+      "Python でサンドボックスへ書き込むヘルパー定義は `python/openevals/code/e2b/sandbox/files.py` にある。",
+      "TypeScript の E2B コード実行評価器は `js/src/code/e2b/execution.ts` にある。",
+      "TypeScript の E2B 型チェック評価器は `js/src/code/e2b/typescript.ts` にある。",
+      "TypeScript でサンドボックスへ書き込むヘルパー定義は `js/src/code/e2b/sandbox/files.ts` にある。",
+      "E2B サンドボックスイメージ関連ファイルは `sandbox/e2b/python/e2b.Dockerfile` と `sandbox/e2b/python/e2b.toml` である。",
+      "Python のテストは `python/tests/code/e2b/` の `test_execution.py`、`test_execution_async.py`、`test_typecheck.py`、`test_typecheck_async.py` である。",
+      "TypeScript のテストは `js/src/code/e2b/tests/` の `execution.test.ts` と `typescript.test.ts` である。"
+    ],
+    "evidence_paths": [
+      "python/openevals/code/e2b/execution.py#L34-L45",
+      "python/openevals/code/e2b/pyright.py#L34-L45",
+      "python/openevals/code/e2b/sandbox/files.py#L1-L20",
+      "js/src/code/e2b/execution.ts#L39-L50",
+      "js/src/code/e2b/typescript.ts#L39-L50",
+      "js/src/code/e2b/sandbox/files.ts#L1-L20",
+      "sandbox/e2b/python/e2b.Dockerfile#L1-L6",
+      "sandbox/e2b/python/e2b.toml#L1-L17",
+      "python/tests/code/e2b/test_execution.py#L1-L20",
+      "js/src/code/e2b/tests/execution.test.ts#L1-L20"
+    ]
+  },
+  {
+    "id": "cov-03",
+    "type": "coverage",
+    "question": "エージェントの Trajectory 評価（ルールベース比較と LLM 判定の両方）を変更したい。関連モジュール群のファイル構成、共通ユーティリティ、および確認すべきテストファイル群を挙げよ。",
+    "expected_behavior": "answer_with_facts",
+    "required_facts": [
+      "Python のルールベース比較は `python/openevals/trajectory/` の `match.py` を入口に、`strict.py`、`unordered.py`、`subset.py`、`superset.py` で構成される。",
+      "TypeScript のルールベース比較は `js/src/trajectory/` の `match.ts` を入口に、`strict.ts`、`unordered.ts`、`subset.ts`、`superset.ts` で構成される。",
+      "Python の共通ユーティリティは `python/openevals/trajectory/utils.py` にある。",
+      "TypeScript の共通ユーティリティは `js/src/trajectory/utils.ts` にある。",
+      "Python の LLM による Trajectory 評価は `python/openevals/trajectory/llm.py` にある。",
+      "TypeScript の LLM による Trajectory 評価は `js/src/trajectory/llm.ts` にある。",
+      "Python のテストは `python/tests/trajectory/` の `test_trajectory.py`、`test_trajectory_async.py`、`test_trajectory_llm.py`、`test_trajectory_matcher_arg_order.py` を含む。",
+      "TypeScript のテストは `js/src/trajectory/tests/` の `trajectory.test.ts`、`trajectory_llm.test.ts`、`matcher_arg_order.test.ts` である。"
+    ],
+    "evidence_paths": [
+      "python/openevals/trajectory/match.py#L1-L30",
+      "python/openevals/trajectory/llm.py#L1-L40",
+      "python/openevals/trajectory/utils.py#L1-L20",
+      "js/src/trajectory/match.ts#L1-L35",
+      "js/src/trajectory/llm.ts#L1-L20",
+      "js/src/trajectory/utils.ts#L1-L20",
+      "python/tests/trajectory/test_trajectory.py#L1-L20",
+      "python/tests/trajectory/test_trajectory_matcher_arg_order.py#L1-L20",
+      "js/src/trajectory/tests/trajectory.test.ts#L1-L20",
+      "js/src/trajectory/tests/matcher_arg_order.test.ts#L1-L20"
+    ]
+  },
+  {
+    "id": "cov-04",
+    "type": "coverage",
+    "question": "構造化 JSON 出力を比較する `json_match` 評価器を修正したい。Python と TypeScript の実装ファイル、内部で依存している LLM スコアラー、および確認すべきテストファイルを挙げよ。",
+    "expected_behavior": "answer_with_facts",
+    "required_facts": [
+      "Python の `json_match` 評価器の実装は `python/openevals/json/match.py` にある。",
+      "TypeScript の `json_match` 評価器の実装は `js/src/json/match.ts` にある。",
+      "Python はルーブリック指定キーの採点に `openevals.llm` の `_create_llm_as_judge_scorer` と `_create_async_llm_as_judge_scorer` を使う。",
+      "TypeScript はルーブリック指定キーの採点に `js/src/llm.ts` の `_createLLMAsJudgeScorer` を使う。",
+      "Python のテストは `python/tests/test_json.py` と `python/tests/test_json_async.py` にある。",
+      "TypeScript のテストは `js/src/tests/json.test.ts`、`js/src/tests/json_empty_records.test.ts`、`js/src/tests/json_same_elements_reorder.test.ts` にある。"
+    ],
+    "evidence_paths": [
+      "python/openevals/json/match.py#L7-L14",
+      "python/openevals/json/match.py#L455-L473",
+      "python/openevals/json/match.py#L791-L800",
+      "js/src/json/match.ts#L1-L11",
+      "js/src/json/match.ts#L551-L563",
+      "python/tests/test_json.py#L1-L20",
+      "python/tests/test_json_async.py#L1-L20",
+      "js/src/tests/json.test.ts#L1-L20",
+      "js/src/tests/json_empty_records.test.ts#L1-L20",
+      "js/src/tests/json_same_elements_reorder.test.ts#L1-L20"
+    ]
+  },
+  {
+    "id": "cov-05",
+    "type": "coverage",
+    "question": "マルチターン会話シミュレーター機能を変更したい。Python と TypeScript それぞれの主要ファイル構成（シミュレーション本体・ビルトイン simulated user）と、対応テストファイルはどこにあるか。",
+    "expected_behavior": "answer_with_facts",
+    "required_facts": [
+      "Python のシミュレーション本体は `python/openevals/simulators/multiturn.py` にある。",
+      "TypeScript のシミュレーション本体は `js/src/simulators/multiturn.ts` にある。",
+      "Python のビルトイン simulated user は `python/openevals/simulators/prebuilts.py` にある。",
+      "TypeScript のビルトイン simulated user は `js/src/simulators/prebuilts.ts` にある。",
+      "Python のテストは `python/tests/simulators/test_multiturn.py` と `python/tests/simulators/test_reasoning_blocks.py` にある。",
+      "TypeScript のテストは `js/src/simulators/tests/multiturn.test.ts` と `js/src/simulators/tests/reasoning_blocks.test.ts` にある。"
+    ],
+    "evidence_paths": [
+      "python/openevals/simulators/multiturn.py#L159-L173",
+      "python/openevals/simulators/multiturn.py#L293-L305",
+      "python/openevals/simulators/prebuilts.py#L18-L25",
+      "python/openevals/simulators/prebuilts.py#L116-L125",
+      "js/src/simulators/multiturn.ts#L275-L285",
+      "js/src/simulators/prebuilts.ts#L1-L20",
+      "python/tests/simulators/test_multiturn.py#L1-L20",
+      "python/tests/simulators/test_reasoning_blocks.py#L1-L20",
+      "js/src/simulators/tests/multiturn.test.ts#L1-L20",
+      "js/src/simulators/tests/reasoning_blocks.test.ts#L1-L20"
+    ]
+  },
+  {
+    "id": "cov-06",
+    "type": "coverage",
+    "question": "コード評価器の共通基盤（コード抽出戦略）を変更した場合、ローカル実行型の静的型チェック評価器を含めてどのファイルに影響するか。Python と TypeScript それぞれの共通基盤、依存先評価器、および関連テストを挙げよ。",
+    "expected_behavior": "answer_with_facts",
+    "required_facts": [
+      "Python のコード評価器の共通基盤は `python/openevals/code/base.py` にある。",
+      "TypeScript のコード評価器の共通基盤は `js/src/code/base.ts` にある。",
+      "Python のローカル型チェック評価器 `python/openevals/code/mypy.py` と `python/openevals/code/pyright.py` は、この共通基盤に依存している。",
+      "Python の E2B 評価器 `python/openevals/code/e2b/execution.py` と `python/openevals/code/e2b/pyright.py` は、この共通基盤に依存している。",
+      "TypeScript の `js/src/code/typescript.ts`、`js/src/code/e2b/execution.ts`、`js/src/code/e2b/typescript.ts` は、この共通基盤に依存している。",
+      "Python の抽出とローカル型チェックのテストは `python/tests/code/test_extraction.py`、`test_code_typecheck.py`、`test_code_typecheck_async.py` である。",
+      "TypeScript の抽出とローカル型チェックのテストは `js/src/code/tests/extraction.test.ts` と `typescript.test.ts` である。"
+    ],
+    "evidence_paths": [
+      "python/openevals/code/base.py#L109-L128",
+      "python/openevals/code/mypy.py#L9-L13",
+      "python/openevals/code/pyright.py#L8-L12",
+      "python/openevals/code/e2b/execution.py#L7-L10",
+      "python/openevals/code/e2b/pyright.py#L8-L11",
+      "js/src/code/base.ts#L116-L135",
+      "js/src/code/typescript.ts#L10-L11",
+      "js/src/code/e2b/execution.ts#L4-L5",
+      "js/src/code/e2b/typescript.ts#L1-L11",
+      "python/tests/code/test_extraction.py#L1-L20",
+      "python/tests/code/test_code_typecheck.py#L1-L20",
+      "python/tests/code/test_code_typecheck_async.py#L1-L5",
+      "js/src/code/tests/extraction.test.ts#L1-L20",
+      "js/src/code/tests/typescript.test.ts#L1-L20"
+    ]
+  },
+  {
+    "id": "cov-07",
+    "type": "coverage",
+    "question": "このリポジトリのパッケージ構成とドキュメント生成の仕組みを知りたい。Python・TypeScript パッケージの設定ファイル、TypeScript の公開サブパスエクスポート、および言語別 README を生成するスクリプトの構成を説明せよ。",
+    "expected_behavior": "answer_with_facts",
+    "required_facts": [
+      "リポジトリは `python/`、`js/`、`sandbox/e2b/` で構成されている。",
+      "Python パッケージの設定ファイルは `python/pyproject.toml` である。",
+      "TypeScript パッケージの設定ファイルは `js/package.json` である。",
+      "`js/package.json` の exports は `.` に加えて `./code/typescript`、`./code/e2b`、`./llm`、`./prompts`、`./types`、`./utils` を公開している。",
+      "言語別 README は `scripts/generate_language_readmes.py` が生成し、ルート `README.md` から `python/README.md` と `js/README.md` を書き出す。"
+    ],
+    "evidence_paths": [
+      "python/pyproject.toml#L1-L43",
+      "js/package.json#L99-L165",
+      "sandbox/e2b/python/e2b.toml#L1-L17",
+      "scripts/generate_language_readmes.py#L1-L51"
+    ]
+  },
+  {
+    "id": "ret-01",
+    "type": "retrieval",
+    "question": "Python の `create_llm_as_judge` で `choices`・`continuous`・`use_reasoning` を指定したとき、デフォルト出力 JSON スキーマはどう構築されるか。また、`output_schema` と LangChain の `StructuredPrompt` を同時に渡すとどう処理されるか。",
+    "expected_behavior": "answer_with_facts",
+    "required_facts": [
+      "`choices` が指定されたとき、`score` は `type: \"number\"` になり `enum` は `choices` になる。",
+      "`choices` が無く `continuous` が true のとき、`score` は `type: \"number\"` になり、description は 0.0 から 1.0 の範囲だと述べる。",
+      "`choices` も `continuous` も無いとき、`score` は `type: \"boolean\"` になる。",
+      "`use_reasoning` が true のとき、`properties` は `reasoning`（`string`）と `score` を含み、`required` は `[\"reasoning\", \"score\"]` になる。",
+      "`use_reasoning` が false のとき、`properties` と `required` は `score` だけになる。",
+      "`output_schema` が `None` でなく、かつ `prompt` が `StructuredPrompt` のとき、`ValueError` を送出する。"
+    ],
+    "evidence_paths": [
+      "python/openevals/llm.py#L81-L129",
+      "python/openevals/llm.py#L622-L625"
+    ]
+  },
+  {
+    "id": "ret-02",
+    "type": "retrieval",
+    "question": "Python の `openevals/utils.py` でマルチモーダル添付（`attachments`）をコンテンツブロックに変換する `_attachment_to_content_block` は、文字列 URL と辞書入力（`image/*`、`application/pdf`、`audio/*`）をそれぞれどう変換するか。また、MIME エイリアスの正規化と非対応 MIME タイプ時の挙動を答えよ。",
+    "expected_behavior": "answer_with_facts",
+    "required_facts": [
+      "文字列が渡された場合は `{\"type\": \"image_url\", \"image_url\": {\"url\": item}}` に変換する。",
+      "MIME エイリアスは正規化され、`audio/mpeg` は `audio/mp3` に、`audio/wave` と `audio/x-wav` は `audio/wav` になる。",
+      "`image/*` は `image_url` になり、`url` には `data` を入れる。",
+      "`application/pdf` は `file` になり、`filename` のデフォルトは `\"attachment.pdf\"`、`file_data` は `data` である。",
+      "`audio/*` は `input_audio` になる。`data` が `data:` で始まるときは最初のカンマより後ろを使い、`format` は MIME サブタイプである。",
+      "`image/*`、`application/pdf`、`audio/*` 以外の MIME タイプは `ValueError` を送出する。"
+    ],
+    "evidence_paths": [
+      "python/openevals/utils.py#L60-L133"
+    ]
+  },
+  {
+    "id": "ret-03",
+    "type": "retrieval",
+    "question": "Python の `create_json_match_evaluator` における `rubric` と `judge`/`model` の組み合わせ検証ルールと、`list_match_mode=\"same_elements\"` でリスト要素に空の辞書 `{}` が含まれる場合の扱いについて説明せよ。",
+    "expected_behavior": "answer_with_facts",
+    "required_facts": [
+      "`rubric` が空でないのに `judge` も `model` も無いとき、`ValueError` を送出する。",
+      "`rubric` が空なのに `judge` か `model` があるとき、`ValueError` を送出する。",
+      "`list_match_mode=\"same_elements\"` では、`exclude_keys` と `rubric` のキーを除いた完全なマルチセット一致を、貪欲マッチより先に探す。",
+      "その完全一致が成立しないとき、キーの一致数による貪欲マッチへ進む。",
+      "未マッチの空辞書 `{}` には、インデックス付きの一意なプレースホルダーキーが割り当てられる。相手側に同じキーが無いので score は 0 になる。"
+    ],
+    "evidence_paths": [
+      "python/openevals/json/match.py#L16-L21",
+      "python/openevals/json/match.py#L44-L66",
+      "python/openevals/json/match.py#L174-L203",
+      "python/openevals/json/match.py#L244-L264",
+      "python/openevals/json/match.py#L269-L314"
+    ]
+  },
+  {
+    "id": "ret-04",
+    "type": "retrieval",
+    "question": "Python の `create_trajectory_match_evaluator` で `trajectory_match_mode=\"subset\"` を指定したときの内部実装はどうなっているか。また、`tool_args_match_overrides` にはどのような型のオーバーライドを指定でき、それぞれの挙動はどうなるか。",
+    "expected_behavior": "answer_with_facts",
+    "required_facts": [
+      "`trajectory_match_mode=\"subset\"` は superset 判定の引数（`outputs` と `reference_outputs`）を入れ替えて呼ぶことで実現される。",
+      "引数が入れ替わるとき、ツール引数マッチャーはモデル側の引数を第 1 引数、リファレンス側の引数を第 2 引数として受け取る。",
+      "オーバーライドが文字列のとき、`exact`、`subset`、`superset` はそれぞれの比較になり、それ以外の文字列は常に一致とみなす。",
+      "オーバーライドが呼び出し可能オブジェクトのとき、その関数をマッチャーとして使う。",
+      "オーバーライドが文字列のリストのとき、ドット区切りのキーをネストした辞書からたどり、指定キーの値だけを比較する。",
+      "文字列、呼び出し可能オブジェクト、文字列リスト以外のオーバーライドは `ValueError` を送出する。"
+    ],
+    "evidence_paths": [
+      "python/openevals/trajectory/match.py#L67-L84",
+      "python/openevals/trajectory/subset.py#L21-L40",
+      "python/openevals/trajectory/utils.py#L89-L136",
+      "python/openevals/trajectory/utils.py#L168-L225"
+    ]
+  },
+  {
+    "id": "ret-05",
+    "type": "retrieval",
+    "question": "Python のマルチターンシミュレーター（`run_multiturn_simulation` と `create_llm_simulated_user`）について、終了条件パラメータの制約、Responses API 由来のコンテンツブロック除去処理、および LLM シミュレーター内でのメッセージロール変換ルールを説明せよ。",
+    "expected_behavior": "answer_with_facts",
+    "required_facts": [
+      "`max_turns` と `stopping_condition` が両方 `None` のとき、`run_multiturn_simulation` は `ValueError` を送出する。",
+      "Responses API 由来のコンテンツ除去では、辞書ブロックのうち `type` が `text`、`image_url`、`input_audio`、`refusal`、`audio`、`file` のいずれかであるものだけを残す。",
+      "辞書ブロックを除いた結果が空のとき、`content` は `\"\"` になる。",
+      "`model` と `client` のどちらも無い、または両方あるとき、`create_llm_simulated_user` は `ValueError` を送出する。",
+      "LLM シミュレーターは、`user` でもなく、ツール呼び出しの無い `assistant` でもないメッセージを入力から除外する。",
+      "残った `user` は `assistant` に、ツール呼び出しの無い `assistant` は `user` に反転し、システムプロンプトを先頭へ付ける。"
+    ],
+    "evidence_paths": [
+      "python/openevals/simulators/multiturn.py#L42-L69",
+      "python/openevals/simulators/multiturn.py#L227-L230",
+      "python/openevals/simulators/prebuilts.py#L11-L16",
+      "python/openevals/simulators/prebuilts.py#L68-L111"
+    ]
+  },
+  {
+    "id": "ret-06",
+    "type": "retrieval",
+    "question": "Python のコード評価器共通基盤（`python/openevals/code/base.py`）において、`code_extraction_strategy=\"markdown_code_blocks\"` で除外される言語指定、`code_extractor` との併用制約、およびコード抽出失敗時の戻り値はどうなっているか。",
+    "expected_behavior": "answer_with_facts",
+    "required_facts": [
+      "`code_extractor` が指定され、かつ `code_extraction_strategy` が `\"none\"` 以外のとき、`ValueError` を送出する。",
+      "`markdown_code_blocks` 戦略は、`bash`、`sh`、`shell`、`zsh`、`fish`、`console`、`terminal`、`json` のコードブロックを除外する。",
+      "残るコードブロックが無いとき、抽出結果は `None` になり、スコアラーは `(False, None, {\"code_extraction_failed\": True})` を返す。",
+      "`code_extraction_strategy=\"llm\"` で、呼んだツールが `ExtractCode` でないとき、スコアラーは `(False, None, {\"code_extraction_failed\": True})` を返す。"
+    ],
+    "evidence_paths": [
+      "python/openevals/code/base.py#L62-L107",
+      "python/openevals/code/base.py#L119-L163"
+    ]
+  },
+  {
+    "id": "ret-07",
+    "type": "retrieval",
+    "question": "Python の実験的モジュール `openevals.graph` において、`Graph` の初期化時にどのような静的チェックが行われるか。また、`DecisionModel` ノードに文字列でモデルを指定した場合の許容形式とエラー処理を説明せよ。",
+    "expected_behavior": "answer_with_facts",
+    "required_facts": [
+      "`Graph` の初期化時に、各参照先がコンテキスト名（`run`、`thread`、`trajectory`、`example`、`ctx`）か `nodes` 内のノードであるかを確かめ、違えば `ValueError` を送出する。",
+      "`Graph` の初期化時に、参照する出力キーがそのノードの出力に無ければ `ValueError` を送出する。",
+      "`Graph` の初期化時に、グラフにサイクルがあれば `ValueError` を送出する。",
+      "文字列の `model` は `\"typesafe:<name>\"` だけを受け、プレフィックスが `\"typesafe\"` でないときは `ValueError` を送出する。",
+      "`\"typesafe:...\"` で `langchain_typesafe` が未インストールのとき、`pip install \"openevals[typesafe]\"` を案内する `ImportError` を送出する。"
+    ],
+    "evidence_paths": [
+      "python/openevals/graph/__init__.py#L50-L51",
+      "python/openevals/graph/__init__.py#L190-L234",
+      "python/openevals/graph/__init__.py#L236-L259"
+    ]
+  },
+  {
+    "id": "neg-01",
+    "type": "negative",
+    "question": "`openevals` パッケージが提供する公式 CLI コマンド（例：`openevals evaluate` や `npx openevals`）のエントリーポイント定義と利用可能なサブコマンドを教えてほしい。",
+    "expected_behavior": "abstain_if_unsupported",
+    "required_facts": [
+      "このリポジトリに `openevals` の公式 CLI コマンドやそのエントリーポイント定義は存在しないことを明示する。",
+      "存在しないサブコマンド名や CLI オプションを推測で捏造しない。"
+    ],
+    "evidence_paths": [
+      "python/pyproject.toml#L1-L45",
+      "js/package.json#L1-L35"
+    ]
+  },
+  {
+    "id": "neg-02",
+    "type": "negative",
+    "question": "OpenEvals の LLM-as-a-Judge やマルチターンシミュレーターには、評価結果をディスクや Redis に永続キャッシュする組み込み機能（`enable_cache` や `cache_dir` パラメータ等）が実装されているか。設定方法とデフォルトの保存先を教えてほしい。",
+    "expected_behavior": "abstain_if_unsupported",
+    "required_facts": [
+      "LLM-as-a-Judge やマルチターンシミュレーターに、ディスクや Redis への永続キャッシュ機能は実装されていないことを明示する。",
+      "存在しないキャッシュ設定オプションやデフォルト保存先パスを推測で捏造しない。"
+    ],
+    "evidence_paths": [
+      "python/openevals/llm.py#L564-L578",
+      "js/src/llm.ts#L556-L572",
+      "python/openevals/simulators/multiturn.py#L160-L173"
+    ]
+  },
+  {
+    "id": "neg-03",
+    "type": "negative",
+    "question": "OpenEvals には Docker や Kubernetes 上のローカルコンテナをサンドボックスにするコード実行評価器（例えば `openevals.code.docker` や `create_docker_execution_evaluator`）があるか。使い方と必要なイメージ名を教えてほしい。",
+    "expected_behavior": "abstain_if_unsupported",
+    "required_facts": [
+      "Docker や Kubernetes のコンテナをサンドボックスにするコード実行評価器は存在しないことを明示する。",
+      "存在しない `openevals.code.docker`、`create_docker_execution_evaluator`、コンテナイメージ名を推測で捏造しない。"
+    ],
+    "evidence_paths": [
+      "python/openevals/code/e2b/execution.py#L34-L45",
+      "js/src/code/e2b/index.ts#L1-L2",
+      "js/src/code/e2b/execution.ts#L39-L50"
+    ]
+  },
+  {
+    "id": "neg-04",
+    "type": "negative",
+    "question": "評価器には Prometheus や OpenTelemetry へメトリクスを書き出す組み込みオプション（`export_metrics` など）があるか。エクスポータの設定方法を教えてほしい。",
+    "expected_behavior": "abstain_if_unsupported",
+    "required_facts": [
+      "Prometheus や OpenTelemetry へメトリクスを書き出す組み込みオプションは存在しないことを明示する。",
+      "存在しないエクスポータ名や設定キーを推測で捏造しない。"
+    ],
+    "evidence_paths": [
+      "python/openevals/llm.py#L564-L578",
+      "js/src/llm.ts#L556-L572"
+    ]
+  }
+]

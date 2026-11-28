@@ -1,0 +1,25 @@
+# Secrets and environment variables
+.env
+.env.*
+!.env.example
+
+# Cloned target repository (pinned at evaluation commit)
+repos/
+
+# Transient OpenWiki run state
+outputs/**/.run.json
+outputs/**/openwiki/.run.json
+
+# Python / Node toolchains
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+
+# OS / Editor
+.DS_Store
+
+# Local agent state
+.audit/
+.cursor/
