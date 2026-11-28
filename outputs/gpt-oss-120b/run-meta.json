@@ -1,0 +1,25 @@
+{
+  "slug": "gpt-oss-120b",
+  "provider": "openai-compatible",
+  "model_id": "gpt-oss-120b",
+  "source_commit": "561ba69faf70036b6ba37f967d26387c780a11e0",
+  "status": "failed",
+  "exit_code": 1,
+  "duration_sec": 47.55,
+  "started_at": "2026-11-22T05:11:27.654587+00:00",
+  "finished_at": "2026-11-22T05:12:14.242399+00:00",
+  "streaming": true,
+  "langchain_project": "openwiki-sakura-eval",
+  "markdown_stats": {
+    "count": 0,
+    "total_bytes": 0,
+    "total_chars": 0
+  },
+  "artifacts": [
+    "openwiki",
+    "AGENTS.md",
+    "run.log",
+    "telemetry.json",
+    "run-meta.json"
+  ]
+}

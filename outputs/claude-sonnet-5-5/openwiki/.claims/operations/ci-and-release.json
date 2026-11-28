@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:0360f1f6d2ee2eca166b0b9d159f1c9c09ed34ae1767212ef5391722c7cb4c8a",
+  "claims": [
+    {
+      "id": "claim_83e81faecaae46bd8b5a9d8b354fd9f8",
+      "statement": "Both build.yml and integration_tests.yml use a changed_files job (full-depth checkout, git diff against origin/main) to emit python_changed/js_changed outputs; on pull requests these gate the JS build and the integration test steps, while pushes to main and manual dispatches always run them.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/build.yml#L14-L45",
+          "version": "repo-lines-v1:sha256:4c9cd34913f02e98a69afce8de67b3193fa79e0d4e1911c98ee5bf3b64e8fafb:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4OTk5MTEwM2Y2YmE4ODhlM2RlNzY1MWM1YTMwNWM3N2U1NTQ3Njc3M2FiYTgzOTU5MWVjYzViZDBmMmFiMWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlMjc0MjI0ZTk4Mjg4MWQ5ODFiOGFkZGZkZGM5ODgwYjJmMWQwNzgwMzE1ZDcwZDVkNTE5MWM3NWY5NWE1YjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2YWFiZDI2MzMyMjA0MWU0ZGU4ZTljOWI0ZGI2MGFhZmNkODk2OTU3MmY4MWNiOTE5MjRkYjM4OWZjNDQyOTcifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/integration_tests.yml#L14-L40",
+          "version": "repo-lines-v1:sha256:bdeaca621fbb166bf6e9617eaf497c2d377bef66dc07d8ef277ff39796e461de:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzNjk4Y2NkZmY3ZWE4ZTAxYzM5OWFmYzUyOGZmOGE4ZjY0NDA2NTFkMTQ4ZWY3YmRkZDc5NzdiMjMxODMzNTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlMjc0MjI0ZTk4Mjg4MWQ5ODFiOGFkZGZkZGM5ODgwYjJmMWQwNzgwMzE1ZDcwZDVkNTE5MWM3NWY5NWE1YjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4NGJmNmFmNGM2MWU1ZmIzNzJlYzY5OWI4MmZmNmQ5MWRhZDBkMDk3Y2VkNjYxNGM2YzQ5NGUzZGQwNjdhNGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_37d7824f08c84c1ab2ae4c335e230895",
+      "statement": "The integration test steps are skipped for dependabot[bot]; on PRs they run only if the language's files changed or the PR has the 'release' label. Formatting checks (ruff format --check for Python, yarn format:check for JS) run unconditionally before the gated test step.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/integration_tests.yml#L140-L160",
+          "version": "repo-lines-v1:sha256:fdbdbc71f85d0ff569ab268a4a05eb395fe09b270dc520f4cc095e66854c982d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5Y2FiYTA2ZmIwYTZmYWE5ZWJkZjdjYTJjMjk1MTczN2YzNmMzZGFiMmQxMGNhNWNmN2YxZTJmYzIyZTBiZWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3YjU2NjBiZTI4ZTExN2Y1NTZlZDg0YTVjYmUyNTYyMGZkMjU0M2I2ZTgwZGEwMzBkYTllMWM2NWE4ZGJiOGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEwOGRhODdjNTdlMDY2YTM2MzQ1MGQ4OTA2YjEwYjZiMjhjYTViZWU5NTU4MGQ4ZjU2Y2UxMWQyM2Y1YmRiZTQifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/integration_tests.yml#L74-L95",
+          "version": "repo-lines-v1:sha256:63bc55edc6c93663d0259483d57fc836807a4dbd034a696fd0cf3a1550bcf1ed:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiODNhNGIyZjQxNzQ2ZGUzNGIyOWNiZWUzZGJhNjE1Yzc3N2U5MjIzNzc5Zjk5NzE1MmM4NmFkNmJiMGVlMjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlNDdhYmI0YTMyMGE3MTA2NzNlMDQzMDU1MTM3N2I0ZjI4M2MzYWZlNjM0YmNjZmM5ZGFjYTA1NjkwZTljYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkZTE2NDdjMGQxZjIxN2Q4Y2ZmNzZlODRlMDlkODQyMmQ2MzNjMDQ1ZTc3MjRjOWRjM2E3NTI3NmU4MTNhMWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_181ff07f73bb4270b92e883ace7489a9",
+      "statement": "The Python integration job runs on Python 3.13 via a matrix with UV_PYTHON overriding the python/.python-version pin of 3.11, and installs uv 0.6.2 itself; it has a 20-minute job timeout backstopping pytest-timeout (300s per test, signal method) configured in pyproject.toml. The JS job has a 15-minute timeout with vitest's per-test timeout of 120000 ms.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/integration_tests.yml#L42-L72",
+          "version": "repo-lines-v1:sha256:9e3f2cc8d9c80e905156ff3b52d875c0fdcd3a342635e977e28047a734e3e16c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3OTIwZTcwODI0YjViNTNhZmE1ZTc1ODAwNjE0ZjIxZGFmZjBlZjI3YTZmOTkxOWY5ZmFiODYxYTdjOTM4YjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiMzJiOTg3MjYzZGYyMTYzZTcyNmQ0OGI5MmY2Zjk2NTE0OGNiNmI2ZDI4MzE3OTE1MTRjOTM5ZjgzN2ExNDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjZjgwM2JkOGQxMzVkMWVlNTE4MzkwMzVhMTBkM2IyYjAxMjFlYTMzMjUzNWUzZDYwNGIwYzA1MjIxZDU3MzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3YzE1M2RhNGVkNTMzNDgwNjRjYTdmZTQ1NTcwZTMwMWY0ODRhMzQ3NmVkODc2ZmI3ODg2ZjQwODQ2MmQxYzUifQ"
+        },
+        {
+          "resource": "repo://js/vitest.config.ts",
+          "version": "repo-file-v1:sha256:9bf2d7a48074a3db296e7a1763a14db1a9e68785880b94903293d0be1ffe930a"
+        },
+        {
+          "resource": "repo://python/pyproject.toml#L46-L65",
+          "version": "repo-lines-v1:sha256:3923bec12188c1870e1168b34b80186dd0907f471acde533e50cd5a500693265:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2NzZlNjQxNDY1YTY1NTFlOWU5Y2ZmZDdmYWExZTZhNDJmOWI3MjQ4MDk4MTNjOTAzZDdlZGNiNTJmMzAwNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5OWNiNzllYzU2YTUxMTI3YzYxMjZhNTk1NzBlNDE1MzI4NjAyOGJmMDcyNzI4MWY3YzdmMTQ5MzJmNTM2MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4MTgzZWVlY2U1Y2E1YWIxY2JiNDE3YWQ2ZmZiY2MxODc4ODE4M2Q4Y2UwMjhkODBjMTliMDZiMWNhMTk5NDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0YjgzMjQwYmI3NTFkNDI5MGZlMzZiYTdhZjIzNzM2ZjQ5Nzg0NzhiZjgwZjA2YWEwNDg3ZWM1ZmM4OWM4ZTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2067914c1b704593b327fa691de13c6a",
+      "statement": "Integration tests run against real providers and LangSmith using repository secrets (LANGSMITH_*, OPENAI_*, GOOGLE_API_KEY, LANGSMITH_GATEWAY*), with LANGSMITH_GATEWAY_API_KEY falling back to OPENAI_API_KEY.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/integration_tests.yml#L146-L158",
+          "version": "repo-lines-v1:sha256:e83960fb3360013778ed720fb56f3cc0033595d268ffe34df484738546e9b59c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3NWM3MTYwYzg3ZjU1M2U3MDlmZGYzNTgwMjViZWM1MmY3NjkyZmYyZjI4OGQ5ZTUyNzM5M2JlYWYwZmY1ZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0Mzg1YjQxNjg3OWRmZTg1MDBjMjNiZTFmYjQxMGYyMTZhN2NlN2E0Y2UwZDI2MDYzODA0MzkzNjVhOTAzM2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5MjczODk5NDlmNDM5NzY3ZWE2ZmJjNTRkZGY3YTBlNTk3M2U3OTlhOGFiMjhjNzZkNTAxZTAwZTI4N2U0YTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5ZmNiYzVjYWU3YWU3ODA1OGRmNTIxOWJmMTVhN2ExZjg5OGI3ODM3ODc1MWY1N2Y1ODgwOWYwMDNiYmEyZjUifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/integration_tests.yml#L84-L104",
+          "version": "repo-lines-v1:sha256:a6a675ec2154516d9d02326c8a6e36f161a99096b786015961e5db3b7bf50177:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2OWU0ZjJmNGYwYmMyMTk3YzJmNDY5NTllNWI0Mzc0MGIxYWU0YWE1Nzc4NWUwYWY5ZWQ1ZDI2MjdiNjJkNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0ODQ0ZDZjYTI3YTkwM2I4ZWNlZGJmODE2ZmVhNzQxNTY2MzhlMmQ2MGE1MGQ4ODRmNDk1NWM5YjYxOGE3ODgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExNThhODZkMWM0Mzc2YzVmNWY4MjBjYmVjZDMyN2MyYzczZjE3NjQ5Njg0MWNlODdlOTllODUwM2M1ODYxNDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0NjdjOTZhYzY3NWY4NTM5YzQ1ZmE3Y2U5ZTdlMjE1MzNjNmZkMTcxOGQ4MTVkZmJkMDc4OTg2NGNhNzJmNmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4febca1d84de406581af41753eb6d9db",
+      "statement": "The build.yml workflow only builds the JS package (Node 22, yarn install --immutable, yarn build) and does not build Python.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/build.yml#L38-L59",
+          "version": "repo-lines-v1:sha256:9159a5555a6a454903e4aa3b67d0b08dec067ff9ece1924c70b9dd64fe7dd2f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiN2MzYWNmMTc4ZTc2ODdmZTdmNjczMjJjN2ExZTY2ZDg2YWUzMTc4ZTc4ZDg1MzFmYmQzYTRjZWVmZDc0YjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1OWRlOTk1M2EyMzU1ZjcwZjc4ZTg1MDBkYjVjY2NjZWNkMzY1OTYyNGE5ZWMzNzA2MzQzOWQ0NzhkZDlkNzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3N2U4NDBjNzliNWIxZjllNDZhZWE0MWU2NTJlZTAyODFiNGEyNzRkMjcyNTBjNzFlZWI5OTk0NTkwNzU1Y2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b87b6a7f55994bef9baf3a4b3d1fa458",
+      "statement": "The version is duplicated: JS keeps it in js/package.json and as __version__ in js/src/index.ts, while Python keeps it in python/pyproject.toml; the Python (0.2.5) and JS (0.2.3) versions are independent and currently differ.",
+      "evidence": [
+        {
+          "resource": "repo://js/package.json#L1-L5",
+          "version": "repo-lines-v1:sha256:6a66442015f3fc7e3f5406321aa13a3775ce45e8d8d4be1ba9bd1b215309bc1e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjU2ZDgzMDkwYzZmYjkzNDYzYWQ0ZjJmODVmOGNhNTU3NmY3ZTg1ZTEyMWQ5NThhNTM3MThlMjFkOWY3NmU2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTY5NTdhNGQzYmQ1OTIyYTc2NjU4NGY5ZTI4MjgyYzU1ZTNlNzgwMmZiMGVlZmMwMWMxODJmOWE5MDFlZjI5YSJ9"
+        },
+        {
+          "resource": "repo://js/src/index.ts#L21-L21",
+          "version": "repo-lines-v1:sha256:435ffd4409cf72bb8ef189de23909072635701ec040c37f0a690b7e2630b7e6f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDM1ZmZkNDQwOWNmNzJiYjhlZjE4OWRlMjM5MDkwNzI2MzU3MDFlYzA0MGMzN2YwYTY5MGI3ZTI2MzBiN2U2ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDM1ZmZkNDQwOWNmNzJiYjhlZjE4OWRlMjM5MDkwNzI2MzU3MDFlYzA0MGMzN2YwYTY5MGI3ZTI2MzBiN2U2ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzYwNjNhOTIyNDI4NjQ5MjZkYTcwNGZkOGNkODljZmUwNDM4OWUzOThhMDhhZGQ2MTY0MDYyZmZhYjQwODRmNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://python/pyproject.toml#L1-L5",
+          "version": "repo-lines-v1:sha256:e6858e803009aef89ec5592037156991aecadcf18ce859733aecb67e3a31cc27:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzAyYTgxYzM4MzZlZGVmMmQwYmExMWQyMzUzZmI2ZGFiYzc3NzE1MGE3Y2E4M2VhMGQ5ZTlhNzAzMTNmZWFiYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmVmODI1ZTIzOTg1NDI0M2YyMDk1MTc1NDAwMDI1ZjU4OTNhMDcxY2ZhZTM1OTUzODg0MWVhZmFjOTBlNmJiMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTk3NDI4ZGU1ZjNkZWU1Y2IwODcxOWI2YmE5NTExOWNlZWY0MzUzNjkyMjAxMWU5YmQ1MTU2NTQ5Y2U4NjI5MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b0d50bc1d6474170a6dca494ea48d029",
+      "statement": "js/scripts/bump-version.js updates package.json (explicit version or patch increment) and rewrites the strict MAJOR.MINOR.PATCH __version__ literal in src/index.ts; check-version.js fails if the two differ; check-npm-version.js fails unless the local version is strictly greater than the npm-published version (or the npm lookup errors).",
+      "evidence": [
+        {
+          "resource": "repo://js/scripts/bump-version.js",
+          "version": "repo-file-v1:sha256:007d88c4512ef1a9adec9664187288fe84bf098922e058a3a1e229a1db387121"
+        },
+        {
+          "resource": "repo://js/scripts/check-npm-version.js",
+          "version": "repo-file-v1:sha256:b96ddd188a02fab95e762a887ab802bd516112918ede7daf08889ee456df9810"
+        },
+        {
+          "resource": "repo://js/scripts/check-version.js",
+          "version": "repo-file-v1:sha256:9ce4ab2df7825c7b614962eeed808de427473741e6be8e060bb3a7e32dc3039b"
+        }
+      ]
+    },
+    {
+      "id": "claim_a75965b5954042cabf0ac9715d87248a",
+      "statement": "The Python release workflow triggers on pushes to main touching python/pyproject.toml (also workflow_call and manual dispatch), and splits build, publish and mark-release into separate jobs so only publish has id-token write (PyPI trusted publishing) and only mark-release has contents write; non-main runs require dangerous-nonmain-release.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/release.yml#L1-L60",
+          "version": "repo-lines-v1:sha256:f00f539f488c5ebc19646734c6e407b302b871f91e9827764fa2f37225abaee3:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5MjczOTZlNWRlZjFkZWY0MDQzNjQyNTAzZmE1NDVlNGZlYjkxMGMwYmM2MDFlYWFmOTU1YjgzZWIyMzQxYzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwNGEzMTgyZTM4N2JhNTZkYTBmOGY0YWM3MTQyMmE5N2FmNGYzNWVmNjAzZTRhODNmMzQzZjNiYzQ4MTdmYWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0OGI4NTExMzMyNGY4NDcyMzc5NjU0M2NhNmI2YWFhNzU1ODQ5YmI0MGMzYjRhOGJlNWIzOTRkMmFlODgyZjEifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/release.yml#L105-L191",
+          "version": "repo-lines-v1:sha256:fbab53ec98aa99bcab21efcedc4daac608176362388f9d6d0b60f8ababc1632e:eyJzZWxlY3RlZExpbmVDb3VudCI6ODcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNGNjYmU3NGQ5MTZmODlkNWIzZTJkNGJhNjc0MDIxM2JkODEyM2FkODA1YzA0OTcyYWE2ZDdiYWY1YmIwMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiZGE2NDJmNjc2NDU3ODUyN2NjMGNhZDMwMDhlNjMwNzhmNDQ0YzU5NzVmNTI3ODVmNGU3YjdlMGQ1NTQ4NDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExOTJkN2FjNmNmM2Q2NjhlYzhkMGI1OTVjOWY3ODM5NWIwM2NkNWY5NGJlMjdhOTUyYTM4YmM2NThmYzM4MmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_87c8ccb6c6394a86b39acb86ea81b358",
+      "statement": "The Python release build job checks PyPI for the pyproject name/version: 404 sets should-publish true, 200 skips publishing, other HTTP errors fail the job; so pyproject edits without a version bump are no-ops. Published releases are tagged '<pkg-name>==<version>' via ncipollo/release-action with dist artifacts.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/release.yml#L175-L191",
+          "version": "repo-lines-v1:sha256:e9d05e3e1291def3154f35ec675b673dda42e7759d3895436a072c299998d594:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiMzJiOTg3MjYzZGYyMTYzZTcyNmQ0OGI5MmY2Zjk2NTE0OGNiNmI2ZDI4MzE3OTE1MTRjOTM5ZjgzN2ExNDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiZGE2NDJmNjc2NDU3ODUyN2NjMGNhZDMwMDhlNjMwNzhmNDQ0YzU5NzVmNTI3ODVmNGU3YjdlMGQ1NTQ4NDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlYWJmZjA3YjI4ZTE1YmQwOTE4MDk3NGUzMDE2YzJmYjIzYjdlMDU5OWM3YjQ3MDBiMjdkMzMzMWE5ZDlkODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/release.yml#L76-L120",
+          "version": "repo-lines-v1:sha256:eeb37d726b43b0242e04b5fac1a3934ca3da942ad211e63c4243d48306fc330a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzZTg4NDM4ZjNjNjJlZmVmYWIzNjY2MjQ2NGEzZGNjY2JjZGY4YjdlY2E1M2EyNjA5MGQxMDFjM2I1NTk3ZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxZjEzYTA3YzJlYjdiZDhiZjg5ZWMyZDA2OTQ3YzA1YjMxMTM2YWVkZmVkNWY1MTRiYWNmYjViNjYzZmU4YjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5NDk5OGRlN2RmMDIzODI3NGEwMTU4MDQ0YTliZmY5NmVkMmYyYzgwYmQ4MzE4NDlkNTE3OTJkNzk1NDA5YjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzZDhiZTYzMzhlMGZiMWQ5MTU1MjQzMjk2M2ViYTQ4ODVhMmY1Y2ZiZDlhMTA0MjAzMjAzMmZiMWMwZTNmODUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fbb8b86db1554a608b7177a528945134",
+      "statement": "The uv_setup composite action installs uv 0.5.25 and a given MAJOR.MINOR Python via astral-sh/setup-uv, and is used by the Python release jobs (Python 3.11, with UV_FROZEN and UV_NO_SYNC set).",
+      "evidence": [
+        {
+          "resource": "repo://.github/actions/uv_setup/action.yml",
+          "version": "repo-file-v1:sha256:e25d0ddb94b56a0a107b7693568a3c870a2dea93597f16a874e885d4eebd4de4"
+        },
+        {
+          "resource": "repo://.github/workflows/release.yml#L34-L50",
+          "version": "repo-lines-v1:sha256:864408675491d08946a9fe9487e21662f65355f82d12570782feece4f1df9584:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3ZmJlODU0YzFlYTMxNWQ1NmNkYTI4ZTI5ZjBjMTA5YjNmZjAwMTMyMzQ2NWY0ODE2MDFkOTY5MjE4ZjhiODgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5YTA5MTdjYTZlNWEzMDAwZjIzMDdhMjg1MTM0Njc0YjJjNTg5MTBkZDNhNDUyOWIzMWVhNDQ2NWU5NjRjMGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwOWU3M2E4MDFkOTcyMTI2ODZjNDkxYjg1ODU3M2Y1YWJjNzU5NDhkMjAzMjNmM2I3MDExNDE4MzU0MTJjMTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cd3e754fd06d4e4b8ed1db3a25e57052",
+      "statement": "The JS release workflow triggers on pushes to main touching js/package.json (or manual dispatch), builds with Node 24, runs check-version, then check-npm-version whose result only sets a should_publish output (without failing the job); npm publish runs only when it is true, so a failed npm lookup silently skips publishing, and no GitHub release or tag is created.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/release_js.yml",
+          "version": "repo-file-v1:sha256:8ebf7adbefa79f31a00eb35f4d902fc4aeb34af6610a3e640657140c5a8490d8"
+        },
+        {
+          "resource": "repo://js/scripts/check-npm-version.js",
+          "version": "repo-file-v1:sha256:b96ddd188a02fab95e762a887ab802bd516112918ede7daf08889ee456df9810"
+        }
+      ]
+    },
+    {
+      "id": "claim_aef7f147520c48599d26d214994f53d2",
+      "statement": "Dependabot runs monthly for GitHub Actions, uv (/python), npm (/js) and npm (/sandbox/e2b), grouping minor/patch updates separately from major updates.",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml",
+          "version": "repo-file-v1:sha256:484396f64fbd1ded3b1498a44122875adfe9c4ce8c993ba8826ed76f7019ba99"
+        }
+      ]
+    },
+    {
+      "id": "claim_ba1bcf6783384cc9a3ce242fc99a5c67",
+      "statement": "The OpenWiki update workflow runs daily and on demand, checks out full history, installs pinned openwiki, runs 'openwiki code --update --print' with the Bedrock provider (continue-on-error), removes openwiki/.run.json, and opens/updates a PR on branch openwiki/update containing openwiki, AGENTS.md, the workflow file and CLAUDE.md if present; it then fails the job if OpenWiki failed, while keeping partial progress in the PR.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml",
+          "version": "repo-file-v1:sha256:b34be6f2560cfed72743dc132cebb0f6a48d2c8f5cef4ab4ce7e654631ad0cd6"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-22T07:28:42.307Z"
+  }
+}

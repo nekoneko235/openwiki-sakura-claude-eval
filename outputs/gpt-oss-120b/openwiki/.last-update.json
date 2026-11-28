@@ -1,0 +1,7 @@
+{
+  "updatedAt": "2026-11-22T05:11:29.065Z",
+  "command": "init",
+  "model": "gpt-oss-120b",
+  "status": "interrupted",
+  "language": "en"
+}

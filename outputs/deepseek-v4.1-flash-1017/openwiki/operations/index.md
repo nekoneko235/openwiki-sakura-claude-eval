@@ -1,0 +1,4 @@
+# Files
+
+- [Build, Versioning, and Release Operations](build-and-release.md) - How the two openevals packages are built and published: the lc_build/langchain.config.js TypeScript pipeline with its version invariant, the uv/setuptools Python package metadata, and the two GitHub release workflows with their permission separation and already-published version gates.
+- [CI and Docs Automation: Integration Matrix, Change Gating, and the Generated Wiki](ci-and-docs-automation.md) - How the repository's GitHub automation decides whether a PR ran tests: per-language changed-file regexes, the release-label and workflow_dispatch overrides, the dependabot actor exclusion, the provider secret contract with the LangSmith gateway key fallback, the timeout layering, and the scheduled OpenWiki plus README generation pipeline.

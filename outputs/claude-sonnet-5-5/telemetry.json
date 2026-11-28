@@ -1,0 +1,21 @@
+{
+  "disabled": false,
+  "ci": false,
+  "host": "https://us.i.posthog.com",
+  "sent": true,
+  "event": {
+    "distinctId": "5df0c190-9eff-492f-b952-068ea12d6046",
+    "event": "openwiki_run",
+    "properties": {
+      "command": "init",
+      "outcome": "success",
+      "mode": "code",
+      "provider": "bedrock",
+      "production": true,
+      "build_channel": "official",
+      "app_version": "0.9.0",
+      "ci": false,
+      "$process_person_profile": false
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "slug": "deepseek-v4.1-flash-1017",
+  "provider": "openai-compatible",
+  "model_id": "preview/DeepSeek-V4.1-Flash-1017",
+  "source_commit": "561ba69faf70036b6ba37f967d26387c780a11e0",
+  "status": "success",
+  "exit_code": 0,
+  "duration_sec": 9384.668,
+  "started_at": "2026-11-22T06:35:53.469347+00:00",
+  "finished_at": "2026-11-22T09:07:53.297595+00:00",
+  "streaming": false,
+  "langchain_project": "openwiki-sakura-eval",
+  "markdown_stats": {
+    "count": 25,
+    "total_bytes": 465682,
+    "total_chars": 464648
+  },
+  "artifacts": [
+    "openwiki",
+    "AGENTS.md",
+    "run.log",
+    "telemetry.json",
+    "run-meta.json"
+  ]
+}

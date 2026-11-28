@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:f24bca37c25b94f9f74b481aa3fcf29b322ae15e8eece37f164496812d544c30",
+  "claims": [
+    {
+      "id": "claim_6d92faee1eda44b4b2d0b82e05eae6db",
+      "statement": "run_multiturn_simulation / run_multiturn_simulation_async (Python) and the async-only runMultiturnSimulation (JS) drive a loop in which the simulated user produces the next input, the app replies, the turn counter increments after the app's reply is coerced, and both updates merge into one trajectory; the loop ends at maxTurns/max_turns or when the stopping condition fires, and errors if neither stopping rule is provided.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/simulators/multiturn.ts#L295-L373",
+          "version": "repo-lines-v1:sha256:e9bfe886d3787699e0f3643aa3302680cb75ae97c8abd5f5746ca801cc5c9003:eyJzZWxlY3RlZExpbmVDb3VudCI6NzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5YjdmMzE1YjYwYTFmZWRiMDk5MGM2ZjRmZTRkMjUxNmVhNzY0NGYxYzFkNjU3NDVhMDU4ODkwNzVmNzM4MDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyZmI4NDE1MjhlMTFlNDQ2OTBiMjgyNzMzZGQyNWI1NjRkMjg1ZjA3YzIwNzZkOTcyYWRjYzkwM2ViNzFlODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmYjFhNTBjMjYxOWU1NGY5YmVlNmJiODM1NTI4OGRjNjc1MmYzZWUxYjY3NjNiZjU5NjEzNDNmOWY2MmVjMjAifQ"
+        },
+        {
+          "resource": "repo://python/openevals/simulators/multiturn.py#L226-L286",
+          "version": "repo-lines-v1:sha256:fae8e2746ff601bc72cd3293f274f5c3afccdad829b45a6eefe07799156586d5:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2YTcxNTI1NzJlZTg0ZjEwOTA2Yzc0YjlmMmE5MjQzNGRkYWIwZTNjNDI4MTNiMDRlNTk3ZWZjZWM5NTFiMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0MGZlNDdmOGM1NmFmYWM1YjY2YjU4N2E1MGE2MTk3ZWQ3YjJmMmQ2YmQxMDQwNTJiM2YzNDBkYTE3N2M4ZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3YzY0ODU4NTM4Y2FjYzhiYzVlNzBhY2ZhZTg0N2Q5MGNlODA4YTExZTJhNTA0ZTU0YTRjZTYxYTU1N2RmNmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlNWY1ZWQ2MjE2OGU3MDFmZDJkMDA0NGY1ZGM3ZDhkODQ2ZGJmYzEwMTAzNzRkY2QxM2FlNjFmOWNhZTQxYWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b053dbd131504787b076e801ad45cfb3",
+      "statement": "Each turn follows a fixed order: a guard breaks when turnCounter >= maxTurns before the user turn; the user is invoked with the trajectory, turn counter, and thread id; the app is invoked with the coerced user message as inputs plus thread id; then the stopping condition is evaluated only after the app's reply is merged, receiving the updated trajectory and the post-increment counter. With max_turns = N the loop runs exactly N user-to-app exchanges.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/simulators/multiturn.ts#L318-L359",
+          "version": "repo-lines-v1:sha256:22b9479e6e7c284cc01549d497dd5c0deb415b9d146f2ec1bbc6bdd925c2dc93:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMzNjZTc1MDIxYTc0OWRlNzYzYzczYzQ3Y2YxZWQ1M2Y4NTNhODI1OTk1MjhmZjYyYTkzNjE3YmU2NTNmYjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhMjBhMzkzNmY3ZDgxMmU1OWQ3OTIxZWE4ZTVhNDQ0MjI1Y2ZiM2E3ZTVhN2ExMjg2M2M4NDg4ZTU0NTEzMGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3NDkyODFmM2U2MjM2ZTY2MGZjODc0OTFlMDExMTI0ZDg1YTQyNGUxNTExNTgwMWUyZTk2MmE0YmQ2ZDM3YzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhMWUyN2M3ZmM2MmI1NjgyMTZlMjhkYThlZmMwYmM0ZTNjZWI5OWQxNTdiMGJhZDEzYWE1ZGE4NTgxNjMyMzIifQ"
+        },
+        {
+          "resource": "repo://python/openevals/simulators/multiturn.py#L247-L272",
+          "version": "repo-lines-v1:sha256:ba0c4f771e5164efab169c1846da910c0afd6e95a0aaa63328018fcdf50a66bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlM2FmZjQ4NDAyNDA5MTU3ZGI1NDExNTE4NTlmZWZkMmNhYTAyNGQ2OGFjYzE0MjRhYTQ0ZmI1MzI3MzVhZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwYjhkOTBmOTYyZThkNzhkMzIwMWEwZWMzZmE1YjlhNDAyNTRlMWY5ZjRjYjRhY2RhZjY1MGE2YzViYmFhNzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwY2QyMWUxYjQ4ZDk4YmE1MDM1NDk3OTIzNmJiYTIwMmI5ZGNlYzU3ODZiOWM4YWIxNzU1ZWZlMjljZTExZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1NTc4NTAxYTk3NTE1ZmVkZTA5ZjE4ZGRmZTJiOTBmYzY0ZjQ3MTBmNjU2NzY0OGFjY2Q1OWNkMzNiYWYzOWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f963f464f4e4ad1b79a4f13932d8cff",
+      "statement": "Passing neither max_turns/maxTurns nor stopping_condition/stoppingCondition raises immediately with the error 'At least one of max_turns or stopping_condition must be provided.' before any turn runs; thread_id/threadId defaults to a fresh uuid4 UUID when not supplied and is passed to both the app and user wrappers.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/simulators/multiturn.ts#L295-L299",
+          "version": "repo-lines-v1:sha256:d2488fdd95420ecd40d634d11ac756ad634bbbb122e3e88441f24feadccd6832:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTliN2YzMTViNjBhMWZlZGIwOTkwYzZmNGZlNGQyNTE2ZWE3NjQ0ZjFjMWQ2NTc0NWEwNTg4OTA3NWY3MzgwNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI2MmY2MGQ4NTkwYTU3OWNmNDZmOGQ2NzM3OGM0YzU3MmI5NjJjZWNjZGI5MGM3YTVmN2I0MmI5NjA3ODJhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjJmYjg0MTUyOGUxMWU0NDY5MGIyODI3MzNkZDI1YjU2NGQyODVmMDdjMjA3NmQ5NzJhZGNjOTAzZWI3MWU4NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc0NzEzYmFiMDNmZTdiMzY2NGVkY2ZiNjBiMTQ3Njc1MjQ0MGFhMzFlYjczZGEzYjM1YzE0MjAzOGVlYjk5MyJ9"
+        },
+        {
+          "resource": "repo://python/openevals/simulators/multiturn.py#L226-L233",
+          "version": "repo-lines-v1:sha256:c8874d38bfc4f6f60b98a81cfa595af6fd7a6de332aa36127888e722670ecd98:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZhNzE1MjU3MmVlODRmMTA5MDZjNzRiOWYyYTkyNDM0ZGRhYjBlM2M0MjgxM2IwNGU1OTdlZmNlYzk1MWIyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2UxNGMwYzJhMjUzZTI3NDFiYTFlYzNkYzFjMzVkYTMxNTZiOTcwOTRkYTJiZThmYTU1ZTEyNDBjNDdmMTA2OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzdjNjQ4NTg1MzhjYWNjOGJjNWU3MGFjZmFlODQ3ZDkwY2U4MDhhMTFlMmE1MDRlNTRhNGNlNjFhNTU3ZGY2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTM4MTBjNjU4MzNmMDY5OWVlYWRkZDJmNmUyZmE5NGU0YjNhYTkxZWM1Nzg3YzRhOTdlN2Q0NDk4Y2I0N2M5ZSJ9"
+        },
+        {
+          "resource": "repo://python/openevals/simulators/multiturn.py#L359-L363",
+          "version": "repo-lines-v1:sha256:67eba33baf8876f1c8b42ed01a5a90ca6443b8d9f5359be06ef7091fc7c05da6:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZhNzE1MjU3MmVlODRmMTA5MDZjNzRiOWYyYTkyNDM0ZGRhYjBlM2M0MjgxM2IwNGU1OTdlZmNlYzk1MWIyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkwOWE1M2E2MThkMDI4ZTFkMzAwMGMwYTdhYmNlZWNiZTVmYjM3ZjRlNTExZWZlNDY2NDNmYWQ2ZTY2ODcyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzdjNjQ4NTg1MzhjYWNjOGJjNWU3MGFjZmFlODQ3ZDkwY2U4MDhhMTFlMmE1MDRlNTRhNGNlNjFhNTU3ZGY2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzYzOTgwMTAxYTgxMzE0ZWI3NThiZjJiMzBlMmJmZmI4OTc1NmVhZTkzODQ4NWNhNWY1OTVmODZkZmI2OTlmZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb4680b11d1b4a0abc1b59bf7c5e2030",
+      "statement": "The trajectory reducer (_trajectory_reducer/_trajectoryReducer) coerces each update through the shared message normalizer (single message, list, or dict with a 'messages' key), assigns uuid4 ids to messages that lack one, and merges updates into the trajectory deduplicating by id — a right-side message whose id already exists is dropped, so apps that echo input or replay overlapping history do not duplicate messages.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/simulators/multiturn.ts#L119-L187",
+          "version": "repo-lines-v1:sha256:39429a299962486a2de7d49af74e72da818216cbf33235eae5dde139e8ea3d6a:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjZmMzZjc4ODU3ZjQ4Y2Y2MTYzZjNhOTk5YmUxYzkwYmRhNTQzZTA3OTM2MmE2ZDczYTBiOTdlZTUzOWE0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1NGE0NjYzNTE5YzlhNjcwNjBhOGE4ZmI4NDEzMWZkZDFjYjk1MTRmZDYwMDkzMmFiNzRjOTdiMDMxNzY2M2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzZTVkMWZiMWU3MGY0ZDUwZWMxYWM1MGNlZTE5ZTliMWRjMmRlMzY2ZjYxNTIxNWQ5NzBkZDI2MTRiNDdlMmYifQ"
+        },
+        {
+          "resource": "repo://python/openevals/simulators/multiturn.py#L80-L129",
+          "version": "repo-lines-v1:sha256:72e38cdde9c3cb0b25d367f5579d34f4eacc44eed20c0fb9266c9c5425ee40f3:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5ZGRiNzI0YjI4YzYzY2ZiY2I1ZTQyNGM4YmFkMjRmZWI1ZWVlYzhhODEzNjk2NDc1MDg4ZDQ0MmVkODc5ZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4YzE2M2IyNWZjMTc0YzA4YjE0MTg1OWU4MmIxMzAzN2Y2N2MxMmE2MmQ0YWRmOTllOTRkODU5NDdkNzhmMmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5OTgxZmIxMmNlYzQzYTZhNjI4ZWM1NmRlZWE4MDA4OWIxOThkYmRiODBiNzViZmE2M2UzNWM5ZmJhNTU0OTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_151fd94747244393b13295778613836f",
+      "statement": "An app or user update that is not a message, list of messages, or dict with a 'messages' key raises an error whose text names the producing side ('user' or 'app') — the reducer's update_source/updateSource parameter exists to make that failure actionable.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/simulators/multiturn.ts#L168-L180",
+          "version": "repo-lines-v1:sha256:def4dbafd5c956888ef8b53658fa0b2e387580f6759425ad32a4852f07ead716:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzMTcxNmYwMzRiMTc5ZmY3MzgwMzQwNzZiYmM2ZGJlMzFhM2UyMzNkYTgyZjhkYTQzNzQ0MWViNjJkNmZmYTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NWZhMGYxMTE3YjVlYTQwNDM0MTQwZGRlMWEzNDBjNzIwZGRiZjMyNjIxMmUxOTE4MzhkNGIxNTZkMzE2YmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0MDBhNzExZDQ3Y2RiOWI0NWFmNzNmNTc2MDRiN2Q1MjQ0MjAzMGUyN2MxODUxZmRkNWE1OTY3ODczNjllNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0NjU1MDVjZWMzMmJhYzRhMjFjZjM2ZTFiYzM0MjYwZGQ5MzRiYzMzNmYwNDRiYWFmODQzZWY1OWU2ZTg5NTEifQ"
+        },
+        {
+          "resource": "repo://python/openevals/simulators/multiturn.py#L171-L180",
+          "version": "repo-lines-v1:sha256:40576789919e91a7739014245f524bec7c4370da1b44733266941f3f2ec9d1b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzNzgzZDk4N2ViZmYyNDVlZTk5Nzc4YjU1Njk4MTA5NzVlOTlmZWNiNjk2MTNjNmY2ODM1NjdhZTQ4ZDA0YTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1NDU0M2QxNmQ2YzJhYzg0NTgzYzNjNDQ5NTExYTAxNjEyZWM1YzU1MmRlYWMzZTE2YjNjNDI4YjQ1NmI1MmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwNDk0MTJjOGU4NGRkZWFiNzVhZjcyZGYzNzEyZjUwZTMwMmYwZDFjZDUyZWY5ZTIwMDlkYWJiZmJkYzk5NTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5NTllNDEyZDk2NjI2NWMwODY2MGM0ZGMxMmEyNDNlN2NkMjU4YzE1NDVhZGJlYmFhMzFkZGU3YTI1ZjdkYjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a1ab0e7c2a2940eab9d760b96139e9fb",
+      "statement": "_strip_unsupported_blocks/_stripUnsupportedBlocks filters array-form message content down to a Chat Completions allowlist (text, image_url, input_audio, refusal, audio, file), dropping Responses-API blocks such as reasoning and function_call (tool calls survive in the message's tool_calls field), turning fully-stripped content into an empty string, and leaving non-array content untouched — so every stored trajectory stays valid model input; the loop's stopping condition and evaluators observe the same cleaned trajectory.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/simulators/multiturn.ts#L66-L102",
+          "version": "repo-lines-v1:sha256:966f3b8010287b6104b4a92925488b39ea772decdee9311aca51c99c6fb4a368:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmNzk1ZmUzZDc1YjZlYzZmMTRmZTI5Y2VkNDcxMWFhYTA1MmUwODkwMjViN2QzNjM3ZDcwZGRkMjZhYjBlYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkNjQyNTY4YzAyMTAwNTAxMDc3NGUzZTBjMmI0ZWUyMTkwMzI2OGNhODdmOWUzZTVhYjEwNjg5MzlkNmJhZGQifQ"
+        },
+        {
+          "resource": "repo://js/src/simulators/tests/reasoning_blocks.test.ts#L33-L72",
+          "version": "repo-lines-v1:sha256:36500df9523c8ac2e631b89083484a173c4b6fd3587526e4407a9d4595b6edf3:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzNzRkNGM1NzZkMTE4MWQyN2YwMWJhZDIwZDJkMjk5NzFjNGY5ZDI3YjYwM2Y3Yjc3NzUxZjk4NDQ0OTkwZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNDllOTRhZDQ2NDc3NTYzZTgzNGM5MGFkOThmNTZkOGU3ZjUxY2RmNjUzMWQ1OTk4NGVjNjdhYzFkMmEwN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzZWQxNGU2ZDExZTkwZjJiZTUyYmI3OTcyNTMyZGYwMmQ2YzdkMjU3ZDdjZWQzZmVkY2M2YjUyMjhkODY5NjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4MTdmYmI3M2M5MmIzNmQ1ZTQ4OTZmZjUxYzFiNThlZWMzMzBiYmU5NjFiYTA1ZmM2MjA1Zjg2N2VhMWJjZjYifQ"
+        },
+        {
+          "resource": "repo://python/openevals/simulators/multiturn.py#L43-L69",
+          "version": "repo-lines-v1:sha256:64f509586265fad12979044503c9f8d6868a7d9ea47c35ef1e7eb80796980c0f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzNjNhZTAyOWNhN2VjZjAwZDgzOGQxYzFmNDQ3MzljZGY0OTM3ZmQ5ODFjZTQ1N2U5ZTE1YTgyZmRiZWM1ZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzNjc5NDU1MTQ5MmFlNzE1OTRlYTcwYzJlMDhiMzViZmNkNGYzYzA0MjFmNjMyMTY0OWIwOTUxMjhkMzFiMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlZTVjZTUwM2U4ZGUwZjQzOGQzN2EwZTdmNmMzODg2NmU3OTc4NzYzZWYxNjIxMDJhMzZiY2RkOWYzMmViOGQifQ"
+        },
+        {
+          "resource": "repo://python/tests/simulators/test_reasoning_blocks.py#L28-L68",
+          "version": "repo-lines-v1:sha256:981ec3c213c94d6d6d379764cd25909a867fb147d17ab6915b3e55fbf8c22216:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzMTlhMzc5YTk4MzFiMDljNTMzZWQ0OGEzNDA0OGNlMDhhNjQ1MmU4MTdlZDNmMDk2ZDVmYTExNWY3OWZmNGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxNTQxYmY5ZTU5NjhmM2JmM2JjNjljZGMxZDQ5ZmQ3YjRjYmIyM2FjMjQ2YzI1NDVmZThiNzJhMjQ2ZDkyNmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3NzU0YzcxOWY1YjM3N2RkNmEyNDVlZTY4NTcyYWMzZTIwMjMwZDU3ODAwYjQ3NDNkOWU3M2E5ODFiMmViMjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_145d2317e057422293eb0a4cf8a3be3c",
+      "statement": "When user is a list, _create_static_simulated_user/_createStaticSimulatedUser indexes static responses by the turn counter (strings become user messages with fresh uuid ids); exceeding the list raises 'Number of conversation turns is greater than the number of static user responses...', so max_turns must not exceed the number of responses.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/simulators/multiturn.ts#L189-L222",
+          "version": "repo-lines-v1:sha256:0835d6d2cb3ad9d6662751288562e84ad51220189c7502d9b1f761d71f74cff2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzNzdiYTA2NDYxNGVjMWM4MGYzYjA4ZGNlMTgzN2MxOGU2Y2QxZWM5MTU1YzY2MzA2YmQzMjU0MTZkZTI0ZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMDQwZTA5NWE5NGUyYWRhNzRlNDIxZjM3MTg3NTFhOTFhODEwYmZkNjZmNDhmNGU5MzljN2I3NDgwZWI2NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmZDcyNjE4N2JiNGRhZTkyZjVjNWY0YTkzMTU1MjYzZWRhNDZmNDk1OTdiMjg5MmZmMGM5ZWUwMDM2OWZiYjcifQ"
+        },
+        {
+          "resource": "repo://python/openevals/simulators/multiturn.py#L131-L157",
+          "version": "repo-lines-v1:sha256:29a5a4f9a2e10e293e7a4ce139ed54bc9b70906c89e901f098dbc41ea90e7df7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5ZmY5OWU1ZDJjMTBjMzk3N2VkODk0ZGRiODIxNGE5Y2M5ZGYyNmFiNzU4NjM3N2UzOWJhN2Q3YzE0N2ZjMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmYmQwMDkzMTRiYzI3MDg0MTY3MzRhMDJhZTVmZjM5YTFlNDhhMDUwYmU5MWY0M2IyZmFhOTIwMDJjNjJiZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1MjIxODA3MWQ2N2U1NGYxNzE4MGVlMTc3ZWRkN2Q5Yjk4NWViMTE2NjUyYWRmOGRkOGE1MjUwYjViMTRjZWQifQ"
+        },
+        {
+          "resource": "repo://python/tests/simulators/test_multiturn.py#L178-L235",
+          "version": "repo-lines-v1:sha256:343a873629ed5b123740c52101ef3a7855c23d4d207d48fbb1d4de996c180300:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3ZWVlMDUwOTczYjQyODcxMzVlMWJmMzI5MGU2YTRlNjlhNmM5OTdlYzExODc2MDE4NjMwNzhjZDk1YjJjYTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3OWYxYTA2MTEyZTVmODAwZGViODU2Y2VlNjA2ODg5OTcwZDlhNjA2ODQxYWFjOGQyMmMzZjY2NmQwYmFjZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2NGUyN2Q1NzI0NWFmYTA1Y2M2MTAxMTgwY2JhMjZkMjhkYzViNzhlZjczNWJiZjBhYTQxNWU4NDc5NDYyMDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_34badffe0ddd472194ab4a98865576ec",
+      "statement": "create_llm_simulated_user/create_async_llm_simulated_user/createLLMSimulatedUser require exactly one of model (an init_chat_model string) or client (a BaseChatModel), raising at factory time if neither or both are given; Python resolves the model string eagerly at factory time while JS defers initChatModel until the returned simulator first runs.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/simulators/prebuilts.ts#L76-L88",
+          "version": "repo-lines-v1:sha256:d81c87b8a2efbea1f3013cc854d5e64810c486f227b947ba2f9f876f51da22a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkYjU4NWQ0MTFkOWUwOWI3NGUwMDIyZjIzNzdhNzFiNDc4YjU5NDVmNzA3OGIyYTQwOWExMDdhMTBhMGM3NGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlMGZjM2Q0OTJiMGY2OGFhZjBhZDFjMzcwMDhjMmQ1NGU3ZmI4MmIzZDE4NTFkNjQ4Y2RkZjllOTg1MzU5MTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkMjYzY2M2MTBkNjk0Y2UxMTgzZDNkNTgxM2Q4NzFhNTNjODk5Yzk5NTdmN2U5MzI4N2NiMDU4NDdlNGIwNWIifQ"
+        },
+        {
+          "resource": "repo://python/openevals/simulators/prebuilts.py#L163-L173",
+          "version": "repo-lines-v1:sha256:965af12394b6a1612b2bcbe1516ba692d854b12eeaed75e7342a85a054b39052:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1Y2JmOTViYTUxZjRiODQyMjM5ZDY0MTJiMjViNzE4ODgzZThkMTRlYzE2ZTRlNDk4ODliNDg5N2EwNDAzODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyN2U2OTBmOWE3NTUzZGJiMDBlNGZlMmNjOGMyMGVjNTI5ZjA4NWViY2Y0NzNiYTczMTczMjZkMTJlMTE1MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkZDUzODI2ZWYzMGNmNjI0ZjU2YzRmMmE2ZjVjNDUyM2Y5ODM0NzkyYmI2YTA2OWIzZmUzODIzMzM0NTFjNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkMWU4YTc2NzkzZWJhOGNkYWU3YWU3NzRhOTk5ZjQ3ZjY2YzhmYjE5ZDgyMmI1MDlhMTQ2YWJmY2VmNmM5MzcifQ"
+        },
+        {
+          "resource": "repo://python/openevals/simulators/prebuilts.py#L64-L74",
+          "version": "repo-lines-v1:sha256:965af12394b6a1612b2bcbe1516ba692d854b12eeaed75e7342a85a054b39052:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1Y2JmOTViYTUxZjRiODQyMjM5ZDY0MTJiMjViNzE4ODgzZThkMTRlYzE2ZTRlNDk4ODliNDg5N2EwNDAzODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyN2U2OTBmOWE3NTUzZGJiMDBlNGZlMmNjOGMyMGVjNTI5ZjA4NWViY2Y0NzNiYTczMTczMjZkMTJlMTE1MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkZDUzODI2ZWYzMGNmNjI0ZjU2YzRmMmE2ZjVjNDUyM2Y5ODM0NzkyYmI2YTA2OWIzZmUzODIzMzM0NTFjNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1YWVmZDJiZGJmMmM0ZjM2NTI2MjM4ZWM0NWY0OTFlNTIxZDA2ZDIwODJhNjYwYTI1MTUxMzRiN2U2ZmE4YzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9334eb9d4c48400789b77b804afd4cae",
+      "statement": "The LLM-simulated user returns fixed_responses[turn_counter]/fixedResponses[turnCounter] (strings wrapped as user messages) without invoking the model while the counter is within the list; otherwise it builds the model's view of the trajectory, drops internal messages, swaps roles (user becomes assistant, tool-call-free assistant becomes user), injects the hardcoded initial-query prompt when the view is empty, prepends the system prompt, invokes the model, and returns a user-role message reusing the LLM response's id.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/simulators/prebuilts.ts#L89-L141",
+          "version": "repo-lines-v1:sha256:60133dd1ad51ca010b76debf778f172f728db2e752dec30aadc50bb0fa519942:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhNmJlYTUzMTc1ZjkyMTBjMTAyYzliZmQ5NjJjMGNmMTg2ZjJjNGM1ZDdlNmJkNjU0MjVjYzdmZDA1MThkODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyMWVjMWY2ZmE5NjYyNjNlZWViZDZmMWE1MGY5MzM0YzZiYjgzY2E5Mjg1N2M1NTUxODk5Y2FlNjMwMzZiZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiNDQ2MmQwNzIyZmRmYzA2YmE3YmZlNWMyMTA5ZThhM2RlZDY0N2U3MGNjYTY4MTU1NzBhOWU4MzE1ZDBkM2IifQ"
+        },
+        {
+          "resource": "repo://python/openevals/simulators/prebuilts.py#L82-L111",
+          "version": "repo-lines-v1:sha256:833a2d95ba3c9a182f1920aa56b992bd5846a568f1936241c7e0ac77598a986b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4YTlhMmVkYmEzYmY0NjI1N2UzNTYwY2NhNjNjZmI0NGU2NDBiZDgxNTBkNDNmNDc0ZjMwNzU2MmJmYzZlMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyM2FjOTU5NzVkN2EwMjgwMTIxNjE2MTA3OTcxMWU5NjRlZmU5OWQzOTBhOWYyNDcxNjU4ZDZhNzhiZGU2ZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlNDljYmFkYjcwOWU3YzFiYTFmMDI0MmQ2NzE2YzYwNjFlOTZkMWQzMGRkN2FjNmMxYWY5MWExMWY5ZGY0MTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzZGFmZDQwMzBkZjAzYWJiZDFkMTQxNDY4YzZiZmVkNTI1MjM3NjdmZDY5YmQ0MzFmZjNhM2RjYjc1ZDA3NWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_022a9f2a649c42d6bf2dff742608be0b",
+      "statement": "_is_internal_message/_isInternalMessage classifies as internal everything that is not a plain user message or a tool-call-free assistant message (tool results, tool-calling assistant turns, and other roles); the LLM-simulated user filters these out before building the model's view, and the JS helper is exported so tests can filter internal messages before asserting on trajectory contents.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/simulators/prebuilts.ts#L8-L15",
+          "version": "repo-lines-v1:sha256:7e28d81fedc039374a28136672f001600a097198cd5ae124a7722cfb96b285e1:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmJlNzZiZTUyMDY5ZTcxMDc4ZTU1YWE3ZmZjMWYzZTg5NTk2MjU5NjE5MWI5MTRkMWUyYzIxNmMyZmE4MTRhYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjgxYTMxZGQzMGQ1ZDEwMWM4NmM1ZTY4NTdmYTZlNDI2ODBiY2Q5ZGY4Y2IxMzM3MTYwMGM4ZDVlYmY0Zjk4MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjdmZmQ0NDU1ZjczYTdlZmQzN2I5ZTQ1ZWU4YjQwZmIwYzg1YjM3N2RiMzE0NzlmMDdiZjkyMDlhNzViM2JmMyJ9"
+        },
+        {
+          "resource": "repo://python/openevals/simulators/prebuilts.py#L11-L16",
+          "version": "repo-lines-v1:sha256:2dbbbf4f8139922b4b98a2df729b5c5d0f6529159ababa7a30238f5672b95a7b:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTFmYTE1NzdlNjNkYjFiOWY4MDFhZDBmZjIzOTU5MDE0YzYyYWVlNTU3NjQwYmZmZDI0ZjYyMTEyY2UxYjM4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWI0ZTdlMTMyYTQwZmZlMWE4ZGU1Y2E3NjY5MDYzN2E0NWJjNGI0YzAzMzFmNzJmNTZjYzQ1YzU1ODBmNGMzNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjhlZGYyZDBkOTYxYzcxODY0NjQyZWQ1MTU3M2FhYzIxMWYzOWE4ZThiYWI3NTJiMjU4YjI4MzlmYzRhYzFkMCJ9"
+        },
+        {
+          "resource": "repo://python/tests/simulators/test_multiturn.py#L218-L233",
+          "version": "repo-lines-v1:sha256:5d63f70976e65f13fd0bc0bf2620a76d08781555c2fbc817ebfe8529c64d67f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0MTBjZTRjMDgwMjg4OWU2MThhNjE4YmE5NDhhMmZiMDdmYjRjMTM3MjJjYWMzODMzNzQ2ZWNlNDE1NTE0OTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxNWI4N2M1MzNmYWE4YzcxMWFlZGYxMGE0MDdmNWNhMGQ5YWQxNTk4ZjQwNmUyY2UyZTRlYjM2NDFkYTY1ZWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5N2NmZWI5MmZhMmI3MTU5MDA4OGVlYjVkMmFjOTViMDc2YmE2Yjc3M2JhZmY3OGUxNGExOGM5YjUzY2U3ZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxYjQzMDNkOWI0NDlhZWFmYjUwYjQyMTcwYmQxNzMzYTJmMjk1NzI1MWVkZjA2ZjFkYWMyMzljMTQ0NmU4NzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2f709d3bc11b4c84a4da8fb05d311023",
+      "statement": "At end of run, each trajectory evaluator is called with the final trajectory as outputs plus reference_outputs/referenceOutputs passed through from the run parameters; a list return is extended into the results (a single result appended); evaluator exceptions are caught, logged (Python print, JS console.error), and skipped rather than raised; and the run returns MultiturnSimulationResult {trajectory, evaluator_results/evaluatorResults} with the internal turn counter deleted. The simulator itself is not an evaluator and logs no feedback.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/simulators/multiturn.ts#L364-L392",
+          "version": "repo-lines-v1:sha256:e46bf9cffe70a62f0ed243145601c84e48baefbb19948a77a5d3dfcf2b0bd553:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjNjliMWM1YzcxNGM4NmQwZGJkN2U5NDE3MWNhMGFkY2U5MWExZTA4NzdiNjRhNDg3ZWEyMTI0MmE3OTg5MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4NjhjNTEwYTIzY2Q0MDI2ZTI3YWQ5N2M5ZDQ1ZDUzOTYwYTBkMjQxNGViMTg0NWZmYTBmNzQ5OGFiNjExNTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxMzQxZDBjNTg4MmU5MWE2NmM2MGNiODYwMjBiMjQ3ZjBhZmMzMzZjZGY3NmMwYWUxOGJjZDIwYWM4ZmUxZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAifQ"
+        },
+        {
+          "resource": "repo://js/src/types.ts#L87-L90",
+          "version": "repo-lines-v1:sha256:52c09add7c5bb22bdd347a90e50831294fcb8fd8700304f4f314a8eb937eff9a:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzJhNDhmZDNlMzcyZTVhMWM3MjEzNGNlY2U1NTdkM2QzOTJiY2YyZTIyMTJkNzQ2ZGRmMWNhZjgzNzEzOTFmNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWExZDFhNjMzOTAyMjljNzk4MzQ3ZTgzYTA0MDU0NDFjOTQwMDAzNTI4NGFkMTY4YzFiZjZjZGYxZDcwYTM3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDdlOWJmMzdjYzU5YzYyMGIzYTdjZDE5NWJmYTczNzk1MjllYzRiZjdjZTYzZTFiOGRlNWE5MDJmYzQ1YmVkMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjA1ZjM2M2QzYTkyYzViYTdhNmQzNDU2NDM4ZDcwZDdhZDRlZGIzOWNhYjhiMWY1ZDhiMDNjNzgyYjVmZWFmYiJ9"
+        },
+        {
+          "resource": "repo://python/openevals/simulators/multiturn.py#L272-L289",
+          "version": "repo-lines-v1:sha256:bc1ac8de133e4c13a830aa6e606764fb89a26ffcb241b96294916422910fa5b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwYjhkOTBmOTYyZThkNzhkMzIwMWEwZWMzZmE1YjlhNDAyNTRlMWY5ZjRjYjRhY2RhZjY1MGE2YzViYmFhNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzNGE3ZjNhMGM1YmI1NGExZjFhZTI3MzEwNjk2N2EzNjQzMjhkMzlmZWY1NDFhMTNmOTQ1NDFiMmIxYTZlZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyOWI0ZGQzMDYyMGE4MjAwMDI2ZDQ4MTNlNmIxZDA4MGI0Mzc0ZmQ5M2FiNGRhZjUzMzIyMmU2NmZlYmU3MGIifQ"
+        },
+        {
+          "resource": "repo://python/openevals/types.py#L90-L92",
+          "version": "repo-lines-v1:sha256:ccd5e509bfd87490fb9f892ee490e50cd39b92148af99f2400a50a638c41a9cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzYyYjAzNGI0Y2E3NjY5YzQ0ZDJhNjVkZjgxYjIxZTVjYzg5OGQzNjViNDg0NTk3ZmUyMDRkYzM0ZmY3OWI0ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjcwYjkyMzViYTU2YzkzYjc3OThlZjc2YTMxZGU5NjIzZDM0OTQ1ZDcxNmE1YjM3OGJkZWU3MmFkYzdhNmE1YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmE2NWYxMzQ3N2E0MWE4YTc0YTBkODZhMTI5OTIxMDljZmZhYzM0NGEwNzVhYTg4NjU3ZGRkMmIxOWQwZjI1YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjRiNzI1YTgzMTM1YTMwODk5MGMxYTRmNGEzNTQ3YmJjNjg5ZDJmZGU2M2FmMTAxNmFjNWU5ZWIzNGIyYjAxMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_564e47ca98dc4f4085ac069071fa4678",
+      "statement": "The app and user are wrapped in traceable runs named 'app' and 'simulated_user' whose wrappers bind the thread id into every call (_wrap/_awrap in Python; JS wraps at runtime inside the simulator body to avoid side effects), and the whole simulation is traced as 'multiturn_simulator' (Python) or 'multiturn_simulation' (JS), so one simulation reads as a single LangSmith trace with each turn's calls nested under it.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/simulators/multiturn.ts#L275-L313",
+          "version": "repo-lines-v1:sha256:62070b53bda26c3c23c5a89eb65efa522e26ba06bb257f9b4a64fcf2fe0335c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwMTZjMGE4MmRhMGQ2YTM5YTcwN2Y0NWVkOGFhYTk5ODRiMmYwYWRmNzJkZTJkMjc4ODA3ZmU2NmY2ZjU1YWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjMzlkNGUzOGYwMjczYjllMzNiOGIyNjNhZjUwMzI5MGM1NTZiMDRkNTcxMTg0M2ZlYzlmN2YwN2JmYTQ5MDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiNWMzMzEyMzY4NzA5NDFkODAyMmQ4MDc3ZDE5ZjVlYTU0NDNkNGEyNjFjZjU2YjA3YWU4ZmZlMzg4MGI4ZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwNGQ5ZTY5YTliYTNlN2FkOTRjMzM4YTQzYmMxYjE1M2EyMmM5NjcwODA4NzUxYjEyODdjYzU3NmY3NjdkYjgifQ"
+        },
+        {
+          "resource": "repo://js/src/simulators/multiturn.ts#L389-L389",
+          "version": "repo-lines-v1:sha256:3643c4b5b9b6a963952619c4bca6074166ee386e525b5b5c84b37a2f0dd4b961:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzY0M2M0YjViOWI2YTk2Mzk1MjYxOWM0YmNhNjA3NDE2NmVlMzg2ZTUyNWI1YjVjODRiMzdhMmYwZGQ0Yjk2MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzY0M2M0YjViOWI2YTk2Mzk1MjYxOWM0YmNhNjA3NDE2NmVlMzg2ZTUyNWI1YjVjODRiMzdhMmYwZGQ0Yjk2MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjNhM2FmYWIwMWU5M2ZlZjM3OTVkYzAxNzVhNmQ0ZTBhMjZmZGU2ZGU2MWRlZTFkYzY2NmFlNDI4OWU0MzFmNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWEzZjVjYWYyMjg5MzIzOGQyZWJiMGJjOGZlYTg0MDk2MTM1NTdkOWQ0Nzg0OGJmOGQ5Nzc0NTA1MzYzMTZiZSJ9"
+        },
+        {
+          "resource": "repo://python/openevals/simulators/multiturn.py#L159-L159",
+          "version": "repo-lines-v1:sha256:cdb5f9eea739c0bb77af39ffea832afcc868db439fe66d39f619bfbc38b6c8b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2RiNWY5ZWVhNzM5YzBiYjc3YWYzOWZmZWE4MzJhZmNjODY4ZGI0MzlmZTY2ZDM5ZjYxOWJmYmMzOGI2YzhiNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2RiNWY5ZWVhNzM5YzBiYjc3YWYzOWZmZWE4MzJhZmNjODY4ZGI0MzlmZTY2ZDM5ZjYxOWJmYmMzOGI2YzhiNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmNjZTFmMTIyYjRjYjc3ODI4NGM4Nzk3Y2Y0NjAzMDFhYzZlZTE1ZmU1N2FkZjE5MzcxNDVlZjkxYjk2NzgxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWFmMWFiMzU5ZWVmZTBkNDQ1ZDg1NGY1OTgxY2MxYjE3NTY0Y2JmOTJmZDgwZGE4N2U5YzNhM2RkNTYzMThmMCJ9"
+        },
+        {
+          "resource": "repo://python/openevals/simulators/multiturn.py#L22-L41",
+          "version": "repo-lines-v1:sha256:b422a2eca4f7fa561351c4d7ce968b2d37f0dff58781f240227a6f4776099e58:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3NGM4NjU0ODNhZjM1MmIzZjI2NTcwZGJjOWM5OGU3Y2FlOGU1NjNiNjIwMGFkMGEwYTBkNTM0MTJkZGQ1ZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNmNWY1NTFlZWNjNmE1OWVlMmUzYmMxNjlmMmI0ZTZmMDdiMjVlM2ViMWNjMTY0YzliMDIxZDhlMmZkYmRiMzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4ODczNjZiOTY3ZDBiMDdjYzg3NmQ1MjYxODY5MGJiZmZhYjVlNDY0ODZjOWFmOWE0MWJlYWMyYjY3MmIwMjEifQ"
+        },
+        {
+          "resource": "repo://python/openevals/simulators/multiturn.py#L292-L292",
+          "version": "repo-lines-v1:sha256:cdb5f9eea739c0bb77af39ffea832afcc868db439fe66d39f619bfbc38b6c8b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2RiNWY5ZWVhNzM5YzBiYjc3YWYzOWZmZWE4MzJhZmNjODY4ZGI0MzlmZTY2ZDM5ZjYxOWJmYmMzOGI2YzhiNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2RiNWY5ZWVhNzM5YzBiYjc3YWYzOWZmZWE4MzJhZmNjODY4ZGI0MzlmZTY2ZDM5ZjYxOWJmYmMzOGI2YzhiNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGNjNGE3ZDFjYzc5NmFiYTNlNDY3MjMzMjdmNTE3ZTlmODExOTgyZDI1MGYwNzAyOTg2ZTRiNTc2NGFkOTU4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmZjNTM3OGRlYWJjNDIzOGRmZmZjMzc2MTJlMDJkZmNhN2YzYmNhNGFmYmMxNzc3ODRiMDI4MjkwMzY2MDBlZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e7297e8721a544c8a0d32c1718bf400a",
+      "statement": "The simulator surface is exported from openevals.simulators (Python: run_multiturn_simulation, run_multiturn_simulation_async, create_llm_simulated_user, create_async_llm_simulated_user, MultiturnSimulationResult) and from the JS package root (runMultiturnSimulation via simulators/multiturn.js plus createLLMSimulatedUser); both languages reuse the shared _normalize_to_openai_messages_list/_normalizeToOpenAIMessagesList helpers from openevals/utils.py and js/src/utils.ts.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/index.ts#L15-L17",
+          "version": "repo-lines-v1:sha256:443d343b9ef2493d42b48faf2e20d2ae29429e7b8883d4c0b1da485081e7afb7:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGJmMjYxZGIxYzE0ZjY4YmQ3MjIzMThkYzcyMTI4ODk0OGY3ZWU4N2ZkMWQyZWIzN2Y2MGJiMGVkN2UyNDJmNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTFiMmY2YmI4NzM5NDc3YWQ2MzI1YzcwMGJiY2NkM2QwMWZiYjNlMzdhOWE1ODM2NTQ2MmZkMDdkZDYzNjE1YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2UwMmNjMjZmNTJiNmJiYWNkNjA0MWJmMDA4ODBmYTY4YTkzOGM1YmQwNDViZjFjOGY4N2Q3Y2ZiNDFmM2ZmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzYwNjNhOTIyNDI4NjQ5MjZkYTcwNGZkOGNkODljZmUwNDM4OWUzOThhMDhhZGQ2MTY0MDYyZmZhYjQwODRmNyJ9"
+        },
+        {
+          "resource": "repo://js/src/utils.ts#L84-L109",
+          "version": "repo-lines-v1:sha256:c6b228ea3a94619a082b609aae30978b55ddb35f9aca970c0dfae75bd8d36ae4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyMDVmZmYwNjViZmVhMTIyODg3NWRlNzI5MDY0ZTQxODlmMWM0ZmY1OWI4NGRmNjhjNTc1NDFmYzBiYmZiYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNTk4YTY3Y2EwZmM5NzI3NTg0YzA1NmZiZDlmMjE1M2ZiMzIzZGE1M2Y5NzQ5NjM3N2IxMDFlZmZjMjJkNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyMTI5YzI3MzUyYjQ5NTU0OGIwNzFhZTM0YWI5MDgxMTcyODczNDI4ZjZmODdmNTRiNTgwZTUxNTNjOWFhMDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc4NTc4YzEzZTg4NjE3ZmIxMTEwNjFjMzhhYTY5MjA2MTFkNjI5MmU1MzlkODExMThjNTI3ZDFhZmFkYzA0ZDIifQ"
+        },
+        {
+          "resource": "repo://python/openevals/simulators/__init__.py#L1-L13",
+          "version": "repo-lines-v1:sha256:084810830b7597e3b14c51675b72796ced933b8e9b62a2b5ff0e1f7c294c831d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjMTU5YzY5NzEzYTI3MjlkM2ZkYTViZDVjMjlhZTBkMDQ2MzU1ZjhmOTA1MDljNGQwYjdmODk2YzkyMWQ1ZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://python/openevals/utils.py#L39-L56",
+          "version": "repo-lines-v1:sha256:a534c9c4ea0f17d5edf832786d5170b75bcd5e01abfec9c735b6cfab89639f4a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhMmFjMzFiMTc5YTU2M2U4NzFiMjhiMDQ5MWRlMTE1MTNhODI4Zjk0ZWJlMzg0ZmVhMDM5ZDBmZjdkOTUzNmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3YzMxZTRiNDZmNTBiMTE1NWYxN2FjYmZmNWQ0YWM3NjRiNzZmYjc4ZDA1ZmU5N2QzOWNhMDViZWMyYzFmYjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiNmJmYmQyYTAyMjIxNjdlYTBkODA3NGQ3YTE5YmIyMGEwZTY1M2U2YzMwZDE0OWY3MWM4NTAzMTQ4MGM1MzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjMjIyNjc2YmZiMTdmYmExZDRlYjU0NTczYWI2NzNhMjk3ZDZhZTRlNzk2ZTJlY2M1YzI4NWE5MmU3NTRhOTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_016cbb283cff4428b5f57b0deba7ef21",
+      "statement": "The multiturn tests pin end-to-end behavior: LangSmith-marked integration tests in python/tests/simulators/test_multiturn.py and js/src/simulators/tests/multiturn.test.ts assert evaluator scores, static-response ordering (fixed responses at expected filtered-trajectory indexes), and early exit via an LLM-based JSON stopping condition; python/tests/simulators/test_reasoning_blocks.py and js/src/simulators/tests/reasoning_blocks.test.ts are stub-app unit tests asserting reasoning/function_call blocks are dropped, tool_calls survive, unchanged messages pass through, and the stopping condition sees the same cleaned trajectory.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/simulators/tests/multiturn.test.ts#L13-L97",
+          "version": "repo-lines-v1:sha256:1081fc251b48cf6f9ab5ff9e18469171c9326cc280ba82e7ff729ae09ddbe9ee:eyJzZWxlY3RlZExpbmVDb3VudCI6ODUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhZjc5OTA2NTg3ZTYzNzhkOGI1NjI3YTc4YmMzZThjNTNhZjU0NmQ4ZjZhOTcxNGUwMzgyODdhODU0YTViOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiYmMzMWY2ZWVlNDY4OTE2MWFiYjQ5MGRhMDFmMzQyY2M2ODBhN2ZmNDhhYjUyZmFiZDAwZGE1N2E3NTllMzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4MjhjNTEzYWZmZGVmNDk2YjRkODIyMGIwMDg0N2RlYTI2OTUwOWMwOWE5NTIwZjM1YmU5NzMzYmNhN2QzMGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzYzEyMGUyZDUxY2RmN2JhZjdkYjE1NDAyN2E0MGIwYzYyZGIyZmQyNzg1M2U5MTM5YjI2NjliYWY1NDE4Y2QifQ"
+        },
+        {
+          "resource": "repo://js/src/simulators/tests/multiturn.test.ts#L176-L260",
+          "version": "repo-lines-v1:sha256:902d56afe685d276d44ffe3e1488758dea8e86d5f2664b012e927931fcae1540:eyJzZWxlY3RlZExpbmVDb3VudCI6ODUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0OTEyYzQ2OWEzYmU2MjY3OWQxNWE5Yzk1NjVmNWQwMzllOGJjZjA3MmQ3NGI0ZThhMTdlYzA4OTRiMGJmOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1N2YzNjBlNDBjMjAxYTc1N2YzM2M4MjczZWMxYmZlYzJkMGYxZDEwNWViNzE0MjlkOGMxMjk5NjIwNjEyMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1ZTkxMzdjZDFiNWMxMDVjODJmMWRmMmI4NzVhODQ5MzQ0NWUxYzE3ZmE3NWNhMGUwZmUzNmIzZmI5ZWUyZjcifQ"
+        },
+        {
+          "resource": "repo://js/src/simulators/tests/multiturn.test.ts#L313-L407",
+          "version": "repo-lines-v1:sha256:9cabfe7dc2e05a94e9fcbdb789262ab0e75c5d70c478d2e28a8bed57f12eb7f7:eyJzZWxlY3RlZExpbmVDb3VudCI6OTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxNTdlZWQ2YTkyOTM2NTgyNmU1NDNlOWUxZmU5ZjI3ZDZiNjIzODhjMWUzNGVjY2RmNmY1Y2RkNDkwMDFjNzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1N2YzNjBlNDBjMjAxYTc1N2YzM2M4MjczZWMxYmZlYzJkMGYxZDEwNWViNzE0MjlkOGMxMjk5NjIwNjEyMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxNTcwYjBlNTVkNWIwZmViZmJiM2JjZjBmMzY4NGFmMmNmZTg1YmM2YjE4MWU2NmYyODQxZjcyMWUzODMzMzEifQ"
+        },
+        {
+          "resource": "repo://python/tests/simulators/test_multiturn.py#L287-L342",
+          "version": "repo-lines-v1:sha256:96174717c0887d55a9010ad7d9a16df6a9962593409869358f6a0e75774161a0:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmYzZkN2YyZDM4OWJjZmZiMTRiYjg4ZGU3N2NiNzQwNjUzNTZjZTEwMzQ2ODljNjg2MmYyYTQ4MTUwNjQxOTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3OWI0MzUxNjUyMmIzMDU4OTg1ZTZkMmVlOTkwMGE4ZTMzZDhhNjgyYTdiNzNmNDdjZDUyYjgwZjQ2YWJjZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmNjYyODFlNzA1ZDY3OTllZDNkYThiNjkyMmZhZmM2NDIyM2MzNTZjZGM5MzkyYTJmMWYyNzNlMDE1MzMxYmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2NGUyN2Q1NzI0NWFmYTA1Y2M2MTAxMTgwY2JhMjZkMjhkYzViNzhlZjczNWJiZjBhYTQxNWU4NDc5NDYyMDAifQ"
+        },
+        {
+          "resource": "repo://python/tests/simulators/test_multiturn.py#L34-L76",
+          "version": "repo-lines-v1:sha256:7a8881c91805c0e4a6b90a5f65b37961bd245b237dbf23e69555acf1568e99cf:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkZmI1OTRlMWIxOWNkYzViYjUwOWMzNzA2ZjVhYzMwODhkOTIyZjNkMTNiYTIyN2MxMWJkZjg2NzhkN2NlYTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkMzc1MTNhMDVlODM0MzJmMzFlYzI1ODFhY2JmZTdlMzBiMTY3NmQwMmFlOGRkNjVmYmMxZmYzNjAxNmZmZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2NGUyN2Q1NzI0NWFmYTA1Y2M2MTAxMTgwY2JhMjZkMjhkYzViNzhlZjczNWJiZjBhYTQxNWU4NDc5NDYyMDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4ZjU0MzA2ZTM0NDAxZTg0YWJkM2EzODJiMTNkMTVlYmY1MjY5MWRmMmNiMTEwMTNmNjEwY2Y1MDRmNGFiYTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2687e6b79c0f49d0afc0f223e7fd2352",
+      "statement": "run_multiturn_simulation_async tolerates sync callables: its _awrap wrapper awaits coroutine-function apps/users and falls back to calling non-coroutine ones directly, so the async runner accepts both sync and async participants.",
+      "evidence": [
+        {
+          "resource": "repo://python/openevals/simulators/multiturn.py#L34-L41",
+          "version": "repo-lines-v1:sha256:cb6ebadd00f93142405cbb2eb90f9439cfd00163de115ac8c272f712768d46d9:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjM1OWI5NTg3MGNkZmE5MTQyMzIyMTQzZGU0NmZlNzBiODZiMDdkYzRjYzc3OTE0ZjNkODk3YWE3ZWJkZmQxYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTU3YzJlMmI1YzZkYzM3MzE5NWYyYWU4NmU1NmNhNzg0ZTdkNDBlNDI3NTFmMjFjOTI3ZDBmNTViZGQ4NjRjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTg4NzM2NmI5NjdkMGIwN2NjODc2ZDUyNjE4NjkwYmJmZmFiNWU0NjQ4NmM5YWY5YTQxYmVhYzJiNjcyYjAyMSJ9"
+        },
+        {
+          "resource": "repo://python/openevals/simulators/multiturn.py#L380-L405",
+          "version": "repo-lines-v1:sha256:b05d38fdcc1fec61729e56fc4d3db12e81313abbd6e1a365d195c5a972c737f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlM2FmZjQ4NDAyNDA5MTU3ZGI1NDExNTE4NTlmZWZkMmNhYTAyNGQ2OGFjYzE0MjRhYTQ0ZmI1MzI3MzVhZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwYjhkOTBmOTYyZThkNzhkMzIwMWEwZWMzZmE1YjlhNDAyNTRlMWY5ZjRjYjRhY2RhZjY1MGE2YzViYmFhNzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwOWM2Y2Q3OWVjNDdjY2NmZGVlMWM2YWYzYTkwY2Q5ZjA0ZTQ2Yzk1YWE3MGYwODUwZGU5MGQ4ZmQ3ZWFmNjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1NTc4NTAxYTk3NTE1ZmVkZTA5ZjE4ZGRmZTJiOTBmYzY0ZjQ3MTBmNjU2NzY0OGFjY2Q1OWNkMzNiYWYzOWQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-22T09:30:22.580Z"
+  }
+}

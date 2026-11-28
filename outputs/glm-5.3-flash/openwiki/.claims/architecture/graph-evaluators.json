@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:a4caca389676244e4aa7b9bf8b66872ca7e7fa82eb04247ccc396acf6ed0ab22",
+  "claims": [
+    {
+      "id": "claim_597c6b9679a94869a8be2fce49b7b440",
+      "statement": "The openevals.graph module is experimental, lives only in python/openevals/graph/__init__.py, is Python-only with no JS counterpart in js/src, and is not exported from openevals/__init__.py — it is reachable only via an explicit openevals.graph import and has no dedicated tests.",
+      "evidence": [
+        {
+          "resource": "repo://python/openevals/__init__.py#L1-L19",
+          "version": "repo-lines-v1:sha256:a872831a0f493746a7b953a07a28370a7fb30eb3149c7865dbd9121fbaf239c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5YTU5ZWY0ZDNkZDJiZjA1NmU1ZmU2ZDNlYTVmZDk0ZDExM2U3MzhiMWVkY2NjNzU3OGI2N2FmMjgzNzA0YWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://python/openevals/graph/__init__.py#L1-L27",
+          "version": "repo-lines-v1:sha256:e9eb83375cc5dc5eb47c5112d6eed2a246a05ea559b1b43010527de6fb963802:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzMWUwYjE3ZTQ5ZGE3YzA2MjdhOTg1MjBkYmRkZmY3MTI5ODZmMWRjN2ZhYWYzMGZmMWUzN2JlMDE2Y2ExMTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViOTA2ODIzNzBhNDM1MWY2N2YzYWFhNjUxNDFkYjk0NjQ0ZjY3NTAxYzg1ODBjMmE4MjY2NDA5YWJmNzU3NmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ccd5ce387e7e4a9390ddaf8a3243a103",
+      "statement": "The _Ref path system lazily builds attribute paths rooted at four context singletons (Run, Thread, Trajectory, Example), the raw-context pseudo-root ctx, or any node instance; _Ref._resolve prefers a node's already-computed outputs from the execution results dict and otherwise resolves against the evaluation context, with attribute names starting with underscore raising AttributeError.",
+      "evidence": [
+        {
+          "resource": "repo://python/openevals/graph/__init__.py#L28-L77",
+          "version": "repo-lines-v1:sha256:0c256c0f1fa4918a34937a1e30303b180144cd6cd354c98731168734c021cff8:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhOTNhNmZhYzA1NGE1NjJjMDcxYjI4NDhjYzM5MzU2NzRkYWNjNTczMzg5MjI4NzA1YTBlNDI4YjNhM2IyMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzZDE3MWRlNzU0MzFhMDIxYTBkOTRmYTc2ZmFiZjBkNzEzOWM4OThjMWEwYjQ0YjQzY2E2MDkwM2ZhMWI4NDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyOGU4NjU0ODdlZmZlMDcxMmFmYzI4ZjhlZGNjZTE0NGZmMjI3ZjhlODIwODE4ZjQwYjk3NGMzNDA5YWFmNWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1242cfcc156741cfa1ba8df5697a0275",
+      "statement": "Context values are normalized so identical path expressions work against both LangSmith shapes (Run/Example objects for local evaluators, plain dicts for uploaded ones): _context calls model_dump() when available and recursively wraps dicts and lists in _Mapping, a dict subclass whose keys also read as attributes, while ctx is returned raw.",
+      "evidence": [
+        {
+          "resource": "repo://python/openevals/graph/__init__.py#L53-L77",
+          "version": "repo-lines-v1:sha256:d3f42899984b0c5feee0047f39c8cab404144bf47146e5ba210c8427efc4cfb3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiZjYyYjQyYTliZmM1ZGM1OTEyZmU4OGY3YjE5OWIzZTdkOTBjYTMyMGFlOGM2NmJmMDQwYWE1YjNlMTdlZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzYTY5YTAzNTM2YjA1ZTYwZmNiNDUyZmVjYzNlZmU5OTc2NDBiYWZiMmE2ZDA0MDZlNjk1M2JlNGFiYjljZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyOGU4NjU0ODdlZmZlMDcxMmFmYzI4ZjhlZGNjZTE0NGZmMjI3ZjhlODIwODE4ZjQwYjk3NGMzNDA5YWFmNWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e871aaa7c1314cf5979cccfd52637809",
+      "statement": "All nodes share a _Node base providing a name, an optional declared-outputs set (_outputs), a LangSmith run type (chain for code nodes, llm for model nodes), attribute-style output references via __getattr__ building node-rooted _Ref objects, a traced run wrapper that resolves inputs first, and pass-through ignoring of unknown constructor kwargs.",
+      "evidence": [
+        {
+          "resource": "repo://python/openevals/graph/__init__.py#L79-L105",
+          "version": "repo-lines-v1:sha256:87078bfd353feeaec7369f98d9ac464e110fe0cf00615eff2ddd74a9a4b8a6db:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1YzkwNDBmYTVkZGQwNWM5ODNlZWJiYmZkYTlhYjdkMjI4ZmU5MjczMWQ0MjAyZWIyNzI5YjUyMDUyNTc3NDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3NmM4MzViY2VmMDMxOTI3MTk2ZWNkZmIzNTA1NzM3ODdiNjlmMGQzOWI0YmJjNjA2NmEwY2Y2Y2U2MWU2ZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4NjU2OGRkNWVlNzkxZTZjYzk0OTNkZTBkYTZjMTE5NmM5ZjE2OTVkMWRkZTY5MGM4ZThkYWQ0ZDc0YWNkMjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b867e3dc4304108b77c6b6f301dfc3b",
+      "statement": "node(fn) creates a code node named after fn.__name__ whose inputs are inferred from the function signature: default-valued parameters are unwired options, parameters annotated with or named after the context roots (run, thread, trajectory, example, ctx) read the evaluation context (ctx receiving the raw context), and other parameter names read another node's outputs via the function's module globals or the bare name.",
+      "evidence": [
+        {
+          "resource": "repo://python/openevals/graph/__init__.py#L106-L135",
+          "version": "repo-lines-v1:sha256:806d639e6501e112f8022ac7034c1812f8c54909b90bd2d104551cde8f4f4525:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlMjg1YzAwMWMzNDIzNzM5MzA0MWI4MWIyNjcxMTUwODY0OGFkNTFmZTU5OGY0NjAwOGM2YTY4NmQyZDc2NzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4MGRjMjBmYmNlNWFiOTJjNjM2ZDAwNzVmN2MwMmY1MGE2OGNkYTE5NWRlOWZiMjYwZmVhZjAyYjY4ZTA2ODQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyYzk5M2FhZTkxMTI2NTk5MzMyYWExZjEzMGM2NzU2NDU2NWZkMTYzMTA5YTM5OTE1YTM2ZGZhNTJlZTdmZTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5d298481003f44768fec7c00aac04d25",
+      "statement": "An LLM node turns its model string into a chat model lazily at run time via init_chat_model(model).with_structured_output(schema), fills {{var}} placeholders in a string or (role, text)-tuple prompt with resolved inputs (unmatched placeholders keep their literal text), and declares outputs from feedback_key when no output_schema is given, or from a dict schema's properties keys or a TypedDict/Pydantic class's __annotations__.",
+      "evidence": [
+        {
+          "resource": "repo://python/openevals/graph/__init__.py#L137-L168",
+          "version": "repo-lines-v1:sha256:ac991a01a8379c01f5bb8c0f6255350bfe0027f88f37f2dc3f435776635cbe1c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhYjRkMWQwODRiMTJlYTNiYjc3ZWE4YmFjNDU0ZDAyYTQzNDI2NDcxZWRjYmIxNWU4MGRkYmFlMTE3NzI5NzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhYzFjNTg3YWI2NmM2YTVjYjk0MDZjNWE2MmFhMDM4MThkNDc0M2RlOGE4ODgyNWMxMDY4YjZlYjUzZTBiOTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmNDE5OTNlMGU4NTA0YTM1NGM1ZTZlZmYyYTkwODAyOTkwNGFlMWQzNTMxZjdhZjY5ZDFmZGRkMDQzZTZjM2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhOWQ2NzQwMDNlM2VhNThiMjMxNTE2MDFjODc2MTc0MDM4ZDFjMjA1YjQ4NmQ3ODkyNTk2ZmE4OTIyOGFlN2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4ff401bab5684152a49000134d78563a",
+      "statement": "With no output_schema, an LLM node forces a structured-output schema titled 'result' whose single required property is a number named after feedback_key (default 'score'), so the default LLM-node output is a dict like {\"score\": <number>}; dict schemas are retitled 'result', and Pydantic-class results are converted to plain dicts via model_dump() while TypedDict and dict schemas already yield dicts.",
+      "evidence": [
+        {
+          "resource": "repo://python/openevals/graph/__init__.py#L170-L188",
+          "version": "repo-lines-v1:sha256:e600d39fa5f5e1bcfd0b0dac36cf8793c3bf34817953c16a516faf4f0b05a79f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4YTRjMDIwMjdjZjVjOTg2YjVhMGYyMWI3Mzk1NzgwYjkxMDkxOThiMzJkNzhjYzVhMWJkZmMwYWIzYmEyNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwNzNiYTNmNGQ3NDY5YTUxZDg2Y2YyNDc0MDM5ZjAwM2ZmZWNhMzhkNjY3YmI0ZWIwNmMwYzU5NDAyYjY4ODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3MGMxYzQyM2M1MjNmYTMxNDc4OTAzOTNlMjlhNTQwYTY3YTQ0ZDUxNjQ3YmVkMWIyODEwN2YzZWM5YmY4NzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_38ecf6fc27fb4d799dfbb4b790d9f546",
+      "statement": "A DecisionModel node imports its vocabulary (BaseDecisionModel, Question, Score, Choice, Noul) from langchain_core.decisions and re-exports Score, Choice, and Noul; its model is either a BaseDecisionModel instance or a 'typesafe:'-prefixed name resolved to langchain_typesafe.TypeSafeClassifier(model=name) with any other string form raising ValueError, its declared outputs are exactly the question keys, and _run invokes the model with {\"state\": values, \"questions\": questions} and unpacks response.answers into {question_key: getattr(answer, answer.type)}.",
+      "evidence": [
+        {
+          "resource": "repo://python/openevals/graph/__init__.py#L10-L26",
+          "version": "repo-lines-v1:sha256:c9557063d7f5c4dcb2d9b028d2bec5ac8049813500809c1a1686132885aa1f7f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0ZWJhOTJkOWYyYzI0ZmM2MjZkN2NkMDcyODc3MjgyMWI1ZGIwZTE5ZDJkNzA1Y2EwNTM1NDNmYjA1YjY1NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4ZjExNmM5ODI5ODc3NjY0ZWZiYzE2OGVkMWEyYWQzYTViYjRlNmM1NjliMGE3MmEzMmI3YTVjYjQyNDE3NWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4MGI5MThjMGEwMjQyY2E2YjAwYmQzODhlNTYxYmMyMWRlNWZiY2M4ZDA5OWQxZmM2OWE4NTM1NWRlZjViZjcifQ"
+        },
+        {
+          "resource": "repo://python/openevals/graph/__init__.py#L190-L233",
+          "version": "repo-lines-v1:sha256:be954b03fcb9bff396b6ac59f1d5c9853eb3b2d804cd95e77ec44bd3ccf6d52e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1OGYzODJlMGE0YjhiOTViODZiYWQ5YmZkMjkwMjdiMDk0NDNiYmExMTMxYWIzYjA5YmY4Y2FjY2RkNDA2NjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlNDg0OWExMTllMTA2YmU1MDBjNDEzZjM3NmVkNGU0MjgxMzM0NDY4ODZkMTAwZDA5ZjQyNmYzYTc2ZmE2MmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkOGQ3ZjY5NDliOWI3MGFiZmMzOTkxYzY3ODVkYmViNGExYTM5ZWYxYWNkZWNmZjUxZjBjMGZjMGM2ZTk5ZTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4ef16a0e83bb4a6a97b8deb061c69e92",
+      "statement": "The 'typesafe:' DecisionModel form requires the langchain-typesafe package from pyproject's optional 'typesafe' dependency group (langchain-typesafe>=0.1.0; python_version >= '3.11'), raising an ImportError pointing at pip install \"openevals[typesafe]\" when the import fails.",
+      "evidence": [
+        {
+          "resource": "repo://python/openevals/graph/__init__.py#L213-L227",
+          "version": "repo-lines-v1:sha256:47a0bf4bce7fb0180cc92a22ee0d9b80929a8f084b24b9c48f6eafe0e36211e4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5MDY2NjA0YTdkYzNhMDAxYTM5NzNhOGE2ZWY5ZWFkOGY0ZDc4YmIwOTc4Y2Q0NTc1YWY2ODBiNjRjYjMyYmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhM2QxZGI0MzMyZWE1NDA4OThkMTg4MTNjMDVlYTA4ODE2M2U4ZDk0ZjdmYzBkNjRkZjVmZDE1ZDk4ZTViZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjMWIyYzQwMmY4MWJhNDNmZDcyNWVmYjlhOWY2MTk3MmMxMzBkYWEyY2IwZTFjMDk2ZTZlNDU3MWMxNjRjNjcifQ"
+        },
+        {
+          "resource": "repo://python/pyproject.toml#L37-L43",
+          "version": "repo-lines-v1:sha256:a09423ad8dfae46bf48c28a90327976034fc48d84a90c13e1bbb79c2cddb2eec:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTc4NWNjZjM2MGY1MWM3ZmYzMTlhZWQyNGU5MjZhOWE3MTEzYWU0ZjBiMThjM2RkMDFiN2QzYmI0OTAxNjgxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRmYWFhNjJjNGFjMDYzOWI1NWJlMzBhOTUxMjllMzFjNDg4ODdiZjRjNjJiNmJlNTNmNzI0M2MyYjlkNDkxNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWQxNTBiMTc0OWQ2NDVjMTdhMzc3NDhkMGQ5NGY2MGY2YjE0ZmRkZDcyODk4MzdhNDQxOWUzMjM4YmRjMjFhYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTcwNzI2MWFmMzRmMTJkYjRjZmNhNWYxMjZlM2E3NTY5MGUwMTlkMDk1NDU0NjVhNTIyNWM1ZmU5YWJhOWFiMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d375d265098a47d497778e9d1e213d7a",
+      "statement": "Graph(nodes) validates eagerly at construction, before any model call: every input source must be a listed node or one of the five context names (run, thread, trajectory, example, ctx) or a ValueError naming the input is raised, and every node-rooted reference path's first segment must appear in the source node's declared _outputs or a 'No output <key>' ValueError is raised.",
+      "evidence": [
+        {
+          "resource": "repo://python/openevals/graph/__init__.py#L236-L244",
+          "version": "repo-lines-v1:sha256:f3fd548a3dc437aa19e17eeec18da166991b2e0b8d9d319f9f7dca9b51a285de:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGRlOTc5MzMxMjNlZjExN2I5NDc5MDUzY2I5MDY0YTBlMjRiN2I2ZThkMzZmYzAzMDhlMTBiY2U3NzI3MzJlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzg0ZDgwZGExMDgyOGE2Y2Q3ZjY4MmM3NGVlMDZkMTkzMjk4YWQxYmJiNWZjZDczNWNiN2RjODI1ZjY4YjI3NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTRhYWZmYTM1ZDA2ZjAyZTQxZjQ3YTExZDZjNTg0NDczZGNkZjg5NmIxOTdhYjc2ZWI5ODgwNjY2MzM2M2MzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzk4NmNjNzBjYTVlYTFmNmEwYWIwYWQ3YTcxNjMxZTAyMTAxODg0OTY5MWJlMWRkZDI1ZDg4ZTYwZmQ5YzEyMiJ9"
+        },
+        {
+          "resource": "repo://python/openevals/graph/__init__.py#L50-L50",
+          "version": "repo-lines-v1:sha256:cb358b2bc12d5cb8076381d5e0938bb1f1a8c4489c02467528598c10dd8a3746:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2IzNThiMmJjMTJkNWNiODA3NjM4MWQ1ZTA5MzhiYjFmMWE4YzQ0ODljMDI0Njc1Mjg1OThjMTBkZDhhMzc0NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2IzNThiMmJjMTJkNWNiODA3NjM4MWQ1ZTA5MzhiYjFmMWE4YzQ0ODljMDI0Njc1Mjg1OThjMTBkZDhhMzc0NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjA3MjhhM2NjODM2ZjYxZGZkMGExYzEyNThmM2I3NmZlN2U1YTU3ZDNmYThkY2QwM2JkNDE2NDRmZDcxNmYxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzAxZThkNTcwYjM0NDk2ZTA0NjkxMDI1OTU3ZmEzOTg3YjNhNjY4ZTNiNmFjMTQ0MWNhNDI0ZDNhNTI1ZGRhMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2be6ee857de74c14b4c293a478e4291a",
+      "statement": "Graph computes a dependency order with a depth-first place() pass that appends each node to self.order only after its node sources, raising ValueError('Graph([...]) has a cycle') when a node reappears on the current path; shared nodes (diamonds) are placed and executed once.",
+      "evidence": [
+        {
+          "resource": "repo://python/openevals/graph/__init__.py#L245-L257",
+          "version": "repo-lines-v1:sha256:16c5762f025428466f4a71db90a232a6c1531479e22d094cd0ad6a2ee5b0a9e4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkYWQ5Njg1YTVkOTA4MzJkM2JkNGEyODllNTFkNTIyZDYzZThlYmE2YTk2M2JkMGMxZDQxMWExNGMxYzQ1Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlZjc1ODljY2UxNjgxMmE3NDBhMTcyZjYxOWMzN2VjMTg4MzI5MGJmNGQ1ODNkMTJmOTM4ZjcyMjFkNWEyZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0MDRmOWU5NjQ1NjNjYWZjYTQxNWNhZmVjYzkwN2NiYThhMjM3NjcwMWRlMzQ5Nzg1ZjFkMjIxOWE0YzE3ZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkNTdkZDE3Yjk2MDIzNWVlZWY0ZTg1ZTQ4M2EyYzk0NTg3MTdjNmQ3ZjRlZDQ1ZDViZjU0MWU3ZmYwYzJmMTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f74b715029c04876ad5503e976f0b28f",
+      "statement": "Graph.run takes the context as one positional object or builds a SimpleNamespace from keyword arguments, executes self.order strictly sequentially storing each node's outputs in a results dict keyed by node instance, and returns that dict; each node executes in a traceable run named after the node with the node's run type, with inputs resolved first and exposed via process_inputs so traces show only what the node reads.",
+      "evidence": [
+        {
+          "resource": "repo://python/openevals/graph/__init__.py#L259-L270",
+          "version": "repo-lines-v1:sha256:170ad247e3b5916a383928c3400565979ebd480837530cb2b63d4f847a5a1372:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2YjgxZTk1NDlkMWNiMDQ3MTZhOTY1MDUyN2UyZjE1ZTQ3ZmNjYzE1ZjY2N2VlZDRlOGZiMThiOTc4OWFlNTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OTg3YjhiNmU3MzQ2ZDVhMDQzM2JhNjE3MzdmNTI0OTU2YjMzNWFjM2E1MmE3MmZmYjkyY2FmYjczZjlmYmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2YTdkYzg1MDc2NTQzMWJhNzcwMzkwYWZlNmVjNTNmOTQ3M2IxMTZiOTExYjllMDNjZjI2MTM3ZmNlZTBlNGUifQ"
+        },
+        {
+          "resource": "repo://python/openevals/graph/__init__.py#L95-L104",
+          "version": "repo-lines-v1:sha256:01e69416eda95866da3be78f63dc153a8214d27d5f3425150f705284d8606985:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2ZTJmM2FkZjFjMzE5MzgwMDAyZDZiY2Y1YWZkY2ZhNDg4MTc0ZjAxY2I2M2ZkYWFlY2U4MjgxM2ZiNWFhNDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxZGI3NjQ1YzgzNTcxMGFiM2YxYzA5ZDhmZTg1NjQ3NmU0ODA0MjE4ZjA1Njk4NjlmMjM4NGY2MDYyZjg3NTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiZjMyMjlmMzhiNzg2ZTk1OTBhODJkOGVhMTY5ZTY3MDM2MTBhMWVmYzE2NzEyOTJmOTRjYmNhZWIxMzkyNTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a0464b3e6cbb4406945acb3d9b4a5cf3",
+      "statement": "Graph.as_evaluator(node, key=None) returns a callable evaluator(run, example=None) that runs the whole graph and adapts the chosen node's outputs into LangSmith feedback: a 'score' output (or the sole output) becomes the score, a 'comment' output becomes the comment, an explicit key is copied into the result, the closure is renamed to the node's name so feedback is named after the node locally, and nodes outside the graph or multi-output nodes without 'score' raise.",
+      "evidence": [
+        {
+          "resource": "repo://python/openevals/graph/__init__.py#L272-L304",
+          "version": "repo-lines-v1:sha256:c5be9e7b64108d1ac30123575a059899962bd6693ff2b9fc1d4b7ce43268f769:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2YjBkNTUzNTIxNmMzNzAwOGY2MmYwZWE5ZjI2ODZjMGQ2YjZjZGRmY2NkMTZkOTBhZWIzNWZhN2YyYTgyM2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4NTZhMjE4NDUyMjI4MTE0ZjhmYzBhYzY5ZDY0MWY1YWMxMmIzNDUyYWMxZWM2YWJhODVkZTE5MTZkOGM0MDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e5f67c12f504432b92b148205e4bb177",
+      "statement": "Graph evaluators bypass the package's shared evaluator machinery: instead of _run_evaluator_untyped with EvaluatorResult objects, __ls_framework/__ls_evaluator/__ls_language metadata, and test-case feedback logging used by mainline factories, as_evaluator returns plain {score, comment, key} dicts and relies on per-node traceable runs for tracing, with no multi-result dict contract, metadata channel, or async variant.",
+      "evidence": [
+        {
+          "resource": "repo://python/openevals/graph/__init__.py#L272-L304",
+          "version": "repo-lines-v1:sha256:c5be9e7b64108d1ac30123575a059899962bd6693ff2b9fc1d4b7ce43268f769:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2YjBkNTUzNTIxNmMzNzAwOGY2MmYwZWE5ZjI2ODZjMGQ2YjZjZGRmY2NkMTZkOTBhZWIzNWZhN2YyYTgyM2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4NTZhMjE4NDUyMjI4MTE0ZjhmYzBhYzY5ZDY0MWY1YWMxMmIzNDUyYWMxZWM2YWJhODVkZTE5MTZkOGM0MDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://python/openevals/utils.py#L179-L296",
+          "version": "repo-lines-v1:sha256:416c5920986bb852daaf9b0f2385fe6230b73c9a4d885546515ac3e8be87261e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhYTk3NzFmZmUzZGY5YmQyMjUxNzdmOWU2OTExZmFiNDkwODk0ZjI0NDdkYjQ4NjA2NDkwYzczMzc2NGRmYzU5IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyZTZiMzBhMzgyYmQ1MDJkYjlkMWZlM2U4ZmNmMzNmNTllNmJmYjg3ZWYzYjU2NjI4NzM4NmViNTJmNTlkNjE0IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI3NzhhZjAxZjE4MmRlMmEzZDQ4MWY0MTgxYTY1Y2VjMjVmNzc5YzIzMzZiMTNjNmZkZmEyOWY4MzkyOTY3NzFiIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkZjEwZGM4ZjBiZDNhMTM2YmI2OGEzN2VlNTI0YWZiZjBlODA1YzllNmU0MGIwZjEwMzQyNDJhYzFlYjFlNzM2In0"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-22T09:30:22.580Z"
+  }
+}

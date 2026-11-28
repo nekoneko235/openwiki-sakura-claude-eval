@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:200061321a7074ded9227ba274e95692f8acd08667a74c066d6d2914c8a43910",
+  "claims": [
+    {
+      "id": "claim_83e0a915c2194a459c6e6c8b159dfbb2",
+      "statement": "The structured-output evaluator is exposed as `createJsonMatchEvaluator` in TypeScript and `create_json_match_evaluator` (plus `create_async_json_match_evaluator`) in Python, and both implementations follow the same three-stage pipeline of flattening to per-key entries, scoring each key, then aggregating, with the factory body only wiring the judge and choosing the result shape.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/json/match.ts#L551-L584",
+          "version": "repo-lines-v1:sha256:70c8f4284b886198c94f9e189556900ffed4120e78831180b73e9c8a399754bb:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0YTFlMzNmMzkwOTAzNzc3OWM5ODRmMGE1M2I4MjQzZmEyZDcyZWU0ZTAxNTIzNjc5ZjgyODBkOWE5YmMwNzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkMTA2NTQyZmViZTdjYzZkZWE0OGI0ODRiMTU2NTk0YjYyZDdiYTdlZjMyMTdjZmZkMDhiM2NjMjIyZDVjZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyYmQ1ZTJlMzliNjdlZmQ4MzdjN2U3Y2VmZjViZmMzYmI0NTkzYjk1NDEzMDZjZGM1YTU2OTEzN2ZkZTVhMmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3OGZjMjRlOGM0YTc3MzZhYmE0N2VjMWQ3YTc4MWUyNjM0OTk2OGQwZGY1NzBkYTU1ZjlhYzMyMmE3MDcyMWMifQ"
+        },
+        {
+          "resource": "repo://python/openevals/json/__init__.py#L1-L13",
+          "version": "repo-lines-v1:sha256:3fb4975a6fd036c9b3c78775b10f872c60cf45c501acb492e5acd3a019d155d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlZTlmMTk0NTQyYTMwNTVkMzEwN2NkZDdkNDdiMDViNmM5OTEyNTI2ZWNlN2Q0NTFhM2IxMThjZGEwYzNkNDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://python/openevals/json/match.py#L455-L510",
+          "version": "repo-lines-v1:sha256:cad7c4120001705596d2af9bddad47cb4eeac99a7252e1c0ff1c7bde6e8a3a36:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzZGVhMmU2OTkxMzY1ZThjYTU4ZDlkOTcyNDhhMWRmZTBhNzY4MjdkZmJiM2Y1NWJjMDczYjFkOGU0Mzk4NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZjUyOGNmODIxNGUwNDVkMGFhNGNiNDJmMzI5NTBiNzRjYjEyNDMzYmIzYjMwYTdkMjA1YTZhNjE2Yzc3M2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkZDFlNTgzOTkxNzZjYzJmMDMyYmVhZTAzY2M0MmJmYjE5NzQ4NGQ3NDU0Y2UwZGY2NmM5ZTIwZDFlNGI5NTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxOTA5M2U3YzE0MmFhZjU2MDkzMjZjMjI3ZjY5ZmM4ZWYyNWI1MDE4Y2Q2NTQyNGMzY2U0YjFjMTAyNmEyNjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a4d2eecef8dc4f4b96593c6b96fdbd39",
+      "statement": "The factory rejects a rubric without a judge or model and rejects a judge or model without a rubric, in both languages: TypeScript throws at factory time and Python raises ValueError via `_validate_parameters`, so the two options are strictly mutually dependent.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/json/match.ts#L563-L568",
+          "version": "repo-lines-v1:sha256:eaf1ea6c8ca82d347819557d3bfdab9657b01d95062f7b587fdecc86b2c5fb66:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjNmODUyMDFmOTQxZDk4YTJhYzcyN2EzNzJhNTk3NDkwYjMxNmM1OTJhMjE1YmU1NmYyMTRkMmMzM2YxNmY3OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjY5MTNlOTEzMzg0NjVmYTU3NzQwNGQ3YWVlZmI0YzM5ZGQwMTY3MDA0ODc0OTE0OGM3MWUzNjRlZmUwMzlmOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmRmNmJiNTc4MGU4MTg0MjAxNjk0ODVhMDk2MjU3ZTI2ODhlYjViNmM0YTA4ZTVhODE4Y2RkYTQwNzRiZjkyYiJ9"
+        },
+        {
+          "resource": "repo://python/openevals/json/match.py#L44-L64",
+          "version": "repo-lines-v1:sha256:cd0a9d7961bc2d4a2aa53a014bd0fcef418f3037d7b526b9f03dd1255f38c634:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxY2Y2NDZiZDk1NmY4ZTdlZjNjZGY0ZjZmOTJiZTI0OGJlMWQxNWQyYzU0YzdkZjIwZjVjMjE0NWUwNmFjOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0OGY4MWNlMTkxOThiNTQ5NWM4Yzk5MTZmYjkxNDFjOTFkZWFkOTk1ZTE5NjAwYTJlYWZmYWUzOGY4NThhY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczNWU2NGU0NTU2YmY5ZjQzOWIzZTY2MWViYTIxOWVlZjQ1Y2ZkOWNlNmM0NzcyODE1ZTM5ZjA4M2E0ZDUwZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzZGYyYWNmMDZlOGMzZjAzYzcxMzVjNmU4YWM1YTljYTU0MzJhYmUwNmE3NGFjYTBmZGQ5YTUzYTAwOGY5ODcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ffa300443a9c4ce794ea7558eb1353be",
+      "statement": "A list `outputs` with a non-list reference is an error raised during per-call preparation rather than at factory time (`If outputs is a list, referenceOutputs must also be a list` / `If outputs is a list, reference_outputs must also be a list`).",
+      "evidence": [
+        {
+          "resource": "repo://js/src/json/match.ts#L114-L121",
+          "version": "repo-lines-v1:sha256:2f49c8e5b43d010bf2633ec55701281e60f28ff06b15ec61097e19f9678d3c40:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGFjNDg5MDhkNmE3MjQ3Y2U5YmY4ZTAwNGMzN2FkYzk4NzkzMTQ5MGE2NjhkMjFmZmQ2OTRkZGY4ZmZiNTZhNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2Q3MGNjOGM2N2ZjOTk3NDg1ZTZhY2EwYzQyODFlYzMxNjk3ZWYwMTcwYjM4MTI3YzFlOWI0MzBjNzE3YjU2MSJ9"
+        },
+        {
+          "resource": "repo://python/openevals/json/match.py#L91-L98",
+          "version": "repo-lines-v1:sha256:f39ceba04cd35e2a9a3935af2e7bb6c9a119a9a55f90e99a97f6fa308971af27:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWNlMmFkODFmYzJjMGZjMmY5Y2NjZDNmMzliNjkwOTk3ZGYyODg1ODgyYjYzZTkyY2Q2YTY5OTBmMTI4Y2ZmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmQ5N2Y1NDU5ZjJiNmI1MjE2YWY5NmY3Mjk2ZTYxNWExYWNkOGQ2YzFlMTJhMTg3NmRkZDNkYzYwNjAxYjQ5MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6030893455b346f79b38dd98ce43843f",
+      "statement": "The allowed `aggregator` values are `average`, `all`, or unset and the allowed `list_aggregator` values are `average` and `all`, but both are enforced only by TypeScript types and Python `Literal` annotations — an unrecognized value falls through to the unaggregated branch instead of raising.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/json/match.ts#L12-L13",
+          "version": "repo-lines-v1:sha256:af1fe011b7a88d39f510c5e95b0e03a30c8e466dc3d796233001c490e03f6ad8:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWYwMjNlNjRhY2RhYzdjYzQ2ZTBjYjY0NTE5ZjZlZTQ0YzIyNDAyZGUwNjNhMDJiMGNhZGVlYzc1NTQ3MmQ4NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmE1NjA1ZjU2YjJiYjdjY2EwNjc4ZjNmMmM1NmU5YWY1MmE1NDFiODE3Nzk4OGEwZTIxMTcwM2I2MjcxZTRhZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGJjNzgyNGVlODk0MDEwYWE2YTc2ODMzMTFkMjg4YmVlZTliNTc4NzFlOGM1Y2YyYTYwNzFhNGFiODUyMzgzYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjY4Y2JiYjFjMGEzZWFhNzFjOWUzMWUyMzBkZGM2MDU4MzMyYjdhY2Y5OTQ1NWViY2FiYTNiNjkyZTYwN2VlOCJ9"
+        },
+        {
+          "resource": "repo://js/src/json/match.ts#L383-L398",
+          "version": "repo-lines-v1:sha256:8ebbe2e8907cc2ccec46b0537978bf2cdacf458f5b6602cca75aa074f0ce233f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlYjNlNGU4MzY2N2Q1ZGI2OWQ3ODIxNmY2ZDZhMzQ0NDFkYTYyOGU5MGE3NWZiODVjOGY1ZTk2NDI0OGJmNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NWI3MGJkYzkzYzQwMmI2ZmViNzJlNTNjODQ3NDk3YjMwY2U4NjY0MzE3ZDc1YzFlOGFlNTY2NjM5NjgzZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1YTQ0YjVkNGM0Nzk4MzNlZDQzMWM0OTIzYzc1OGZlNDg0NTQ2NGVlNGQ3NDExNTZmMzk5YWE5YmRmMDFhYjAifQ"
+        },
+        {
+          "resource": "repo://python/openevals/json/match.py#L334-L360",
+          "version": "repo-lines-v1:sha256:fe4ef9d539fbcbe995a74a2f6edc9c774817a01779907af3b74ccdcecdfb3421:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlYmFhMzczOTk4YjVjYjI0NjQ2MzM1NWExMjVhYjljYjQ3YTdkYmU5OGQ4NjgzODMwYmIzMTA3ODc3MDk1OGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllY2NmNjM5NzA2MTNkMDI4NDdjY2Y1YThlNzA2YjUyZmNiMWMwYzQwNmE4M2VjYzA4NDA1YTM0MDdjOWQxMDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwNjdkZTU1N2YxOTcyOWNhNmNiM2ZkM2QxZWQyNzkzZmFmNTZhYzNkYjE0OGU0MGUyZDEzOGE3NmNhNjI5MGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmZDkyN2U1ZGY4MWQ1NTIxNGZjZWQ5MTYzOTJiNjU3ZjkzNWM4OGJlMTg3ZWQyNGYwODRjYzc4ODVhNDVlZTYifQ"
+        },
+        {
+          "resource": "repo://python/openevals/json/match.py#L455-L500",
+          "version": "repo-lines-v1:sha256:1edece9058284d74d636d8a93dd0f2720751ee19704921a3fff0fd2bc3d503b3:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzZGVhMmU2OTkxMzY1ZThjYTU4ZDlkOTcyNDhhMWRmZTBhNzY4MjdkZmJiM2Y1NWJjMDczYjFkOGU0Mzk4NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkZDFlNTgzOTkxNzZjYzJmMDMyYmVhZTAzY2M0MmJmYjE5NzQ4NGQ3NDU0Y2UwZGY2NmM5ZTIwZDFlNGI5NTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhYmI1NTNlZGZhZjg0ZDNjNTZmM2Q5NmExMmFkYmUyYWQwYTcwM2JjMTBmNTA3NWYxZWM2NTc1ZGIyNzQwNTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_af15dc8507cd4d02bc17617423d685e2",
+      "statement": "When `outputs` is a list, both sides are flattened into maps keyed `<field>_<index>` and `useListReducer`/`use_list_reducer` is set, after which every stage recovers the base key by stripping the segment after the last underscore, gated on that underscore not being at position 0 so field names containing underscores survive.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/json/match.ts#L114-L126",
+          "version": "repo-lines-v1:sha256:b248fefb75e0ffed6c4c2c96e8988f6d8fc42aa7134634e057a99658b628fd30:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhM2IxNGQ2NDdiNWFmNTJmMWNhYWYyNGZkNzJiM2I4NDQ0ZjQ1ZjUwMzhlMGE1OGMyMGVkZjRkNTFiMzFlM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhYzQ4OTA4ZDZhNzI0N2NlOWJmOGUwMDRjMzdhZGM5ODc5MzE0OTBhNjY4ZDIxZmZkNjk0ZGRmOGZmYjU2YTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmOWM1Njk1NTQ5ODFjNzkwMzY5YzFmOTRkODg3MzlkZDBlOWI3MTRhNmJkNTMxZmM3YjczMmRmNTVhNTI1NjcifQ"
+        },
+        {
+          "resource": "repo://js/src/json/match.ts#L300-L306",
+          "version": "repo-lines-v1:sha256:d13c0e6927a5269d25d5104f647c43cf139fc831ec727731d4d46c9113642444:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQ4NDRhNWRjMDUwODM3NWQwMjY0MTA2NTJhZDUwMWM3MDYwOGZjNGRmYTJkZThmNzdmMzI2YjI2YmZkOWNhZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTc5MmY4NDdiYjIxY2IyOTJkZDA5ZjdmYTZlN2NhYzRhOGMxNGQ5N2QzODk2MzNiM2QxNTIwZWExNGI1YjFkYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmJjN2I0OTVkZDM1MjQ5MDY2ZGM4ZDBmMzU5ZGQyM2YzZDNjODE5NGIzYmMwZmU0ZDgxZTA0ZDgyYTQ2N2MzMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWUxOWIyMzIxODI4ODAwYTFmMzk5MWQ4ZDBmYzgxNTI4NGQ4ZDg3NzY2ZWJhMzJkMzNiMmMxMzdlMDU3NTNmYSJ9"
+        },
+        {
+          "resource": "repo://js/src/json/match.ts#L648-L661",
+          "version": "repo-lines-v1:sha256:ed659d9fde1b9e264be1e1d9ed62cdc194ff92a81b082d78f17bece487bace1a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzM2FiYTliYWJiZTM3N2M5M2YxYjZhN2YwNDZjYWEzMTVlYzYwNzYxZjhjYTYzZjI3ZDY3MzZjODJjNGExMjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmYTYxZjlkNDMyZDY5NjhhMzRkMTU5YmEwMjBmYmI0OGJhNGE5MzdhYzgyNGFiYzQ4YWM2MTc1YTk5MzM3OTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwOWNkZjM1Y2FkMTJjODA3MDU0M2ZmYzVhYmQ3YTdlYjgyYjQwOWZkZmZiOGI0Y2Q2NTg0NmRmNmVjNmIwMjAifQ"
+        },
+        {
+          "resource": "repo://python/openevals/json/match.py#L269-L276",
+          "version": "repo-lines-v1:sha256:02a1db66af36e34d2eed9f5567ca06ecf33b00ef34481220f14da27c3cffb018:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmM3MDE2YzFlNTYzMWFkZDIyNmZkZGMzMDlmMTY2ODBjYWNlNTUwYTViN2Q4ODBmN2QwZjRmMGVkOWY2NzFkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFjYTliOTAxZTkwM2I0MWU3MWQyMzhjMWFhMzRmNTczODA0NzBlMDNiNTM1ZDE4MzlmOWNhOWZjZmJiYjBjYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2QyM2QzZDJjMjVjODEwNWRlYmQ4MDdlNmVhYjcwNzFiNjIzM2RlMjEwYTIxYTY5ODNlNjQ2YzMxMTBiODU0ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODhhN2VhNjJiYTdlNjFhNmQ4ZTkxYjZjYTUzZjkwYjgzM2ExNzBjODRiZTlkMGM4NThlMTVmMjUzZTZjZDZhYyJ9"
+        },
+        {
+          "resource": "repo://python/openevals/json/match.py#L592-L608",
+          "version": "repo-lines-v1:sha256:27d98647222525420038a716547ec0592a0fe7375544c826d0dfe32fc8266cf0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0ZGE5YmRlM2U0ZmRjOGVkNGVmMzVhMzA1MmVhOGJhYzg3NGNmNDRhODU5NjZhZWM4N2UyMGU0NDllM2MwODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxNzk0MGFjYzFlNjM4ZTkxMTg4OTE1ZmM2YjdiNjUyMDIzNGI0MTQ5OGQ2MjIzMzNkYjRiNjI0NTE4OTM0MDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhYjMyZGNjZTk3Y2RjMTAyOTQyOTUwZGExNGVmMWM1YWE2YjdlYzlmYmZlOWQxZTBmMDgwOGYyMjE1NGIyZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhOGJiNmQxMmQ1Mjk0OGQ4MzQwOWM4NWU0NjIxYWQxZjMzOTkyYThjYTIyYzFmNzE3ZDE2OGQ3MjczYjU2YzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_151ae53d17624ea5a93ad09abe7861bf",
+      "statement": "In `ordered` mode elements are paired purely by index position with no matching, and any element beyond the shorter list gains an unmatched entry so the length mismatch is scored rather than ignored.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/json/match.ts#L126-L144",
+          "version": "repo-lines-v1:sha256:6cdf689a525e78a24cc39807f4f1b83236f7819d0933ec8011683aa73f9b14e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhM2IxNGQ2NDdiNWFmNTJmMWNhYWYyNGZkNzJiM2I4NDQ0ZjQ1ZjUwMzhlMGE1OGMyMGVkZjRkNTFiMzFlM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxN2FmMTEwMWM5N2I3YzJmNTI1NDA3ODJlNjM0Y2M0NDQwZjBlOTcwMzQxZTUyZjk3NTIzMTFkNzhiN2Q3ZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1ZGVmNTcyNGYzYjYzNTBlYjAxZGU5YjNjODYzNjAwNDk3OGZhMzdkZDg2ZDVhYTViOTk5M2Y1NDE4ZTg2MmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4NDc3Yzc2YmJmNzc5ZDYzYTk3OGZlNzM1MDQ2OTIzZWI4YWFlZTAxZjRiMTM4N2M2ZWI1OTRhYjQ0MDIzNzUifQ"
+        },
+        {
+          "resource": "repo://python/openevals/json/match.py#L103-L119",
+          "version": "repo-lines-v1:sha256:adaabb43e521c7ea3d7b0cbebb8e31a90a7a5c7200b1932b3080bd359602d632:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5ZTljM2YyYWQ5ZWZlNjdiMWNhMWY2ODg4NGU4OTM4YzAxMzFkNjk2ZTA1NmYzMTQ5YmU5MmIzZjZmNzg3NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4NTE2OTk3M2IyYmM1MDhiYTIxNTBjMWJmY2NlNjA1YmUwZjU0OTNmYTY2OTY1ZGUwMzBmN2QxYjA4ZWU4NjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxZmJlM2MzZjFiMjAwYzFkMWY5ZmNmZmI0MDY2Yzc0YmM5ODQwMDgyMmQ5NjNlOTFjZGYxOWY5ZjliZmJjOWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ad00f3947bd9459998c0986425041b51",
+      "statement": "In `superset` mode the matcher walks `referenceOutputs` and greedily claims the best-scoring still-available output (re-indexing the pair under the reference's index), so surplus output elements are free while surplus references are penalized.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/json/match.ts#L145-L195",
+          "version": "repo-lines-v1:sha256:11bae613a6547949b8fd140a705ffd36d8e19d1c2a9824d0fb04c574b3afaf28:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiOTA1MDY3Zjc4Y2ExNDZmZWYyY2YzOTMzMzQxODU4MTJlNjk3N2IxZDI2OWI0YjIyNzI4ZjgyZTM4ODRhOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0OTA3NTE1MWYyNWNjNzY0ZTEwMDlhYjFlYTE1OGUxYmE0M2VhOTY3Yjk5ODI2OTZkNzRkMWY2YjgxMWIzZGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwN2UzMTllMGY4OTZjNzI3YTlmODZkODgzYTUxYTI4MDI4MWUzMTZiMGIyNDRjZDVmMzc5NzBlZDNlYWY1YzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiOGFmYjMxOTYzN2ViODgxMmRkOTc2ZWVmYmY5ODdmMzkyYzAzYTNiNjY3NTllNjczNjE2OWRmNjkwY2I5Y2YifQ"
+        },
+        {
+          "resource": "repo://python/openevals/json/match.py#L120-L174",
+          "version": "repo-lines-v1:sha256:d8b07dff52f9e14ee783286a43016dd74f6652dc8b058d552235aa2303fa89dc:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyYTFjNWQzMTViNjkyMzc0YzNkMmE0N2Q4Mzg1N2YyMTRiODNkNTU0MjBhYzBhODg2MDg5YTY3NmNmZmY0ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0YzEwNjkyNTBjMmRiMjkyNzhiYWI1NjZjMDE5N2U0Y2U3MDA5MTdjMTNjNWNlMTE1ZGI0MTUyZDNiZjkxM2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlMjFmM2I0YmM4NWRhYzI5YTIyYjg5YTU5NGU4N2YyNmE5ZjBmNWVlY2QxZmYyZThmM2IzZjEzNWUxOWMyZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5YmYyOWUzZjFjOTQ4NDk0OTAyYTUyZjVkNjEzMjEwNTRhZGMyMTkxNWZjOTY5NTY2ZTY5ZmNiYWFjNTczY2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_09c1f2c53550433b82476877ebd5f681",
+      "statement": "In `subset` mode the matcher walks `outputs` and greedily claims the best-scoring still-available reference, so surplus reference elements are free while surplus outputs are penalized; the initial best score is -1, so a candidate pair with zero shared equal fields is still consumed as a pairing rather than left unmatched.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/json/match.ts#L226-L253",
+          "version": "repo-lines-v1:sha256:419b74ddc753328ea8c1ec9d25b5266aaf5ef7238a74824366559fecf2a00d2b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiNTM2YmJmM2UyYjhmYWExOWE4YjU2NzIzYmM4Yjc1MzFkYTgxM2Y5NjlkMDE2YmRmMjE1ZTJiZmMxMTJkYTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjN2QyNWFkYzU5NTc5Njk2MWM0ZGVjZmY2MDkzOTVhZTM4NDI4ZjhkZGZlYjE2YTk2NmRhMjgxMDI1ODQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiMGExNGU5Y2NiOTdmNTFiMDdlMDJhODc5NWIyZjU2YmViZjM4MTM0ZTIwNjE0YzA4NmFiMzIzMjZjMGFjMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0YWRmMjFmYzE0MTA5OGViYTE2NGNiOTM2NGI2MmY0NzBhNTcxMzRmMDEyMGIzN2QwMGVkZTMxNjgxZjVkYzcifQ"
+        },
+        {
+          "resource": "repo://python/openevals/json/match.py#L213-L235",
+          "version": "repo-lines-v1:sha256:c14de5eb30f769bacb39a012fdc9c3676536c527c94206faa7c61135628c6118:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYjk0YzYwOTUzOTZkNjY4NGQ2YmE4ZGI4N2RmMzIwNTFkMTMyNTIxMmUzMGM2MDAzZGIxNTU1NmViNjc0NGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyYjYzODBkNGY4NjYyYjUwMjkyMGYwZGJhYjE5YmYwZTRhMTZhNDE2OWFlNjQ3NTQ4MzFkN2E5OTI0YzIzMGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4YzcyZDQ0OWI2YmY3NDhiN2UwZDlkZDM3ZDYwZmU0YTlkYWFhM2ZmNWUwNzM0NjhmMzBkYzY4NzAzNWUxNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljY2M4N2UzYjNjM2Q1ZjU2OTQ5MjgzZWEyZjEzOTBlMWJhZmZmNDBlOTEwY2M0M2NlYzlhODk1MGZiZjIwYTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c66132369e4847fdbf63785a146a358d",
+      "statement": "`same_elements` (the default) layers two mechanisms onto the greedy pass: an exact-multiset prepass that filters records to non-excluded non-rubric fields and, only when it claims every output with equal list lengths, substitutes exact pairings for greedy ones; and a penalty pass that emits each leftover reference under a dummy index so it scores 0 instead of disappearing.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/json/match.ts#L190-L291",
+          "version": "repo-lines-v1:sha256:04ec2142dc4b800895872eb0fec153b39a5a1c4b96fff65ae0d9d6aa559ea2d5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmN2UyNDU5Mjk1OTBkMDZkYzFiYjNlYzVmY2Q4ZTE3MGM4MzY0MjYxMDI2ZmExMTI2NzhkNTlhOWQ4MWRhYmNiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1NWVhZmNmYjRjMjI1OTExYTkxMGZjZTBiYzNiYWViYjE2Y2ZmYWIwMGVkNjZjZTQxMmViNWIwMTVjZjI0MWQyIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIzZmE1ZjYzOWI2Nzg4OTdlNGY4MTkxZTgyOGRkNDYwMzNlYmRhODU3ZjRkYzdkMmQ2NzZjZDY1YTM4Nzg4MWQ5In0"
+        },
+        {
+          "resource": "repo://js/src/tests/json_same_elements_reorder.test.ts#L1-L91",
+          "version": "repo-lines-v1:sha256:9804cfa24d0332db5624142139c8a7ad99d66e5877ebcac89d3a23ecb591c0e0:eyJzZWxlY3RlZExpbmVDb3VudCI6OTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzYWE1NjY3MWY4Y2M0NDIzZThmN2U0NDJiMDk2YmVlNmQwOThlYjc5YTdhOWI1OTAwMmM5M2JlMWQ2ODA0NGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://python/openevals/json/match.py#L175-L266",
+          "version": "repo-lines-v1:sha256:d87b6b4cf3dd2f5dc9a968f53fae90b5a520d4fe434107efe778a28e16ff5d96:eyJzZWxlY3RlZExpbmVDb3VudCI6OTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwODBkMDk1OTYwODlkZWY5NDhmODdkMTI3OGZhMDU3NDBmNGFkNjFiMDBmZWM2ODEwMDgyY2E0ZTAzNmQ5NjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMzAwMzZlODNiODZkMDk5NmRjZGQxYjVhOTg3YTc1MTc4NjkwYWFkZjc3MzYwZTM4MWE3OGJlYmYzNzQ3ZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxYWI4MTZiMzI3MTI3Mjg5MDY3NGUzNzEwOWI0NzU5MTE2N2E0ZGZhOTQyNjJmZmUyMTMyOWUyNjhlOTVlMmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyZTJiZWIyNGMzMTRlOWU3ZjY5MTAxOTE5ZjUxYzU0ZTNlN2U5NTRlMzZlYjYwZGU5ZjUzNTQ5NjRkMmEyYTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f30d071894784b219ce66d398706c519",
+      "statement": "`excludeKeys` and `rubric` partition the base key space into three disjoint treatments: excluded keys are skipped entirely and never enter the score set or any denominator, rubric keys are routed to the LLM judge, and every remaining key is scored by deep equality as 1 for a match and 0 for a mismatch or for a reference key missing from the output.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/json/match.ts#L300-L360",
+          "version": "repo-lines-v1:sha256:ba6364e0ee6dcb20f94f853924fc8398cdf0ca11881ecf932825098a952e4acc:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkODQ0YTVkYzA1MDgzNzVkMDI2NDEwNjUyYWQ1MDFjNzA2MDhmYzRkZmEyZGU4Zjc3ZjMyNmIyNmJmZDljYWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiYzdiNDk1ZGQzNTI0OTA2NmRjOGQwZjM1OWRkMjNmM2QzYzgxOTRiM2JjMGZlNGQ4MWUwNGQ4MmE0NjdjMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3ZTA3NzVlOGU2ODY5YTZkYWJmYjc5YmU3NGE0ZTQ2NmFjMDY3MmU0MGUwMGE0YmRmMzk2ODc4MzllYzEyOWQifQ"
+        },
+        {
+          "resource": "repo://python/openevals/json/match.py#L269-L316",
+          "version": "repo-lines-v1:sha256:4a451a21b5441806afda97c4786a710ff24a94782bf2085ff478ac2d603c8fcb:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjNzAxNmMxZTU2MzFhZGQyMjZmZGRjMzA5ZjE2NjgwY2FjZTU1MGE1YjdkODgwZjdkMGY0ZjBlZDlmNjcxZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczNzZiY2ZlN2M4ZDdlZWM4NTVlMDE5NzJjOTUwYzIyZWJmMDg4Yjc0MzE4ZDQ1MTQwYzEwZWRjOGY0MzBjZjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkMjNkM2QyYzI1YzgxMDVkZWJkODA3ZTZlYWI3MDcxYjYyMzNkZTIxMGEyMWE2OTgzZTY0NmMzMTEwYjg1NGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2YzI1M2M2ZWFhMGZlYWIwODgzZDBiMWVmNWQ1NGZmYTQxNzMyNDBiZjgxNWQ0MzBmNmI4MzU1YjdhNWFkNzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_df79b90f018546c9accff585abbe4566",
+      "statement": "For rubric keys the evaluator does not score locally; it builds a JSON schema for the judge, where `useReasoning` (default true) makes each property a `{reasoning, score}` object with both required while false makes it a plain boolean, and the judge prompt is assembled from only the rubric-graded keys so deterministic keys cannot pollute the judge's view.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/json/match.ts#L318-L350",
+          "version": "repo-lines-v1:sha256:565c948a370fe195e19939227e6c2d6776104f5760f86bdeac0a2cc7b19768ce:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyMjBiNjhiNTgwMTNiOWQ5NzI3ZTNlMzgxMjdlODlhODRiZGE4ZWFmYjkxMWQ3MjE2YzNmMzYzZTZmYTllZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkMDI5NGU4NzhjYmYyZmEzMWNlOTQ3MzJjMThhNWJhYTdkMTc4N2JhNTA1NGY1MWU5MDFjYTI5NDY1Mzg0OWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0NGQ1ZDJlM2NmNGZmZTk5NjI2MWUyYTlmMTUxOWZmZmY0ZmIwM2VjYzM1ZThlYjY1NDI0ZWY0Mzg0YTRhN2IifQ"
+        },
+        {
+          "resource": "repo://js/src/json/match.ts#L600-L626",
+          "version": "repo-lines-v1:sha256:8db6eedbce08022b18e2d8297827e2865d9cdc2ced427f1e9e4885c2bdecfd82:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiNDEwNDkwMzU3MjgzNmU3ZWMzNGUwNWUxNDlmNmZmNjI4MjJiMzg5YmIzOThkYTMyNDE4NGFjZGZlNjlhYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlMGQ1ZDg5Mjk2YmNiYWZiN2EyOGY2ZmQwNzBjNDFlMjI4NmU0Mzg3NzRjZjIzMGFmNWI3YTJjNmE4Y2FkZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiNWQ5YmZiYjYxOGVmYmZiMmYyNzBlZDIyM2Y2MWI2NjQxZWRjMTMzZmU2MWZkNTNkZTdhZjljOGNjYmVmODQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlMmM5ODkyM2FmOTM4NWY2NTkyNDMyNjM4Mzc3NjNhYzJmMWRlZDAzZGY5ZTRjYzllNWQxMDgzZmUyYWIwNTIifQ"
+        },
+        {
+          "resource": "repo://python/openevals/json/match.py#L284-L309",
+          "version": "repo-lines-v1:sha256:3a5ca76bbb8fb1cb375316108e96d6ee8f15087ec3d7ab59116d8a7ccecd812b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5YTBhYWRkZjY1NDlhMTA4OWI5YjNhMzUxMzRhY2MxYzk1ZjJkNGRkYzFlODdiMDYwOTRlMzFhYWRkYjg3ZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmNDBlNzI0MzgxMjcxYTIwMzQwOTcxNTFhNTE1MjBiOWY5M2M4ZjBmYmYwYTkwM2E5ZDljMzhmYWU5NzUyNzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwYThlNmIxZGNjODNhNGFlZTg2MmIwMTRlMmEzODY1NjVhODUzNzMyOTlhNWU2YmYyZDBhNzYwZDUxY2VkNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmNmMxZTZlOGU1OTg2MDI1MzI3YTBhZGM5ZDI3OGQzM2NlNGY5ZTU4Yzk4NTRkYjM2ZTU3MmYyNjVmYzBlM2EifQ"
+        },
+        {
+          "resource": "repo://python/openevals/json/match.py#L536-L560",
+          "version": "repo-lines-v1:sha256:d556fedd17952f5b00a68de5755ab300254eff0087e50331235b8de23e22637c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlNzgyZmRmZjgyODBlNDc4OGI5MmM2ZmFiYTQyMTVlMzA1Yjc0ZTVkMmEwYmZjMDhhYzRjZTk0OTljYWJlZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhNmZhNTYxZWFjNGNkZWYwYmYzYjJhMjRiMDhjMDlkYzRkY2ZlNDA1NTlkMTUyN2Y1NTQwNTBkOWE0OWNmYTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlZDEyOTgzMjAxNWE2NWVhNTc2YWIxYzBlYmIxNDc4ZjE5MjU3MmZlZGRkMjZiOTFmNGMxMjFkZTYxZDk2ZjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9e376b55461b451fb68cd4d38547d902",
+      "statement": "The shared SYSTEM_PROMPT encodes two judging invariants the tests rely on: each key must be scored on its own criteria without convolution across keys, and discrepancies not covered by the criteria must be ignored, with a None-versus-non-None comparison scoring 0.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/json/match.ts#L62-L75",
+          "version": "repo-lines-v1:sha256:533bb2ff2283bb5455ebf6cca1e5ccd680a7960cb58cf310b2bae850a5686a02:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyMTg0OWUxOTZlODAyZmY4YzVkNTk1ZjNjNjYzMzY2ZDdlM2E1YjU0Y2Q1ZTZmYTRiOGE1MDI0M2FiNDRlMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiZDhlZDc2ZTQ1NWMxNjc1MDNiNzg4ODI4OGQ0N2U2MGE2OGVmZmY3MDk0ZDc2OTViMzIzODRhMzhmNzk5NTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzNjVhNDJmZGNjOTgyMzUwYjY4Y2QxZWJhYmU1NzUyMzBhYWI5Yzg2ODVlZTUxZDc1ZTNlYjBlZTcyYjdjYTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc4ODk1ZWJjZmFkZmYxYmM0YzcxNjM5N2ZkOTZmMDdiNWNhMTA4ZTcyYzkwZDc0NDQwZGNhY2I0ZTM5ZDA1NDgifQ"
+        },
+        {
+          "resource": "repo://python/openevals/json/match.py#L24-L36",
+          "version": "repo-lines-v1:sha256:e4b313dde0e7e10bdabeacdc0855748e906ecdc6fed1c3cbe2ff3cad1ef11a03:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllNmM5NzA5ZmU5ZjBkZDMxNmIyYTVkMzAzYWNiODA4ZTdjMDgzNWJlNTAwZGZjYThlZTI2MjAyMGY1NjJkNzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyNmMxOWNmMzMwYTE2NDc1MTRkN2E5YjBiM2FkN2I5MWI0ODVlZWQ4OTU1ZjNmOTdiMWEyY2M5Nzc1ZTk2MDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiNjkyODNkY2MzNTQ3MTI3N2NhZjRiNjVlYzQ2OWUwZjgwZWQ1Y2VmYmNiOWIzYzVjODMwN2NjY2Q0OTM5ZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0YzFmZDViNTY4ZWI2NjE1YTg4NDczMDk5MjE3MmFmYzg2NGZlMTY1MTRmODk4ODI2NWEyZmVhZjc2ZjJmOGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c468e222a05847e085159a0ab0443cd2",
+      "statement": "Feedback keys are built by joining with a colon against the literal prefix `json_match`, yielding `json_match:<baseKey>` when `aggregator` is unset and the single keys `json_match:average` / `json_match:all` when it is set, and the traced run name is `json_match_evaluator` in both the per-key and aggregated paths.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/json/match.ts#L478-L505",
+          "version": "repo-lines-v1:sha256:63e001c94a11506cd27390f63ce0ba8570aad0690143476a4d336e589f9a4be3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxN2FmMTEwMWM5N2I3YzJmNTI1NDA3ODJlNjM0Y2M0NDQwZjBlOTcwMzQxZTUyZjk3NTIzMTFkNzhiN2Q3ZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2OWRlMTE2YWExOTRlZDE0Y2ZhNzE4OGEwYmYyMGE4ZWU5YjA2OGM0ZmZjOWQ1M2M5MGVhZjU1ZTI5NTM5MDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwZDA0NTNkMDBjMGFjNjkyZjM3ZDg2YmM1ZDc1ZmQyMzhmYzRlNzkyZTk0NThiYjFjMzY5OWJlMzM2ZDNhZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiMThjMTBkN2M5YzkwMjY2OGYzZDA4ZTU1Y2M0Y2ViYzgxYjdhMTcwNTA3NDg1MjE1OTBiNDRjOTI1YTRjYTMifQ"
+        },
+        {
+          "resource": "repo://js/src/json/match.ts#L628-L645",
+          "version": "repo-lines-v1:sha256:a6bbd8c88116f0cdf8dcc7e75cb4f9cc554126ea108feb254d01c83eda49c876:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmYjM1MGVkMTdkNzc1MzFlZDUzNGFlM2M3MjIzYjViOGZiNzE3MmMzNDhjNWMzYTYyNjRjNjQ2ZGMxNzI2NTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzNTQ5Mzk3MTU4MzVlNzU5Nzk2N2QxMGFiNTM5YzhlNGY2YzcxMmFkMGY0N2M3OWQ1NGJmMDkyN2Q5MjkxZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmYTdmNDA4MWRlMzU1YzM5MmIwYzFkOTZjMTdiYzQ0MTg3ZDllOTlmZTMzMWFiN2FlYWI3NmNhZTc1Njg5ZmMifQ"
+        },
+        {
+          "resource": "repo://js/src/tests/json.test.ts#L15-L25",
+          "version": "repo-lines-v1:sha256:597bd1f1e6c74f1277ceaccee1372c4e23e3c87a2dc11b5451618096fcd1580c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4YzA0ZjdjNzY2NmQ4OTdlMGZkMDAxMmFlOGVlZWQwMDgyMGY1ZmYxYjdlMjY3NGYzYzIwMzk3OWZmZDNlZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzNjY1YmVlZDg3NTE0ZDVhNTk1Y2FlNGQ3M2IxOWE0NWQzYzc5NGEzYzVkYWIwOWNmODAyNDdiNGQ3ODNmMDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3YTQ2NWVhNDVmYjg1ZmNjYjVjM2IwOWNkYThkOWUyZDllMjM0ZGU1Y2Q4ZjBjMzA1OWQ1NTYxMWE0NTA3YTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2ZTIxMmYzMzJlNjhlZjkzMzM1NTRhMDJhZjA5Njg4ZTQ4NjA3YzE3N2Q0YmYwYmU1NDJhOWY0NjEzMmU5ODcifQ"
+        },
+        {
+          "resource": "repo://python/openevals/json/match.py#L583-L589",
+          "version": "repo-lines-v1:sha256:fd0d67216da315f77d774fef06f548b850915b3b6d52134e4f48b9f1bf551106:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjI3OGY4MDQyMTY5Mjc5NTQ2MTcwN2EwNDdhNDY2Y2NlNzdmNjhlYmQ1YTE0ZTdiN2Q4YmNmZDJlMzE0YzU4ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDU5OGIyZGFkZjc5N2E5NjBmOTc4ZWYwYTA5Zjk2NjRlMWNiODk4MDY1YzA2NTMxN2E3Y2M1ZmExYTc2NzQzNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDc1Yzk3MDhiNTY2MmQ5NTI5NWQ5ODgzMzZkODkxYTcyMmYzZWMzM2ZiMTVlZDM1M2NhNzFmYTY0MWVjMzExMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTZmYjk1YjhkNmE1YWYxZTkyMzc0YTkxYjcyOTg4ZTlhY2M2YWUxOWE2NTMzNzA0MDQ2Yjc0NGNkOWNjYmFhMCJ9"
+        },
+        {
+          "resource": "repo://python/tests/test_json.py#L10-L18",
+          "version": "repo-lines-v1:sha256:f1bb69960eee1e7ada91a97b21d29c3ef46c00c62f37891140513e105b28f9c4:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTI4N2ExNmVjMWMwNzQyNmIxZDJhMjc1MTYwN2E0MmU5Y2E3NWViMzM2ODFkYTk4ZTNlZTcxYWNjM2ZkNjg5MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzZhMDU4Y2UwYjJlOWIxNTM1MDQzZjc5MWUzN2I3MzM5ZGUyOGJiYWZhNjg1YzIwNGVmMmVjYWVhNmNmNmE2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODUwYzcxYjQ5NjQ4YzZiNjc2ZmIzM2U3YTYzNmMwYWNlZWRlNDQ0YjIzMmYzZTY1ZTA3ZGMwYjI0NTEwZWU5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDY0ZTI3ZDU3MjQ1YWZhMDVjYzYxMDExODBjYmEyNmQyOGRjNWI3OGVmNzM1YmJmMGFhNDE1ZTg0Nzk0NjIwMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_258e26fb4c3b4fd0be180ccc72b7e644",
+      "statement": "Aggregation is two-dimensional: `aggregator` collapses the keys within one record (average, or all-keys-exactly-1), then `list_aggregator` collapses the per-index results across list elements, so the within-record aggregator is applied per index group before the list-level combination.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/json/match.ts#L383-L472",
+          "version": "repo-lines-v1:sha256:ba26c041901059c94b808bc43703fb9ab2bd67ff15201bc46646b4832748f6d9:eyJzZWxlY3RlZExpbmVDb3VudCI6OTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlYjNlNGU4MzY2N2Q1ZGI2OWQ3ODIxNmY2ZDZhMzQ0NDFkYTYyOGU5MGE3NWZiODVjOGY1ZTk2NDI0OGJmNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlN2U1ZTE3MDBmZDI5MjE0ZmQ2ZTkzODkwYTUzYjUxYWNmM2U3ZGMxY2UxZDYxODRjYWIxZGMxN2M2Njc5NjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NWI3MGJkYzkzYzQwMmI2ZmViNzJlNTNjODQ3NDk3YjMwY2U4NjY0MzE3ZDc1YzFlOGFlNTY2NjM5NjgzZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1ODNkNDkxOTUyMDk5ZDQ1NzEwNjhmMDVkZGRiYjFjYzdlMjlkNTUzZDEwZjg0OTk5ZWJkNjViOWE2MzZiYzYifQ"
+        },
+        {
+          "resource": "repo://python/openevals/json/match.py#L334-L423",
+          "version": "repo-lines-v1:sha256:0b9026323b809df507b527ff20322c06c78e8b1e520de88e83936aecc97f2833:eyJzZWxlY3RlZExpbmVDb3VudCI6OTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlYmFhMzczOTk4YjVjYjI0NjQ2MzM1NWExMjVhYjljYjQ3YTdkYmU5OGQ4NjgzODMwYmIzMTA3ODc3MDk1OGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwZDQ3MzFhNjM1NmVkZDhkNGQ2OTNhYjYwZTk3MzJlMTdmZDRkOTQzYTE2NDEzZDI1YWJjZWYxMGY2ZWUwYzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwNjdkZTU1N2YxOTcyOWNhNmNiM2ZkM2QxZWQyNzkzZmFmNTZhYzNkYjE0OGU0MGUyZDEzOGE3NmNhNjI5MGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkZjg1MWRlZjI3MGE0NmZkMzFhNDFmMDA4Njg4Y2IxYjgxYmM5ZTY3ZjVkYTdjYzdmZTcwM2FlZTFkYzM0YTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_07ea7feca0064266b0975a58347dcf8b",
+      "statement": "Aggregation has asymmetric empty-set semantics: `all` over an empty score set yields 1 because no value differs from 1, while `average` divides by zero entries and returns 0, which is why two empty records that pair with each other score a perfect match under `aggregator: \"all\"`.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/json/match.ts#L412-L420",
+          "version": "repo-lines-v1:sha256:4572fdc77b9c97be34681cdd6dacaea81c3353b253a47d739a22d838d860ae03:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODIyMmUwOThkMTE2ZDc0YjRkZGQ3ZGFkNDFiMDFhN2Q0YTNmNzEzMTdlNzExYmZhZWNhNDBjZmIzNzE2M2I2ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmY3ZWQxYjIxNGY3YThmNDQ0YzM3MmI0ZDBkYjhjZWI4NWQ5NjllNDg5M2ZhNzhlMGIwNDFkYzM4NTYxYzNkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWNhZjFmYzYwNGM4YzMyODIxMGZmYTgyNGYxMjdlMmE5M2VmMWU1ZDA3NGQ2Y2Y3NzEyNWU5Y2VhMzBiZDdmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWNmYTA2NGVkMzc2OGMxOTU2MzZlMDMzNDFhZWQyZTcxODdmOWFkNzQ5OGVmZDVhMTdmOTZlYjZjYjY1MTQ5OSJ9"
+        },
+        {
+          "resource": "repo://js/src/json/match.ts#L490-L505",
+          "version": "repo-lines-v1:sha256:99bdecd9f9ee0499f9a8e4211a76ddd2fa2c487f8406477ab461a929d4f3f4ef:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjY2RiMmYyM2QzZGRmNGQ1YTZhYzg2ZjdmZTI2YWRkYWI5ZTkzODMyN2NiMWM4MmVmNTdmY2FjODg4NmQ3N2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2OWRlMTE2YWExOTRlZDE0Y2ZhNzE4OGEwYmYyMGE4ZWU5YjA2OGM0ZmZjOWQ1M2M5MGVhZjU1ZTI5NTM5MDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwZTFhMzlkYzE0MTllMjRlYjk5Mzk3OGIxMGM5MmQ5OGFmZmI0ZTk3NTBlNzMyN2RmZTU1NDJiNWU5ZDRiMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiMThjMTBkN2M5YzkwMjY2OGYzZDA4ZTU1Y2M0Y2ViYzgxYjdhMTcwNTA3NDg1MjE1OTBiNDRjOTI1YTRjYTMifQ"
+        },
+        {
+          "resource": "repo://js/src/tests/json_empty_records.test.ts#L28-L30",
+          "version": "repo-lines-v1:sha256:8407561d236b5ab1958a18f7f8863faee2d953a59b5c5404e537c55c420d9535:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDE4YmM2NjhjZmM3NDY1ODdiNzIyNDBlZDJjMDY5NTgxNGYyYTE1NmQ3NmRhMTAxMWNmNmU5NTAzNWJhNWQ2OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDEwNjQ0ZjYwZTc3MzcyZmYwZGI5NTA5MmFhYmMwNzhmNTIyNDc4NDM5NzJiZTc3MWQzY2U1OTM1YWVlYTY5MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGVmOGMzYzZlNGIzN2IwYzIxNmM5NzE5ODllYmVhYTJiYjRiOTIyZTgxMjE4NWQ3MzI0MGEwNzgyMDQyNDUzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTI4MDE0M2Q1MDBlYzc2MzEyMDI1YWU1MGY1Yjc3NGNjNTc1NjEwYjIxZWMwNjBkZWU1YTNlYTlmYzEzNzI5NiJ9"
+        },
+        {
+          "resource": "repo://python/openevals/json/match.py#L408-L423",
+          "version": "repo-lines-v1:sha256:27b20406b2644e82d32effa5542ebfc283aa82f7bd79de4cad789ca1e187a5d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwMzA3YTgyNGJlN2I5N2YxODg3ODlkMjQ2OGFkNGQ3NDRlMzQwMmFhNDQ4ODkxY2NiOWMxYTU1MTg4MTRiY2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwZDQ3MzFhNjM1NmVkZDhkNGQ2OTNhYjYwZTk3MzJlMTdmZDRkOTQzYTE2NDEzZDI1YWJjZWYxMGY2ZWUwYzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjZmYzOGE2Y2E1ZDc4N2M3YTJiYjE0YTYwZjgyYTMxOWIxZGI3NWM5YjBhM2UyMWI3MzhkYmIyZDVmNDE2MDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkZjg1MWRlZjI3MGE0NmZkMzFhNDFmMDA4Njg4Y2IxYjgxYmM5ZTY3ZjVkYTdjYzdmZTcwM2FlZTFkYzM0YTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_da11f202b2834cc2abbf52488ca1f1f2",
+      "statement": "Unmatched list items with zero fields would be invisible to the presence-keyed pipeline, so both implementations write a reserved sentinel field `__openevals_empty_record` (as `__openevals_empty_record_<idx>`) for such items, which produces a one-sided raw key that scores 0; the marker is added in all four matching modes, not just `same_elements`.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/json/match.ts#L126-L160",
+          "version": "repo-lines-v1:sha256:2af0e2766a4b4aa096750795d02bff37a96db3d612170c8ec5a71fdd55703fbe:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhM2IxNGQ2NDdiNWFmNTJmMWNhYWYyNGZkNzJiM2I4NDQ0ZjQ1ZjUwMzhlMGE1OGMyMGVkZjRkNTFiMzFlM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1OWQ3ZDQ5ZGE2YmM2ZjIxZWU2NzkzZmZjYTIwZDZkNzhjZDc3ZGM3YTdlZWY2NDlkNjBlNTQyZTIwZDJhN2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1ZGVmNTcyNGYzYjYzNTBlYjAxZGU5YjNjODYzNjAwNDk3OGZhMzdkZDg2ZDVhYTViOTk5M2Y1NDE4ZTg2MmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwZWU3MjUxZDEyMDY3ZjVmZmZkNjk5N2YwZDRiNDgxY2Y0ZDI5ZjFjNTRkOTI5ODcwNWRjMTdmNGM4MTAwYWMifQ"
+        },
+        {
+          "resource": "repo://js/src/json/match.ts#L18-L38",
+          "version": "repo-lines-v1:sha256:98bcce09f54bedf62c81cb091578e31edf76c6bb78b133ea2d3819c007186178:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjNmRmOGVkNWJmNTMwMjIyY2QxMTc4ZGQ3ZDA0NGJlZGYwMjVmYjUxYjQxMmE0MDk0OGEzZmZhZDIzOTY0ZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmNjRlM2E0YmJjYzA0NjlmNzc0NzU4MDhhNDZkOWM5OTFkNGIwZTJlMjA4ZWZmNTgxYjBlM2Q4MjcxNTk2YjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkMWE4N2Y2ODExMzVjNzkxZWI5YTMwNDU0MjNlZGVjNzRiZjM2ODFmYmUwN2IzYmY3ZjhiZWZjNmY1ZDg5OGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3NmUxNTUyYzEzZDgzMWVmZTNhNzNhNjQ4MzFmMjFhYTY0MjNhMWRhOTc2MTU2ODhhMmJkMTM3ZmMxMmEyOGMifQ"
+        },
+        {
+          "resource": "repo://js/src/tests/json_empty_records.test.ts#L1-L39",
+          "version": "repo-lines-v1:sha256:e65c7dfb8169ad767312f1c264a0382242f748e327657b0ab998b631bbc928bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzYWE1NjY3MWY4Y2M0NDIzZThmN2U0NDJiMDk2YmVlNmQwOThlYjc5YTdhOWI1OTAwMmM5M2JlMWQ2ODA0NGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://python/openevals/json/match.py#L17-L21",
+          "version": "repo-lines-v1:sha256:1c11c2a840ad405964bf9fa414f9e7913d6337f6c888f93a3083652840551dab:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTYwNzUxMjgzZmYzZDE1OWJlMGEyYmM2MGEwYWUxNzhiMzA2MDE1YjRiMzNjYjlmYjU0ZTk2ODRkMjU1MWIxMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzk4YjIzZTIyNTlhMzViMTI4YTNjNjYyNmNmYmI5NmYwYWY2M2ZlZmVlYjE1MGVjYjkwMjVkNDBhMGQwNjljOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTUyZTE4N2QwMjc4YWYxNGU3MmY0YThhMDdmMDEzMmI4ZmQ4MTRjOTg4MWZjZjllY2JkN2JhZTlkODhhOTA0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmRkMzA5MzAzOGUyYmYyYzU0ZmMzMmRkNDY2YTVhNGIwODU0ZWY0OTVhMDgyZTJiMGY1NTc2NTc2YjdkOWIxNiJ9"
+        },
+        {
+          "resource": "repo://python/tests/test_json.py#L487-L517",
+          "version": "repo-lines-v1:sha256:a5fe64492e9f0ea7fa76104ad51b38cd15b2939e1fd2460fb88254a537e16a48:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxYzkxN2E0MmU5MmRiZTI5NWIxODc4Yjk1ZGE1NDVjYmRmZTgyMTAzNThjODQ1Y2FmMzM3N2NhOTc4MjI4MDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzZjJhMTQxNWJkYzQwMWRlYTBiYzBiOGM4OTVhNjljYWQ4Y2VhYjJjODQ2OWQzNGIwZDU1MTEwOWJlMWM3MGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkMzI1ZjlhNDU3YjhlMTVlOGMwMjdiOWU3ZmJiZGQzOGUyM2JhOWE1MWMzNjE4YTFiYWVlYjc1MjJhNTM3MzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e6b206a82c4344c59dedb67b10444d51",
+      "statement": "In the per-key result path, raw keys are grouped by base key and processed in sorted base-key order with one `json_match_evaluator` run per group, and missing list indices for a key are backfilled with 0 before aggregation so an element lacking that key is properly penalized.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/json/match.ts#L648-L668",
+          "version": "repo-lines-v1:sha256:834b35b111f36f7f771b1504c9619af2d632e411ed26eebbd441a3757f052ea7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1YzAzZDBlYzk3NjQxNTg0ZWFmY2JmNjQ3NzNlZWU2YTM2MzQxNGY5OGE0NWE1N2Y1MTQzNzdiZjZiYmY1Y2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmYTYxZjlkNDMyZDY5NjhhMzRkMTU5YmEwMjBmYmI0OGJhNGE5MzdhYzgyNGFiYzQ4YWM2MTc1YTk5MzM3OTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1NzAxNzk3N2UwNDA3YmRlZjUxY2JjYjFmZTdjNmQzYzU3MTFiYjVkYjFlNTlhNTVjNTY5ZWRmYWUyYjQwOTAifQ"
+        },
+        {
+          "resource": "repo://js/src/json/match.ts#L828-L870",
+          "version": "repo-lines-v1:sha256:205a99c7365b114f3796fdc3095ed31efe2c8a4d922d846913ced52d27e93f10:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmNGNmZmRiMmM1Zjg5MmE4MzNhMjUxZTUwZGZlNWY1MWE5NzM1YjRlYjAzZDBiYmVmNjAzNDRiYTYxOTgxNjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxNDFlMDBiMTY4MjA5Y2MxZmE2ZDE4OTQ2OGJhMDQ2NjM3OTFmMjEwNDNjMzU4YTQ1MTY3ZGNjNzI2ZTU2YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4ZjAzYmE1MDVhNGE0YWNhZjA3ODM3ZDE4ZjBkOTk2MzZlZWVmNzM1ODM4ZTk5MTg5MTU0NDAxOTE4Y2MxMzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhYzRlZjA0NGE4ZmZmNzMxMzVhNjg1Y2Q0NmU1MWYxYmIxZTgxMmUyMWFkMWMwOTAyNzkwMmE3MDNjNmM3YzAifQ"
+        },
+        {
+          "resource": "repo://python/openevals/json/match.py#L592-L608",
+          "version": "repo-lines-v1:sha256:27d98647222525420038a716547ec0592a0fe7375544c826d0dfe32fc8266cf0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0ZGE5YmRlM2U0ZmRjOGVkNGVmMzVhMzA1MmVhOGJhYzg3NGNmNDRhODU5NjZhZWM4N2UyMGU0NDllM2MwODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxNzk0MGFjYzFlNjM4ZTkxMTg4OTE1ZmM2YjdiNjUyMDIzNGI0MTQ5OGQ2MjIzMzNkYjRiNjI0NTE4OTM0MDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhYjMyZGNjZTk3Y2RjMTAyOTQyOTUwZGExNGVmMWM1YWE2YjdlYzlmYmZlOWQxZTBmMDgwOGYyMjE1NGIyZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhOGJiNmQxMmQ1Mjk0OGQ4MzQwOWM4NWU0NjIxYWQxZjMzOTkyYThjYTIyYzFmNzE3ZDE2OGQ3MjczYjU2YzcifQ"
+        },
+        {
+          "resource": "repo://python/openevals/json/match.py#L722-L752",
+          "version": "repo-lines-v1:sha256:27cde06ea9ec1f9949f761365af6f812532053f713a00a6b1db9665e46d20a02:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4OGY3NmRhNjVkZmQ3NGU0OWQyZjE1M2Q5ZjRhZjI3ZWM0NTcwYjhhNzE5OGFiYzY2NjM1ODlmNzAxZjVmNTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4NjExNjQxNjliNzI4MzY2NTA5Y2E0NDQyYTlkZmJjMTJmNjc1N2M4NmJmMzYxYzU5MWE3YzQ4MDk1OGFhNTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3MTQyNDk1NzcyYzQzZDZlMGI4Nzk5ZDQzMjVkMWE1ODA4MzFjNGJmMjJhMTNkYTYyYTI3NTQxOTQzNDNmMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlM2M1OWMzZTkzZTBjNDUwMjdhZDExOWE3YmRiYjE5NzliMDNjNTg4NDQ5NTAyNWVkMzNhZTU4Yjk3MGI2ZTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_56ef23815f4941809cd8b9030c476491",
+      "statement": "The evaluator returns score dictionaries to the shared runtime wrapper rather than constructing `EvaluatorResult` itself, so the wrapper maps a rubric key's `reasoning` to `comment`; attribution (`sourceRunId` / `source_run_id`) is attached only when a base key yields a single score, and per-key reasoning is lost whenever `aggregator` collapses the output to one scalar.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L1936-L1936",
+          "version": "repo-lines-v1:sha256:dfc5f1c7d250a428405498c8435b6dfcc6720ea1b82183bc8baaf5ef1236f4ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGZjNWYxYzdkMjUwYTQyODQwNTQ5OGM4NDM1YjZkZmNjNjcyMGVhMWI4MjE4M2JjOGJhYWY1ZWYxMjM2ZjRhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGZjNWYxYzdkMjUwYTQyODQwNTQ5OGM4NDM1YjZkZmNjNjcyMGVhMWI4MjE4M2JjOGJhYWY1ZWYxMjM2ZjRhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTM5Nzc0YjQwYTBlZGQzNTM4MDA5MDA2YjdhNDRmNzdjMTk4NzgxZmU0ZDlmZjFjMTYyZTYzNTYyZGIwZjNkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzZiZjI2NDcyNWZjMzMyZWZmZjQ4ZTM5ZTFkOTkyMWUzNDA3NzhmMzgxYTBkOWRlNzJiZTRhMWZhM2RmZjgwZSJ9"
+        },
+        {
+          "resource": "repo://js/src/json/match.ts#L496-L505",
+          "version": "repo-lines-v1:sha256:3789a3125eca04345e544915d287bb2cca4eb058ff22b5d6a429d21c67f2b6a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiYzZiZDY1MzRmNWE4NjA5MzYzNmVmNmM4ZDZlMGYwMGM5MDZiN2IzYjZjMGUzNjZjZThiZmQwY2E2ODBjMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2OWRlMTE2YWExOTRlZDE0Y2ZhNzE4OGEwYmYyMGE4ZWU5YjA2OGM0ZmZjOWQ1M2M5MGVhZjU1ZTI5NTM5MDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4MzY3MmNlZTIyYzQ4YzYwZmU4NmUwNzI2NWNmMmJjYzI3ZDE5YzcwNDNmYzNkODlhN2VhYzk4NmU0YThjOTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiMThjMTBkN2M5YzkwMjY2OGYzZDA4ZTU1Y2M0Y2ViYzgxYjdhMTcwNTA3NDg1MjE1OTBiNDRjOTI1YTRjYTMifQ"
+        },
+        {
+          "resource": "repo://js/src/json/match.ts#L870-L885",
+          "version": "repo-lines-v1:sha256:394782af24d9cc381307623de9884d658b48856e60c3a2781f3fbb1a088a05ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxNDFlMDBiMTY4MjA5Y2MxZmE2ZDE4OTQ2OGJhMDQ2NjM3OTFmMjEwNDNjMzU4YTQ1MTY3ZGNjNzI2ZTU2YWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4MDA1ZDU3MTA2YTM2MmViMDAwZGFmM2RhNDY3NGM4MmI1MThmZjVhMmUyZjY3ZWU4ZTc1N2EzMzNjMmFmNjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2OTE3NTE5MTVhMDg3ZjcyOWU4Nzk5YWY1M2Y2NTMzZGMyZjljNzgyNWUzMzMzMGNiZWI4Y2EzMDcxMTcxN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4ZjFjNDZmNTE0MzdkYmMwOGMzZWYyMThjMmU2ZWM3Yjk1NGExMmE2YzQ3NDhmMjA0YzMyZDhlMjk5MGJlYWEifQ"
+        },
+        {
+          "resource": "repo://js/src/tests/json.test.ts#L183-L200",
+          "version": "repo-lines-v1:sha256:a9438d915727f6bbe7e4d213dbefcdc0313cd425fd3df176f05706cd184eaf04:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5OWQ1ODljYTYwODA1YjFhNTEzZDczYjVkOTJiZWFmOGRiYmM4YTBlMzVhYTljNzc4NjdhYWY1M2I1ZmZhZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4YmE4Y2U5MWVhMWNmYjY3MjhlODlhZTE5ZDQ5MzE2ZWYwMjM1NDI4NDEyYmRmYzdlY2EzMzE5YTQ3YWFkY2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlZTc3ZTc2NWJkZGI5MGVkODEwZjZkNDNjMTMzYmI2NTUyYjQ4MDViNzY0NmU3ZWVhYzFkODUwNzM4ZWJlMjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzMDhkYTQzZGQzMTI1YjNlZmIxZjcyNTViNmM4OGU2MDBhYzRhZWM2ZmNhYWFjYWZjYmExZTJhMDQwNjkzNmQifQ"
+        },
+        {
+          "resource": "repo://js/src/utils.ts#L205-L232",
+          "version": "repo-lines-v1:sha256:3b9a56e763b33eb9bfd70f6bf09b071a6dbd546e0a13deb0670ad3882b3e36c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NDI0MmIxZGE2OTk3OGMyMzg3NWY2YzZmMTQ2Y2Y4YmM3MjkzNDkyNjQwM2IwMWM3MWIzYzdmMTkwMTIwZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlZDU0MGJmYWEzYjc1ODc2ZDc2MzU3MTM1MGVkMDVmYjA3ZWUwZTc1YzFjZjc5ZDcxMTdhOTUwYmU0M2YxMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3NmI2OTZhYzljOWYzOGVlYTgyZjNkMTMxN2ZkNDM1ODgwMDIwZTY0NDAyMTFlZTFkNzhhZWY4YTAyNDUyMmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_25c676e9115242d791651b07649762e3",
+      "statement": "The Python and TypeScript implementations are independently maintained rather than generated from shared source, and they diverge observably: TypeScript uses `_deepEqual` (strict `===`, equal own-key sets) while Python uses `==` (so `1 == True` matches), and TypeScript pushes every rubric raw key onto the top-level schema `required` while Python leaves that list empty.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/json/match.ts#L320-L350",
+          "version": "repo-lines-v1:sha256:aef80ffd949de250fe139ec87a11eaf8c2078e571275e246e42beaf2e87908d2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmNmE3ZjI3OWM3ZDE4N2VhZTFhMjFiNzRjYjZkOTVhZDcxMmM0YjRjZmNlMmEzYjY5M2U3ZDM4OGJiNTU3OTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhMzA0YTBiZGFhOTFmZTkwODdiOGRiY2RhY2NlZWRmNTIwOGZjZjBjNWM4NDcwNzcyY2I1OTI2ODdlZjI2MjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0NGQ1ZDJlM2NmNGZmZTk5NjI2MWUyYTlmMTUxOWZmZmY0ZmIwM2VjYzM1ZThlYjY1NDI0ZWY0Mzg0YTRhN2IifQ"
+        },
+        {
+          "resource": "repo://js/src/utils.ts#L24-L56",
+          "version": "repo-lines-v1:sha256:b142175affcb1e4b7d4e5070f0e579e953da9889a7e23a0f280c363ee8a5cbb1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjYTA4YWVkNjJiMTU2NTcwYzc0YmY4YzUyODU3NTQyZDY4NmMzNTI1ZDYzMTExODkzZTZmMDM2ODgyODQ0ZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiMTFlYzJkNGJlMTFkZWUyYjAwNjExZmMzMWYzNjUwMDRkZDgwOTg2MjM5YWE2YzBjZjNiYWQ0NDAzNzJhYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkODZlNmQ2YzhhMWY1YTk1MmNmMzhlZTQzMTJiODVkZGY3ODg4MjE0OGFmYzQ1ODU5OTJlZTdkZTMyMWJjYzMifQ"
+        },
+        {
+          "resource": "repo://python/openevals/json/match.py#L284-L309",
+          "version": "repo-lines-v1:sha256:3a5ca76bbb8fb1cb375316108e96d6ee8f15087ec3d7ab59116d8a7ccecd812b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5YTBhYWRkZjY1NDlhMTA4OWI5YjNhMzUxMzRhY2MxYzk1ZjJkNGRkYzFlODdiMDYwOTRlMzFhYWRkYjg3ZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmNDBlNzI0MzgxMjcxYTIwMzQwOTcxNTFhNTE1MjBiOWY5M2M4ZjBmYmYwYTkwM2E5ZDljMzhmYWU5NzUyNzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwYThlNmIxZGNjODNhNGFlZTg2MmIwMTRlMmEzODY1NjVhODUzNzMyOTlhNWU2YmYyZDBhNzYwZDUxY2VkNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmNmMxZTZlOGU1OTg2MDI1MzI3YTBhZGM5ZDI3OGQzM2NlNGY5ZTU4Yzk4NTRkYjM2ZTU3MmYyNjVmYzBlM2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f4cdc60434f4fd9818d636977be8a99",
+      "statement": "Two further tested divergences exist: TypeScript's aggregation compares whole `{score, reasoning}` objects against 1 so the per-key `list_aggregator: \"all\"` result collapses to 0 for rubric keys with reasoning, while Python unwraps `v[\"score\"]`; and Python's async non-LLM per-key branch calls `_aggregate_results` without the missing-index 0 backfill that its sync counterpart performs.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/json/match.ts#L450-L483",
+          "version": "repo-lines-v1:sha256:2c72d742a4524032899be80806ad2c26c911598f4e50e5fc0bb998eccbaad9ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzMTVkOWUxYzEwMzAzMjdmYmJkNWQwZDg4NTRlYjEzOWY5YmJjMjQ2ZmZhY2U1ZmY5MWIxZDg4NzgzYWEwYWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxN2FmMTEwMWM5N2I3YzJmNTI1NDA3ODJlNjM0Y2M0NDQwZjBlOTcwMzQxZTUyZjk3NTIzMTFkNzhiN2Q3ZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhNWY1YmZhM2MxOGNjNGViYTg1OTEwNjBmMTJjZjQ4M2IzOGQ0OGVjMjg3NmNjODQwZTRiNjBkZTZkMzMxMmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0YTRhM2JkYmY2ODQ2MGRlM2RhMmJiMjljNjY3NWExOTA0NTQ4MzViODBhMGMxNDNjZjExZDg4NmIwZWUwZmEifQ"
+        },
+        {
+          "resource": "repo://python/openevals/json/match.py#L1056-L1071",
+          "version": "repo-lines-v1:sha256:1d6fb9110ee79a00563e0a8fc30716485f939430a0b2c85df7768ce58db02415:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3YjMwZGI5YWVjYTIyMTgzMTZiYmRjNWMxZDI3YzRmOTI1NmMwZGU3NjViOThlZGUyZTc2YWNiZGNjZjhiY2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxZjIwYTU3ZDVlN2Y0MzBiNzIwYzE3ZTA1ODU5NjU2NmIwMDNiZDRkYTkzM2I3YjExODg1Y2NmZTNiZTY1MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1Yzc3MzZlMWNmZWJhM2EyYjEzYzkxODkzZDczYjY0MTRhOTYyZGQ2YzM3YzM5OWRkN2RjM2M3ZGI2OGFkZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyODY5ZDFjN2EzZWYxNTZiOGUxNjQ0NGYxZTJjNjZkYzZiNDUwZTE5ZDExMzc4NzIwYmUwNjI0ZDY4YzEyMDcifQ"
+        },
+        {
+          "resource": "repo://python/openevals/json/match.py#L401-L423",
+          "version": "repo-lines-v1:sha256:c4ed20e523748d4a44d141b53c2ad6d85bf54a2c731fbf3d9705f914c70dc75f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1N2QyYmZkYWI1ZjI1ZTc5ZTIzZWI0MjlhMjg1N2EwYTcxOTc3NTM3NDA0N2ZiNjViZGM1MDU0ODkzMzQyMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwZDQ3MzFhNjM1NmVkZDhkNGQ2OTNhYjYwZTk3MzJlMTdmZDRkOTQzYTE2NDEzZDI1YWJjZWYxMGY2ZWUwYzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjODA5NjU4YjUwZmJjNzRiNWIzNmY1MzVjZmZmODRkMjkxYTE5ZDI4YjNkM2Y5YzE0YWFhMzZjOWY4NDgxZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkZjg1MWRlZjI3MGE0NmZkMzFhNDFmMDA4Njg4Y2IxYjgxYmM5ZTY3ZjVkYTdjYzdmZTcwM2FlZTFkYzM0YTUifQ"
+        },
+        {
+          "resource": "repo://python/openevals/json/match.py#L722-L736",
+          "version": "repo-lines-v1:sha256:42dc725368aefc35b7bb99934e02a1a1ad3ff0327ef9d21a1d737bc019760952:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4OGY3NmRhNjVkZmQ3NGU0OWQyZjE1M2Q5ZjRhZjI3ZWM0NTcwYjhhNzE5OGFiYzY2NjM1ODlmNzAxZjVmNTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwZTM4Yjg0ODZkMGEyZjgzMjJlZjM4MmRmY2IwNDY4Zjg0N2EwYzVhYTdkZWQzMjAzYTc5MjJkMTlmYWJjMmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3MTQyNDk1NzcyYzQzZDZlMGI4Nzk5ZDQzMjVkMWE1ODA4MzFjNGJmMjJhMTNkYTYyYTI3NTQxOTQzNDNmMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwMGY2OTc2NTY4NWQ4MjQzNDViNTNjZDQ1ZjIyMjMwNTMxMjVmY2UwNjQ3ZWY5YmM1NGYxMzA2ZWIwMTVkOGUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-22T06:35:55.214Z"
+  }
+}

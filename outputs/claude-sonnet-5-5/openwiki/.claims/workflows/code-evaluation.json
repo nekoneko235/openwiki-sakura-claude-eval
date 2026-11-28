@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:051a8b36bb082323fea21434b7cef5a06204274a961aa07a23c75a586af46685",
+  "claims": [
+    {
+      "id": "claim_c05a29c1112c4f57ad7a3b3c78d0520a",
+      "statement": "All Python code evaluators share a base wrapper (_create_base_code_evaluator / async twin) that normalizes outputs to a string, applies one of the extraction paths (custom code_extractor, none, markdown_code_blocks, llm), then calls the evaluator-specific scorer and hands the result to _run_evaluator. code_extractor and a non-'none' code_extraction_strategy are mutually exclusive, and strategy 'llm' requires a model or client.",
+      "evidence": [
+        {
+          "resource": "repo://python/openevals/code/base.py#L98-L190",
+          "version": "repo-lines-v1:sha256:d7d02b87d11b44780ecacff35a0ac7006b2b12d134e914fc2e968a0a3b7372a4:eyJzZWxlY3RlZExpbmVDb3VudCI6OTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2OTY1MTAyNjlhNmE0ZDQ2YTgwYjQ0MTI4NDVjZGUxMjAwNGZiNDQ0ODFmYTgyYjIyMmRlMjMzYmU4OWVhNTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiYzBmODkyZTA4YzIyNGJhOGVhOWZhZTUwOWNlNmQzYTZmZDU5ZjVlMWNlYWQ5NmJmYjE5YmZlZDc2MDQwNDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhZTU3NDZlM2Q4OWEzNTQxMzNlMDE5NDQwZjM1ZjZhOTM4YjhmZDdhNDllN2E5Y2JjYzAyOWNhMWFiN2MyMTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzNjJkZTQ0OGRkMTdmZjNjNmEyZDYwNmI1MmYyYWFmMzEwY2NmYmIzZmQ0MzA2Nzk0OTIwYjg3ZTBhMzk3NmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_78882c5a44f145b5967f4df6e9f9e1f5",
+      "statement": "Markdown extraction collects fenced code blocks, joins them with newlines, and drops blocks tagged bash, sh, shell, zsh, fish, console, terminal or json; if no blocks remain it fails extraction.",
+      "evidence": [
+        {
+          "resource": "repo://python/openevals/code/base.py#L62-L102",
+          "version": "repo-lines-v1:sha256:45fae153c38ab61ba44e5ad4af420d5bf7c3c008960801e2f447b42683312936:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlMWM0OTZjOWEyOWY5YWMyMTQzNWU1ZjFhMTRkNzc0NjUwYmQ0NDM1MDY0ZDMwMDdmOTY2MWRiNTRmOTkzYjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlZmFiMmMxNGNjNGU2ODdhYzE3NmIzMWMxYjM0MDgyNWVmMWRiZTcxZjhmNjQ1YTgwYzY5OTc3NTk0ZDU3NjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyNTc1MWQyZjIwMjdhNGNhOGE1ZjcwNjVkMDA4NDI3MTQ0YTIzZjdjMDUxMzE2YjJhZTQ5MjQzMDFhMzU2YjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwYjhiMzA2YTQwZGU1NjcwYTE2OTY2YTJiNzY2ZWVhNTYwYzI4NGVhNjFlY2U5ZmQ0MjcyY2MzMjM3MWE4Y2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c6a9cc4bed9b4ac8b081d8894d9feeef",
+      "statement": "LLM extraction binds ExtractCode and NoCode tools to the chat model with a prompt requiring unmodified code and omitting install/shell commands. If the first tool call is not ExtractCode, or markdown extraction finds nothing, the wrapper skips the scorer and returns (False, None, {'code_extraction_failed': True}).",
+      "evidence": [
+        {
+          "resource": "repo://python/openevals/code/base.py#L120-L150",
+          "version": "repo-lines-v1:sha256:4fb93d3f9a4164999601f04e27d4c48ffbd8a54ee6afe14013dc9757ae1dd367:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0MzgyNTYyZTYwZjQ5Zjc4ZjI4ODhkZWE1NmE2OGRmMjBiOTk4YzE4YTMxODcxNjYyZDM3YWI3OThlMWVjMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjZTc1NTZhYzFiMGYwMmI5MTUxNjk0Y2E4ODk1MDVhZTA1OWNhYzAyNDQyMDg1Yjc2MGUxM2IyNTIxMjBmMDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg2MjEwMmNhZWI2ZGU3MGRiNzdkNmMyMjY3ZjhmZDdiNTM2YTUxNjMyNDI1ZjQ1NzhiMzNhY2U0MGZmNGM5NjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3YzVmNDA0MmNlMWY2YmY4MDAzZTk3MTZlOTFkZTc1YWM5ZGYxYzgwMjk4ODcyYTgyYThkYjI5ODc2ZGQxNDMifQ"
+        },
+        {
+          "resource": "repo://python/openevals/code/base.py#L16-L60",
+          "version": "repo-lines-v1:sha256:e846d9e471dc366f635ff831b80fdad3450b9058b01e625b98c0fa533b46feac:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2NDk0OWQ4OTY4YWIzMDBlODFjNDY0ZDgyOTc3NjY1MjI3MGZjNGJmZjkzMzQ3MmU2YTA5ODYxYzk3ZWIyNTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzNjE3ZTZjOTEyZWQyODM3ZThmOWIyZmNlMTMzMTc0Zjc0ZjMxNDE0ZGE4OTBkMjJlMDEyODk5ZWMyMTNiOWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmZDYzOTM3YTI5M2I4MTNlZTUyMjcwNGI0YzJhNmU5Y2Y4OThmY2I0ZWY0OWJhMjk5ODk5ODA1MTI1ZGU0MzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bc5ad22f199c4d6d8556d1fb8feaec99",
+      "statement": "The E2B execution evaluator writes the code to <cwd>/outputs.py (cwd defaults to 'openevals' or sandbox_project_directory), runs a single &&-joined shell command with the given environment variables, returns (True, None) on success and (False, str(CommandExitException)) when the command exits non-zero. Other exceptions are not caught.",
+      "evidence": [
+        {
+          "resource": "repo://python/openevals/code/e2b/execution.py#L19-L99",
+          "version": "repo-lines-v1:sha256:12e911374ff0292a74194a6a1768eda3d8512109fdb04a3debbbe1a8e1fb874c:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyZmIwYTQ2MjBlZDhjNDY4NGZlZjVhY2FjNjY2NDViZjk1OTkyOGVjMzdlMDM3Njc3NzJlOGIwMzNlZmYwZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1OWIyZGQ2NjY5ZTEzMmNhZDYzZjFmZWYwN2QzYzk4YTBiZTczNzliNjI3Nzc3OGY2NDA5N2RkYjU3OTk2NzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2OTU3N2UwOTk2YzQxYWFkMGE2MTk3ODZkMDQzNTc0OTAzNGQwYTRkZTdkZDZkY2M3MDlhMWQ3ZDE1Njk5NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyZjMyZmJkZWE5MWQ4NDY0OWJhYWYwZTRiMzhiYTNiZmFlMmEzNWI0NjJlOWY4NWNlNGQzZGJlNWYxMzAxMjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9bd95ce19ef145ad87ccf8a588c59f00",
+      "statement": "The sandbox command writes an import-extraction helper via echo, produces openevals_requirements.txt, installs it with uv (uv venv plus uv pip install) when uv exists or pip otherwise, echoes the ---python-eval-start--- separator, then runs the code via 'uv run <execution_command> outputs.py' or '<execution_command> outputs.py' (default execution_command is python).",
+      "evidence": [
+        {
+          "resource": "repo://python/openevals/code/e2b/execution.py#L16-L31",
+          "version": "repo-lines-v1:sha256:ae2d07b2ac2745bc79310600c994855383650faa7539bcbec5053519df1b7baf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5ODc5YzJlMGRmNWI1MzkyOWIxZDg4N2VmOGYzNTMxZTFlYzJiOWU5MTc1ZjVkNGY0NGE5MGUyZGZjMWYyOWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhMDNiNmJjZmYxYzIxYjRhM2Q5MjI5MmM5NzQ1ODUxNDBkZWFmMjYxM2I5YTVhZDY4NjBhMWIwNGZlZmUzZDMifQ"
+        },
+        {
+          "resource": "repo://python/openevals/code/e2b/sandbox/files.py#L1-L3",
+          "version": "repo-lines-v1:sha256:f22b7c49e9e0668741cbaa1404a0c20d023632190826db104cfc00842beedc16:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTJjMWEzZGE2MmZjNWJiNThiZjBmMzNmNTQ3YTlmZTEwYjgyMGJlM2IyNGQxMDM0N2FlYmI4NTlhMjVmMjRmOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjYxYTkxMTJhMjkxOGUyYWJhMDNlMTlhMmYyMjFhMDI3YWI0YjZmOWU5NDZhNmMzOTgxNGY1NGUxOGUwN2RmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDQ1Y2Q4MTc2ZTJlZDAxNWMyOGRmOGEwNmNiNTczZDliNDFkNTZlN2YyMTE0OTZhMmI1ZDAwYjMzZGRhY2QxMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b3b27253bec34619a04d2f5d0d78dcac",
+      "statement": "EXTRACT_IMPORT_NAMES parses outputs.py with ast and lists top-level package names from import statements, skipping relative/path imports, stdlib modules and duplicates; a SyntaxError yields an empty list, and names are used as requirement names without mapping to PyPI package names.",
+      "evidence": [
+        {
+          "resource": "repo://python/openevals/code/e2b/sandbox/files.py#L38-L79",
+          "version": "repo-lines-v1:sha256:6bcfa7abcc11a0bed1a4367bd9728a192cc4f66f725dc26b6044f70a111b062b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkYWEzMjFkNDljOGUwODExNmE4NWE5NWZlMjRmNGY5ZWIxNGRlNGYwMjZlY2QyY2YwMzMwZWMyYzU2NDk4ZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0c693a3e4dc34ddba294b6674f3dd2f0",
+      "statement": "The E2B Pyright evaluator additionally writes run_pyright.py, installs pyright via npm if missing, and parses a JSON [score, comment] pair printed after the separator; if the separator is absent it returns (False, stdout). Its sandbox script does not filter reportMissingImports, unlike the local Pyright evaluator which ignores that rule.",
+      "evidence": [
+        {
+          "resource": "repo://python/openevals/code/e2b/pyright.py#L18-L90",
+          "version": "repo-lines-v1:sha256:1421287c2a4711e2183d442aa35fc4197b4b09413ddeb72a69ee22b6b6ae0730:eyJzZWxlY3RlZExpbmVDb3VudCI6NzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0MGM2MDBhYjM5ZWRhMDgyMTU3NmM2NjY2MmY3MThhOTJhNTNlZjZhZmRmNjk3NmJhZjkxMmI5YjY4NGU0YjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4N2I3MDQ3MTA1Nzc5NDc5NDhhOTFlOTgwZTc2ZTcyNjAzNWRlYzU0N2NkODVkZjUyMzJlYzdmYmM1MmU2YWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjZDhkMDVmMTdhOThhNmE4YjZkNDBhYjM4ZGE0ZWJmY2MyOWM3ODkyZTZmYjYyNGE1YWMzZDRlYjVjNDljZjkifQ"
+        },
+        {
+          "resource": "repo://python/openevals/code/e2b/sandbox/files.py#L1-L40",
+          "version": "repo-lines-v1:sha256:a551a6eac9c98072d053f81068b187c542e76261083afe24a1712724ba1cdca3:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyYzFhM2RhNjJmYzViYjU4YmYwZjMzZjU0N2E5ZmUxMGI4MjBiZTNiMjRkMTAzNDdhZWJiODU5YTI1ZjI0ZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwMDI2ZWEyNTNjY2I3ZmVkZTU1MjBhOWRiNjYzZjYwMGNiNTViMGQ5ZGYyMmNkOWRkZGE0MjUyOTI1Njk4YjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiYmViZjZkMWM4YzcyYWE2ZWQ1M2YzMjRhMjRkMWI3ZmYwOWRiZGNjY2RhZWNjNjFjYzhiMjFmODYwZDIxNjEifQ"
+        },
+        {
+          "resource": "repo://python/openevals/code/pyright.py#L15-L35",
+          "version": "repo-lines-v1:sha256:a7582af2b4def6dc36683b8060ba7cb69f03ae6e7ac8370b31c54898c2a402a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0MWFkZjI2YWUxZWEwZjRhMzUyNTQ0ODJmZGUwOTc0NDcwNDkyYjY5NjdiMDUwZGVjNTdlNDA1MDRjMWI3YTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyZmMwZGM0MzNlY2I5MjBhNjQ0NTM3MTcyNzYwNzY5OThiYTZkOTcyZmVlYTRkZGRiNTA5ZDMwY2IwYmM3Y2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_69eff9f58a8b41cfa519894c6e314795",
+      "statement": "Local Pyright and mypy evaluators write the code to a temporary .py file, run the CLI (Pyright with --outputjson --level error; mypy with default flags --no-incremental --disallow-untyped-calls --disallow-incomplete-defs --ignore-missing-imports), parse stdout into (bool, comment), and delete the file in a finally block; async variants use asyncio subprocesses.",
+      "evidence": [
+        {
+          "resource": "repo://python/openevals/code/mypy.py#L15-L100",
+          "version": "repo-lines-v1:sha256:3b2150abe9f3e6c1be53c47c3247b2b05026fbd17db3d5e7086fbdc161abe27c:eyJzZWxlY3RlZExpbmVDb3VudCI6ODYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2NDk0OWQ4OTY4YWIzMDBlODFjNDY0ZDgyOTc3NjY1MjI3MGZjNGJmZjkzMzQ3MmU2YTA5ODYxYzk3ZWIyNTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxMjI2OWZmNDlhYTE3MDRhNDAxNWQzZjc5MDQzZDE2NWNkYmJlZmZiODlmOTc2ZTBjMGEyOWJkMTM4MDJlOGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmMDg5ODBmZWU5MjM3ZjgxMGMzYzRiNjJmMDE2ZjhlM2I0NjZlNDUxYTEwOWIxNzBjMTEyNGM1ODUwNmI2ZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjZTQ3ODY1OTQ1NTMwNThkZTE3NWViMzRmOTJmOTVlNjk4ZmNjODhlYTRhZGU0NmNkYTIzMTNmYWYzNWViMGMifQ"
+        },
+        {
+          "resource": "repo://python/openevals/code/pyright.py#L15-L90",
+          "version": "repo-lines-v1:sha256:30a23e58e2415333570ebc38c097aa915ed49b128a99bb7dd3e11648ed76c03f:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0MWFkZjI2YWUxZWEwZjRhMzUyNTQ0ODJmZGUwOTc0NDcwNDkyYjY5NjdiMDUwZGVjNTdlNDA1MDRjMWI3YTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3NDI2Yjc2OThiYjg2MTA5MDNiNDJlZTM0NDllNjg5NDg2YmVkNzgyNWFjYjJiZWNlMGZiMTRhMGQ4ODhiODUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e74b079b6ad54ed6a4ed61ffa35fbbe0",
+      "statement": "_run_evaluator converts a scorer tuple of (score, comment) or (score, comment, metadata) into EvaluatorResult with the evaluator's feedback_key (e.g. execution_succeeded, pyright_succeeded, mypy_succeeded), raises ValueError for other tuple lengths, runs under a traceable run named after the evaluator, and logs LangSmith feedback when inside a test case.",
+      "evidence": [
+        {
+          "resource": "repo://python/openevals/code/e2b/execution.py#L88-L99",
+          "version": "repo-lines-v1:sha256:ff23cb238057168aa0849776626737123069e00a32d3f5f5f4392bafd8ba124a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmODA4ZWExNzg2OTAzMTNkOTc2OTg3Y2ZiMWNjYmRhNTdkZTY4MzdiODQ3NjM2Yzc5MWI4YjVlZTA0NjY0NWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1OWIyZGQ2NjY5ZTEzMmNhZDYzZjFmZWYwN2QzYzk4YTBiZTczNzliNjI3Nzc3OGY2NDA5N2RkYjU3OTk2NzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiMzU0YWZjZGFjNzE4NWJhYTQ2YWYxYjQ1ZmVlYzU1YTNmNWNkM2UwMDljYTQ5Y2Q3YTliZmEyNGQ0ZmIwOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyZjMyZmJkZWE5MWQ4NDY0OWJhYWYwZTRiMzhiYTNiZmFlMmEzNWI0NjJlOWY4NWNlNGQzZGJlNWYxMzAxMjcifQ"
+        },
+        {
+          "resource": "repo://python/openevals/utils.py#L179-L300",
+          "version": "repo-lines-v1:sha256:657703237c060e35052ee64c94bc0af80fc78361ec7989613310a2b8055b545b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhYTk3NzFmZmUzZGY5YmQyMjUxNzdmOWU2OTExZmFiNDkwODk0ZjI0NDdkYjQ4NjA2NDkwYzczMzc2NGRmYzU5IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI3MGU0ZmI0ZDQyM2VjM2U2MGExZDAzZGIwODhlNTdlOGIzNTIyMWQ5MTM4NDkzNmE4OGZkOTM4OTc5ZWQ5ZDk2IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI3NzhhZjAxZjE4MmRlMmEzZDQ4MWY0MTgxYTY1Y2VjMjVmNzc5YzIzMzZiMTNjNmZkZmEyOWY4MzkyOTY3NzFiIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI1NGQzZDFmMzVlYzRhYzkzZWM2NDAwMjkzMzg5MWUwOWM4NTBlZWI2NjNhOTYyZGU1NmYyOWI4YjE1ZDFjMWQ5In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_2772523504b84c54b205114b4b62ce92",
+      "statement": "The OpenEvalsPython E2B template is built from e2bdev/code-interpreter:latest with uv and a global pyright npm install, so the generated commands take the uv and pre-installed pyright fast paths and fall back to pip/npm on other images.",
+      "evidence": [
+        {
+          "resource": "repo://python/openevals/code/e2b/execution.py#L16-L31",
+          "version": "repo-lines-v1:sha256:ae2d07b2ac2745bc79310600c994855383650faa7539bcbec5053519df1b7baf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5ODc5YzJlMGRmNWI1MzkyOWIxZDg4N2VmOGYzNTMxZTFlYzJiOWU5MTc1ZjVkNGY0NGE5MGUyZGZjMWYyOWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhMDNiNmJjZmYxYzIxYjRhM2Q5MjI5MmM5NzQ1ODUxNDBkZWFmMjYxM2I5YTVhZDY4NjBhMWIwNGZlZmUzZDMifQ"
+        },
+        {
+          "resource": "repo://sandbox/e2b/python/e2b.Dockerfile#L1-L6",
+          "version": "repo-lines-v1:sha256:8e2c96d93229615e8dfba235a16afa9d910cd54cd573ee20bc8dd3780cf1e27d:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjljOWM4NTEyZjhiMjhmODg3YTM1NTdmZjcwYjBmNjExOWZkMjBkMWZhYmFiYmIyODIyMGNmYjhjM2Y2YTQ5ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2UxOGM3N2VjYjNiMzZmMzU1ODkyMjNjMjM5MmIyZmU5NjdjZjY3YmM1NWM5YzFhZmQzMTY2NWEyZTA1Njk4NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://sandbox/e2b/python/e2b.toml#L1-L17",
+          "version": "repo-lines-v1:sha256:eb463bd018f1162ff0c7aba4eaacd41c0d99d9f1d5028d21931a58600b0a040d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0ZmI0NDQyNTJlNTZmMTdjOTBjNDRhMGVlZmQ4M2IyMDNhZTNmYzA4YTVjNDQxYzI2OWNhM2Q5MmNjNTRjM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1YjYyOTYyOWVkMzQ5ZDhlNjBhZGQxODJkNWNkMmRiMjA0ZjBjYjY5NDM1Njg1OTkwYjQxNzY5YmFlYTMxYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f49c72134de14c6399070c56d22ee9c6",
+      "statement": "The E2B execution integration tests skip without E2B_API_KEY; they assert that a bad import and an invalid LangGraph app fail, a valid LangGraph app passes (dependencies installed on demand), and that environment_variables reach the sandboxed process.",
+      "evidence": [
+        {
+          "resource": "repo://python/tests/code/e2b/test_execution.py#L1-L227",
+          "version": "repo-lines-v1:sha256:e41b9f245f45c1e78b720c976da69b41ddf30ee9a9920316050db88a928ffbd9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjI3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzNzI3YWRmZjUyNGUwNjE2MDIyZWFkZDhmNGFmMjFhMDc3OGIyOWZjNGM3N2JkZmVmZDFhZmNlMmNiZjVlNGI3IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4ZTdjNzk4ZjZmZTk4OGMyNTYxYWExYTI3ZWRkZDlhZjBlOGQ3NDBhZWM4NTU0YjQzNzI3ZDBiZjkyYzIxYTQ4IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-22T07:28:42.307Z"
+  }
+}

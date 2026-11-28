@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:53b316e94c9432c6410feaa0631668455ffc58964ecb9a1210412d28adc3125e",
+  "claims": [
+    {
+      "id": "claim_c007081001b049409dd9d32b55be90be",
+      "statement": "scripts/generate_language_readmes.py reads the root README.md and calls strip_language_details twice (Python and TypeScript), writing the results to ./python/README.md and ./js/README.md using paths relative to the current directory, so it must be run from the repo root.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/generate_language_readmes.py#L1-L51",
+          "version": "repo-lines-v1:sha256:4d185b71d9e05a399a13e9424ba648db68340e1b1ffacce8376f325c6b2bacc1:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4MzAzMzMzMTJjNGM5YzIyMzNiYjAyNzYyYmQ0OTgyMDNiMWMzYmYwNTI3NjE0NzM1NjkzYjRiNzlmNmQxNjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4ZTk5MjMyY2QzYTMwOWY1MGNiZDZmNjYyMTI3ZWVhYWZjZTFmNzM2MjkyZGVmYjExM2Q5ODFhMjBjN2Q4NTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_00dce82bc3bb4ab6bbcb4829ab29f40e",
+      "statement": "strip_language_details first deletes entire <details><summary>OppositeLanguage</summary>…</details> blocks, then unwraps the target-language blocks keeping their stripped inner content, then collapses runs of 3+ newlines into two. Matching depends on the exact summary text 'Python' or 'TypeScript' and a non-greedy match ending at the first </details>, so nested details or variant summary text are not handled.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/generate_language_readmes.py#L4-L32",
+          "version": "repo-lines-v1:sha256:7cf8244f36f9a05b0c934c4fdccf86fabb5397e2cc8b935f5e7b24a63e64f89a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhMGFlYzg5MzA5NTAyNTliMGQ2MTk2YTI2YzBkMDI3YTllYWM4Zjg4OTVlYzJmM2YzNTM1YWVjYmFkYzhhNmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjZGI0MjYzMTc1ZDkzMTk1NDY0Nzc1ZDViYzg4MTQ4MzIwZWU5MTkyZjdlZWE5MzNjYWRiZTQzYzhiNzRmMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4ZmQ2YzQ3ZTE2NTUxMDgxMjVmZWM4NDZlNzc1ZThlZWNjNzFhYTExNWE1OTAwZjI1OWRlNDA1MjQ3YzEyYzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ad58c16d8da94e7fb44b4b3f13ea821e",
+      "statement": "The root README.md is the single source: it contains paired <details><summary>Python</summary> and <details><summary>TypeScript</summary> blocks for installation and examples, and the Table of Contents uses other <details> blocks whose summaries are links, which pass through into both generated READMEs.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L118-L135",
+          "version": "repo-lines-v1:sha256:c1a8a234e41d6816493a815a37abe5269719b621419a20047bced493d10f21b3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1NzQ5ZDkxMWVmMjM0ZWE3MTI4MjcxOWIxMGYxZDdjOGY1OGU0OWZjOTRhYWE2ZTRmOTlmNDg5MDY3ZGYzOTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4ZWJkY2JmMzA1M2ZiZGM3NDg1YmUxYWVkMTU5NjEwNmI0NGMzYWYzZmEwNmY3YTNiYjlhOWYxZTM2ZTc2ODciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5MzdiYWUyMjgxNTZjNTcxYmRlZTliOTZiMjhlZDg5YjZkYWJkOTdiYjA0ZjdmM2ExOTQ5NmM0MmZhY2I2YmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlZDYyZmJlNGI0ZmQ1Mzc5ZWNmYTkxNWM1MDM4NTdmMzM1OWRkZjc3YjAxZGZhODQxMDc3NGNlNTA2NDg0ZGYifQ"
+        },
+        {
+          "resource": "repo://README.md#L15-L50",
+          "version": "repo-lines-v1:sha256:5ff4fdb0bdbe6a08c27bd1ed5ca5326f95d77cd546ad8b65dd4b97a12f86e517:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljZDk4ODE1ZDM4MDBjYjg4YzI4NzE4MGZmN2FjYjcxMmJhNzFkOWU3YmQ1NTBlZWJmNTEzMzJkZTVlNzdmNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkYTIwNjhlNzZkNWQxODBlNGI1YTczMjVmMDQ4NGJiOWFlMzY3ZTcwZTM3YTA2ZTgzYTMyNzY0YmZhNGZlMmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3YWZlY2Y3MmQzNDNlZWIwYjkxYTRhZWMyZjA0ZmE1ODY4OThkNmQ1MWIxNzlmYzI1N2E0NDQxNGU5ZDllZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlM2UwOWNhNDI4OTQ3MWY4NDFjMmViMTE0NmJhODA4YzBkOWFiNDhjN2Q4MTVhZjZhODE4ODM1NGViYjFiZTAifQ"
+        },
+        {
+          "resource": "repo://js/README.md#L68-L88",
+          "version": "repo-lines-v1:sha256:1f630eba1bdcd4966e9d10b32593cebaa7cd25539221aeb61507335c8f70173e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1NzQ5ZDkxMWVmMjM0ZWE3MTI4MjcxOWIxMGYxZDdjOGY1OGU0OWZjOTRhYWE2ZTRmOTlmNDg5MDY3ZGYzOTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyNzA0YjJkZWIxNmU0MjljNDZmZjdiZTllMzA0N2Y3ZDIwNzc3NzFkZmVkZmEyYjNlMDlhZTkxZDdlNzY4ZDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5MzdiYWUyMjgxNTZjNTcxYmRlZTliOTZiMjhlZDg5YjZkYWJkOTdiYjA0ZjdmM2ExOTQ5NmM0MmZhY2I2YmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwMTExMWVlZTljZGNmYWY2NTJhZGI2ZmZlOWQwYTVkOWE4ZmM4ODA5ZDE4NjUwNTVkM2ZiOTdkOTJlNDYyYzQifQ"
+        },
+        {
+          "resource": "repo://python/README.md#L70-L90",
+          "version": "repo-lines-v1:sha256:1f630eba1bdcd4966e9d10b32593cebaa7cd25539221aeb61507335c8f70173e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1NzQ5ZDkxMWVmMjM0ZWE3MTI4MjcxOWIxMGYxZDdjOGY1OGU0OWZjOTRhYWE2ZTRmOTlmNDg5MDY3ZGYzOTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyNzA0YjJkZWIxNmU0MjljNDZmZjdiZTllMzA0N2Y3ZDIwNzc3NzFkZmVkZmEyYjNlMDlhZTkxZDdlNzY4ZDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5MzdiYWUyMjgxNTZjNTcxYmRlZTliOTZiMjhlZDg5YjZkYWJkOTdiYjA0ZjdmM2ExOTQ5NmM0MmZhY2I2YmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwMTExMWVlZTljZGNmYWY2NTJhZGI2ZmZlOWQwYTVkOWE4ZmM4ODA5ZDE4NjUwNTVkM2ZiOTdkOTJlNDYyYzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b1faaed3074843acbc0313e2af34e886",
+      "statement": "python/pyproject.toml uses README.md in the python directory as the package readme, so the generated python/README.md becomes the Python package's long description.",
+      "evidence": [
+        {
+          "resource": "repo://python/pyproject.toml#L1-L10",
+          "version": "repo-lines-v1:sha256:438642568f09229f5b3685d79c121ae7d4bb38d9179870bbd21a97ecbdff5ba1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMmE4MWMzODM2ZWRlZjJkMGJhMTFkMjM1M2ZiNmRhYmM3NzcxNTBhN2NhODNlYTBkOWU5YTcwMzEzZmVhYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwOGRjOTZhMmIxYWUwNzQwZGIwYjczZjdlMzRiZmRmN2M4ZmM5NzliYzM4MWVhN2QwZWE5YTlkM2VkYWFlNDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmYzVjZDc0Mzg3YzJlOWQ0M2NjM2FjYjE2ZjJiOTAyZDM4YzRlM2EzMGJjMzAwMzZmYmY5N2RiOGRmNDFkZTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f341d531a40d42afac0d7b02da079360",
+      "statement": "Regeneration is a manual step: no GitHub workflow or CI configuration references the README or the generator script, and the script performs no validation of block balance or language coverage.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/build.yml",
+          "version": "repo-file-v1:sha256:d9ce2d339957931c49f30b479bffb0a0af600d82899747ccc5f5d9a1809c55ef"
+        },
+        {
+          "resource": "repo://scripts/generate_language_readmes.py#L35-L51",
+          "version": "repo-lines-v1:sha256:1e3e7b5275a791b983f57eb0f772458511915b904d55d92e90a18c86c77df0d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyZjUzNWFkMmM2ZjRlNTljZGQ2YjBjNmE1OTk5NDA0OTVjMTRlNjMwYzJlYjBiNTllOGIyZjIzMTFmYzY2YzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4ZTk5MjMyY2QzYTMwOWY1MGNiZDZmNjYyMTI3ZWVhYWZjZTFmNzM2MjkyZGVmYjExM2Q5ODFhMjBjN2Q4NTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5M2JkNjZlMmJiNzFmM2I4YTkyNDA2NGJiZjdiMDdjNTkwM2E3NzNmYTRmOGMzNTQ2MDYwMzg2NjcxZDNhNzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_42d3b6854f974c1da76f8a7b5006e70a",
+      "statement": "The committed python/README.md differs from the verbatim script output in formatting (for example the quickstart outputs string is wrapped in parentheses while the root README has it on one line), indicating the generated copy may be reformatted after generation.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L54-L58",
+          "version": "repo-lines-v1:sha256:c92d79f9684ad81c27304a4eff723567d441e1ff8e9a0a4cab280666d8421e7f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzNlNTc2Yjg2YmRkNmFjNzRlZGZhZDM3ZjllOGE1YWVhMjM3ZWM2YTY5ZDk0YmM0ZDhkZTJjOWY2ZWVjNzMwNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjIzYjIwNTI0YjQyMzlhMTk1MDY2MzRmYzQ2ZWEzMmJlZDRlNjBiNWE5OGU0NTU5NTFmNzdjMzdjYjYyYzhiMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2UzZTA5Y2E0Mjg5NDcxZjg0MWMyZWIxMTQ2YmE4MDhjMGQ5YWI0OGM3ZDgxNWFmNmE4MTg4MzU0ZWJiMWJlMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDI1NzgxNjViYjM5OTZiN2E5YTA2YjNjYmJlOWVkN2NiZDQ1MDhjYjExMDdkYWVmNWI5MDU4NzEzZDllOWZhZCJ9"
+        },
+        {
+          "resource": "repo://python/README.md#L36-L42",
+          "version": "repo-lines-v1:sha256:e05a0bccb1afec3a63909fb80510e9915cbaa030e0867b101fed4ae5953be21f:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2RiNTc4MWNmYTI1NzZkYzRiYTZjZjZjZDA0NDY3MDk2ZmU5MjdhODU2NDU4MjgyNzExMmFiMmI3M2VkYjI3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzJlMDU4N2Q1YjcyNDEwNjA4NWYyMGRkMGY1ZTk2MmIyNzNlZWY0YTNlNTQ0ZTdmOGJmNjc3ZGJkMGIwN2Y2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2VjODk3OWUyMTZjYjJkOWQ0MjU2YTgxYzY1ZTNiYmM3ZjY3MWJlNTkxM2ZlM2E1MTMzNDc1ZDljYmVhMjZiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDAyMmRjMGRlZjc4YWNmNzk4MDRjNWY0MTM2ZWM0NjU4Y2IzMTAyOTEwMGU5YzhlZDkzNGZhYWRlYzk3YTUyYiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-22T07:28:42.307Z"
+  }
+}

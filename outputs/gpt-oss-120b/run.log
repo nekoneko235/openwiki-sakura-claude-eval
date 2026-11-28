@@ -1,0 +1,33 @@
+
+─── OpenWiki telemetry ─────────────────────────────────────────
+
+OpenWiki collects anonymous, aggregate usage data: which command
+you run (init or update), the brain mode and model provider you
+set up, whether runs succeed or fail (and a general error
+category), and which connectors you configured. No file
+contents, repository data, credentials, prompts, model output,
+IP address, or personal information are ever collected.
+
+Opt out anytime: set OPENWIKI_TELEMETRY_DISABLED=1 (or
+DO_NOT_TRACK=1). Add it to
+/tmp/openwiki-cfg-gpt-oss-120b-agit9dkx/.env to make it
+permanent.
+
+To see what data we capture, add the --telemetry-file=<path> to
+any run.
+────────────────────────────────────────────────────────────────
+
+Could not restore /openwiki/architecture/js-runtime.md: Error deleting '/openwiki/architecture/js-runtime.md': ENOENT: no such file or directory, lstat '/tmp/openwiki-run-gpt-oss-120b-rfbdo8t2/repo/openwiki/architecture'
+
+Error Diagnostics
+name: RepositoryRunError
+message: Could not restore /openwiki/architecture/js-runtime.md: Error deleting '/openwiki/architecture/js-runtime.md': ENOENT: no such file or directory, lstat '/tmp/openwiki-run-gpt-oss-120b-rfbdo8t2/repo/openwiki/architecture'
+stack: RepositoryRunError: Could not restore /openwiki/architecture/js-runtime.md: Error deleting '/openwiki/architecture/js-runtime.md': ENOENT: no such file or directory, lstat '/tmp/openwiki-run-gpt-oss-120b-rfbdo8t2/repo/openwiki/architecture'
+    at restoreRepositoryPageMarkdown (file:///home/runner/.local/share/mise/installs/npm-openwiki/0.9.0/node_modules/.mise/openwiki@0.9.0_@aws-sdk+credential-provider-node@3.972.97_@cfworker+json-schema@4.1.6_@_3a34293cf4766c33ed587f8ccb12d7a2/node_modules/openwiki/dist/generation/repository-run.js:701:15)
+    at async restoreRepositoryPage (file:///home/runner/.local/share/mise/installs/npm-openwiki/0.9.0/node_modules/.mise/openwiki@0.9.0_@aws-sdk+credential-provider-node@3.972.97_@cfworker+json-schema@4.1.6_@_3a34293cf4766c33ed587f8ccb12d7a2/node_modules/openwiki/dist/generation/repository-run.js:648:5)
+    at async runPageAgent (file:///home/runner/.local/share/mise/installs/npm-openwiki/0.9.0/node_modules/.mise/openwiki@0.9.0_@aws-sdk+credential-provider-node@3.972.97_@cfworker+json-schema@4.1.6_@_3a34293cf4766c33ed587f8ccb12d7a2/node_modules/openwiki/dist/agent/repository-runner.js:548:9)
+    at async runWorkerLoop (file:///home/runner/.local/share/mise/installs/npm-openwiki/0.9.0/node_modules/.mise/openwiki@0.9.0_@aws-sdk+credential-provider-node@3.972.97_@cfworker+json-schema@4.1.6_@_3a34293cf4766c33ed587f8ccb12d7a2/node_modules/openwiki/dist/agent/repository-runner.js:406:23)
+    at async Promise.all (index 0)
+    at async runWorkerLoops (file:///home/runner/.local/share/mise/installs/npm-openwiki/0.9.0/node_modules/.mise/openwiki@0.9.0_@aws-sdk+credential-provider-node@3.972.97_@cfworker+json-schema@4.1.6_@_3a34293cf4766c33ed587f8ccb12d7a2/node_modules/openwiki/dist/agent/repository-runner.js:383:5)
+    at async runPendingPageAgents (file:///home/runner/.local/share/mise/installs/npm-openwiki/0.9.0/node_modules/.mise/openwiki@0.9.0_@aws-sdk+credential-provider-node@3.972.97_@cfworker+json-schema@4.1.6_@_3a34293cf4766c33ed58...
+code: invalid_state

@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:13e05d17ed05e4be04c8ee76354bffb2f4293738b5139a85eee77d4d08c45038",
+  "claims": [
+    {
+      "id": "claim_4088e4db7113464d9b4bce04d84791ec",
+      "statement": "The shared base code evaluator resolves code through exactly one path: a custom code_extractor, or a normalized-string output processed by the 'none', 'markdown_code_blocks' or 'llm' strategy. It then passes the code to an evaluator-specific scorer inside the traced evaluator runner with a run name and feedback key.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/code/base.ts#L96-L226",
+          "version": "repo-lines-v1:sha256:a7c75818ccbf2894c9af515acdd7620f02641f0cb8519e2590251570ec7f1da4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxZjlkYmM3ZjJmMjRiNTI4NDM1N2Y5ODYzMDZmZWYwNDE3Y2M2ZjgxYTgzYTAyYmY4MTUwZjcxMTJmODgzYjA5IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5NWU4YzAxYzQxYTQzMjlhMWUyOGYxYWEwMmMxOGM0ZjRmOGVmN2IzNmYzNDUyYzFhMDE5OGY5Y2E3MTZjMGVmIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://python/openevals/code/base.py#L96-L165",
+          "version": "repo-lines-v1:sha256:abba98e1e0dd755aa18c0e2977e588fbf410a68d411eaeaec982d25d921df42d:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmMjQxNmNhZWYzNGI0ZThkYmYwYTZmOWJiMDJmZmU3ZmRhNmM4OThmMTkzNTAzMDQ5NTE3YWI4NjBhNjQ5NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxODYyZTJmZWI4YmJjYmM3Y2NhNmYxMGE4NTAzMDJhNTJjY2EyM2IwOTE0NjdiMzljMDcyOGY3OGE4OTU4MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkMWI1ZTE2MmMwNzZhMWJmNGEyOWY0YzRkOTQ5ZmQ5ZGNjZGEzZjMxOGM5MWVkN2RhNmNjNTBlYWNjMWYzYzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2NWUzYmM1YWZmODZlZjY5MzEwZDMyZGQzNGM1MTNhNWUwNjRkMmMzNDkxYWIxNDE2NmIyYTQxOGFiZGU4MDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_510b5abefc2c4833a267c16354d6d1a4",
+      "statement": "code_extractor and code_extraction_strategy are mutually exclusive: the Python base raises ValueError when an extractor is combined with any strategy other than 'none'. The JS base compares against the literal 'none' with no default, so an extractor with an omitted strategy also throws.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/code/base.ts#L108-L134",
+          "version": "repo-lines-v1:sha256:11b9da44adfd81ac3d69dc01ed3ee541c5c63eab3fa45cd9a0866c1dfdea8d21:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMzM3OTdlOGY5Y2RhY2M3MWRlZTYzYWQyZmE4ZWVmYTY1Nzg4OThkMTAzNTEwNTJjMDMxZmI1ZTM3ZWQ0Y2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlYTM3NDViNzJmNmI2NGM5MzY0MThkOTQ4ZGQyZjM4YzhhMWZhYjUwYjgyMGFiZGM4NmUyYmJjMmU2YmYzYjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyOWE3MGMxMzAxNmMzYzk0MmYwOTNjM2YwYjI0NGQ1OTAyMWE2ZThmMDNhZDRkNTg3YmNkMjVmYTlhYjJkN2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlMTc1NzFiZDU1N2MyYmNjN2E1NGMzYzE5OWQ2YzBjYzAwOGRlYTQxNzhjNGYyNDVlYTYyZDc4ZjAzY2E5NTcifQ"
+        },
+        {
+          "resource": "repo://python/openevals/code/base.py#L99-L108",
+          "version": "repo-lines-v1:sha256:896164dd08e63f04c734d922a75e50ac41d46cb1f8172547eee453feca0f62c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5NTI2Mjk3YTNkZDJhMjY5OWQ1ZjQwYzFhZWU5NmUyMTMwZmI1NjViOWI2OTgzMzgzYjQ1NTk5ZTQwZTg0MmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxZDRkMjFiZDI1ODNiN2M4Y2NlNTJkMTgyODZhZTY3Njg0OTRmZTUxZGRmN2NhMWVjMTEwMDgxNWQzMmJkOWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzMDkyZjgxNjlkNGQ2Njk2NzIwZWJiZTExMjc4N2M4ZTgxYzYwYmNhY2FkYzQwM2VmMTM0MzZiMDUyNmU5MzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bee3d0a899f14607be6fd31ae03b7f9f",
+      "statement": "The 'llm' extraction strategy requires a model string or a client, otherwise construction raises. Python builds the chat model via init_chat_model at construction, while JS lazily calls initChatModel on first invocation and throws if the model lacks bindTools.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/code/base.ts#L126-L162",
+          "version": "repo-lines-v1:sha256:41fbe180716172d6050026e85e21b9c4021fabb525975ceeec0ea24eefe34f07:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiMTdhYzRjZDU0YjMwNmMxZDc3NjFmZjRiODM4NTE3ZGYwNWU2YmJiZWQzM2RjM2RhNzI2YTk0ZWJkOWE5YzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5Njk0NTBhMTNhNzc2NDI3MDVlZTdlNGZjN2EzMmExOGQ3M2I2YjM3NDE1YjIwYzU0YWQ1ODgzYmE0MmI0YzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlYmRiODA3MTVhMDJjMTI1YjJlOTJmMzNhNzZhNjQxOTQ1ZWZmYjg4ZDBhZTExMGExODZiNmVjNmI1MTM2MTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4YzNlNDMzZGE1MzgyMTFiNjVmM2Q2MjI3MmYxYWJiNjRlODkyM2E0MDY0OGIzNzBhYjBkZjY0M2I5ZjE3MTIifQ"
+        },
+        {
+          "resource": "repo://python/openevals/code/base.py#L108-L114",
+          "version": "repo-lines-v1:sha256:a79ad9df785db8be4fbc4ddaf25cb2c0336fd21961ea14ac76b80b0c5279e67a:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjlhN2FlNWQ1ZGIyZjcyMzI3NWRlNmJkMGFkZjA4ZWUyNDNiYWU3MDUzZDFkMTc0MzJlMTEyNDY2ZWQ3YjkyOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzJiNGFiN2Q3ZWI0MWZmNjc2ZjlkYzNlZDc3MzI4OWNkNGZlMmMzYjZlZjM0NjZiMjExOTdjYjFlNzVjNDhiMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDBlZmM0NWIyNTZjN2YxMWEwMWEzZDE3MjI5OWE3ZjA1OTNlM2U5NDdkZDJiNTNkZDMzZTYxNjc3YjEzMDFlYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6ea04addfb0d40c7866fedf817862551",
+      "statement": "The 'llm' strategy binds ExtractCode and NoCode tools to the chat model with a system prompt that demands unmodified code and no install or shell commands. If the first tool call is ExtractCode its code is used, and any other response yields a failed extraction.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/code/base.ts#L141-L186",
+          "version": "repo-lines-v1:sha256:7475bc4e7e04386f2095e6ff4441ad994763a1de63b6272360d1dac5f838dbbb:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzMDNiNmRhZDYxNmMwNzM3NzdmN2VlMzhmY2NlY2E4N2VlNDhjOGMzY2VmNWIyMTg4YTJjYjI4MjdiYzA2NjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwMWFlYWIwYmM2ZTViM2VhZWM3YjM0OTkzYzAzN2RiYTFhNjQ4NmZhOTk2ZDQ5M2M5Y2EwODU1OTBhZWIxMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhZTcxYWVlZmQ5NjA3NTA3YWQwNDFkM2YwMjJlMDQxNGE3Njc2MjBjY2VkYjFiMzE5Yjg4OWU5NDEyMGI3MTYifQ"
+        },
+        {
+          "resource": "repo://python/openevals/code/base.py#L12-L56",
+          "version": "repo-lines-v1:sha256:290c4a1cf3b540c2393daebdd1698788ed416531091313d942300969ff05fdd8:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4OTYwNTE0ODVhMzU4ZjRiMjk4MDAzOGIwYzY2MTdhNzE1OTQ1ZDM3OTc4ODRhYzMxOWVmM2ZjYmIwNWE1N2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkN2FmMWI5NzJlOWNjNGQ2N2Q3ZmJjYzhlZGZjOTgzZWM4OTRkZGI0MTVhNmEzMWRkMzQ5M2MzODk1MTU1N2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmNzM5MWZmYWZhNGIxODM5NmQ4Njk0YmRlNmNkY2M4NWNlMDE4ZDUxZWI5ZDU4NWIyZDk2ODE1NjVkMDBjNmYifQ"
+        },
+        {
+          "resource": "repo://python/openevals/code/base.py#L120-L145",
+          "version": "repo-lines-v1:sha256:6de33e715553d4177e2f8a2feeb7dc31871f63566d1327ef877d928057f3a8e5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0MzgyNTYyZTYwZjQ5Zjc4ZjI4ODhkZWE1NmE2OGRmMjBiOTk4YzE4YTMxODcxNjYyZDM3YWI3OThlMWVjMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxYWZiNjRhODI1OTcyMjU1N2MwZWY2ZTVmNWI5MGM2NTdiYmE1NGRmMmUyNDkzOGVhZWRmYjMxODFmZjg4YjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg2MjEwMmNhZWI2ZGU3MGRiNzdkNmMyMjY3ZjhmZDdiNTM2YTUxNjMyNDI1ZjQ1NzhiMzNhY2U0MGZmNGM5NjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkYmU4YThlNjYwMmU2MGYwM2Q2NTJhYmJlMzk4NzQ0ZjE0MzE0ZDk5MGY1M2EwOWJhYTcyNmVlNzZmNzdiZTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bcf440bdb2a14a81959c3facf47f9827",
+      "statement": "The 'markdown_code_blocks' strategy regex-extracts fenced blocks that start and end on their own lines. It skips blocks tagged bash, sh, shell, zsh, fish, console, terminal or json, joins the rest with newlines, and returns None/null when none remain.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/code/base.ts#L68-L105",
+          "version": "repo-lines-v1:sha256:ab49134a0b82b3b02756ec1ac26f10ae95bd380e81bd25a98995ec91c94d1283:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0ZjA3YzdjY2MwYjY3YWM3MmIyOWY4M2MwM2NjMTMzMjZkZjM3YTQxOTk0ZmYyZTJmMTAwNDhkOTQyYjRhYTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1ZDBlZWJkZDBlNDI4M2E4NzA4OGQ0OWRjNDA2NGZjOWQzOThiNTc0NWIyNDJjMWQ2ZmNkOWRhODM4NDM3OWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYmNiMjRlYTQ1Njk3NzRmMjVkOGIyYzRjYjQ1YzJiMzRhN2Q5YTlhZDE3N2E2ODIwYTQ3YzY2YzJmYTE5OTEifQ"
+        },
+        {
+          "resource": "repo://python/openevals/code/base.py#L59-L98",
+          "version": "repo-lines-v1:sha256:361f17b9547aec1f6de014c099610c51315873b421e1cd5d8dae7d462bb4b366:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyNjNmZDU0M2QxYjc0ODk2MDI1N2ZjNDZmYmZmMThiMzc0YjdkMjJlZDFjMzU1NWYxNzNjYzFiN2VkZDRmY2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2OTY1MTAyNjlhNmE0ZDQ2YTgwYjQ0MTI4NDVjZGUxMjAwNGZiNDQ0ODFmYTgyYjIyMmRlMjMzYmU4OWVhNTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3YTQ1OTA5NTZiMjZmYjNhMDQ1Y2NjNDU1NDY2MGJlMDY0ZjliYzcxZjBlMzg5Zjc5MDZiMWFjMjdiYTZlZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4ZjVmMTgxZjdiYzdkNDRhODU2ZDE1OTZlY2E4OWViOTYzZjY2ZTFiN2UxNmRlMDQ1YWJmYzdhNDg2NWMzODgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_20e20357fc414eb783d07f67ac76bea8",
+      "statement": "When the markdown or LLM extraction finds no code, the scorer is never called and the evaluator returns a falsy score with metadata code_extraction_failed=True instead of raising.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/code/base.ts#L170-L186",
+          "version": "repo-lines-v1:sha256:dcbcf5aa0c108baba3bba90495cb5caf771f4c910f4b5ecd88dddf7cc1f1fba1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzMDNiNmRhZDYxNmMwNzM3NzdmN2VlMzhmY2NlY2E4N2VlNDhjOGMzY2VmNWIyMTg4YTJjYjI4MjdiYzA2NjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhYzc4NTE4ODJlMDlkODgyYTQyYmZjMWY1ZGM3NzgyZjI4ZWE2MmRiNWExMjMwOTAxNjA0ZTY0MWJjYzJlMTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhZTcxYWVlZmQ5NjA3NTA3YWQwNDFkM2YwMjJlMDQxNGE3Njc2MjBjY2VkYjFiMzE5Yjg4OWU5NDEyMGI3MTYifQ"
+        },
+        {
+          "resource": "repo://python/openevals/code/base.py#L130-L145",
+          "version": "repo-lines-v1:sha256:3763a435801e2f1aa5832cece95f5a175417e2b808f452adce37bbd937882270:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjODcyYzgzMmZhZjQ1N2UwMGVjODYyODZkOWI2OTU3OWZiMDc5ZWU0N2I3ZmU2Mjg0ZTNjNTI2YjA2OTRjYTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxYWZiNjRhODI1OTcyMjU1N2MwZWY2ZTVmNWI5MGM2NTdiYmE1NGRmMmUyNDkzOGVhZWRmYjMxODFmZjg4YjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhNTAxYmQ3NjcwMmJkMDZlYjNlM2I0NGVhNjkyZmRjYzExMzNhMTNiOGYwZjhjMmQ0MTEzZDZiYTJiZDYyMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkYmU4YThlNjYwMmU2MGYwM2Q2NTJhYmJlMzk4NzQ0ZjE0MzE0ZDk5MGY1M2EwOWJhYTcyNmVlNzZmNzdiZTYifQ"
+        },
+        {
+          "resource": "repo://python/tests/code/test_code_typecheck.py#L137-L146",
+          "version": "repo-lines-v1:sha256:9de39a925aa28eeed94866f0d140164e150d708bf13b32dc5a827c7ddbcb58b6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4OWY4Y2E0MzliZTYyY2JlODcxZWQ0NDU4ZGRlNjZhYTY1NzFjY2VjZjMzNzNmODk3MmRjOGJlMjljZmYzMTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3NjVlNDEzNTYzZTI3ZTM1MmE2MTJlOTQ2ZjIxMzZhYmM5MGUyNTgyZjUzMjk1ZTE2N2FiNjk4ZTk5MTU2YjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_621c38bccc7140f5bfec0003de31aa1d",
+      "statement": "Built-in extraction first normalizes outputs to a string. A str passes through, a dict with 'content' uses that content, a dict with a 'messages' list uses the final message, and anything else raises ValueError.",
+      "evidence": [
+        {
+          "resource": "repo://python/openevals/utils.py#L460-L475",
+          "version": "repo-lines-v1:sha256:f07765969859a43f8181243eff1755c4ab149cd0f51f27f9937b7662662309e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0MzIyMmJhY2EwNmE1YzZmZWJmMDE4ODk4ZTIzYTFlNjQ1MTQyZWJmNDllODEyOTFkYTI0YzNmOGY5MWM5YmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0OGE1YTFlYzBmZjRkNTIzZTdkYmRhZmFkNjhhMTBkMzM3OGJiZjdiNGIxNDMwMjhhZWQ1MDFhM2ZhYmUxMDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA1NzhlNmM3Y2Y3ZDFjNjcxYmNmYjlhMTQxZDM0ZjhjYzRkMTIxNTFjNWMwNjlmZjU0YWE0MzUyZWUyMDU0YmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6c3faa4678974848be0574488efc84ae",
+      "statement": "The code LLM-as-judge composes the standard LLM-as-judge scorer with the base code evaluator (run name code_llm_as_judge, default feedback key code_correctness). The same model and judge (Python) or client (JS) is used for judging and for LLM code extraction. It does not enforce the 'model/client only with llm extraction' rule.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/code/llm.ts#L30-L44",
+          "version": "repo-lines-v1:sha256:d2362a32cd217f0b2b9643f6ef090a224fdc8a79d89b46295767b0dc24646aff:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3YTA2M2RlZGQ0MDgzMDY5MjUyMjUyZDI5ZWYyZjYwNWRmNTk3ZTFkMGE4OGUxMTcxZGRlODJmZDYwZjA3N2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxNmEyMDNmYTMwOWIwOTUzMTBhYWNmMjk3YTg2NWI2ZmJhYTliOTE4ODg5NzA4OTEzZWUzMmNhMTA4MDRlM2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://python/openevals/code/llm.py#L84-L103",
+          "version": "repo-lines-v1:sha256:bbb7ceeea40ea9cb078db298f8fe3153be66fc130dc816b24fc09fc879e613bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjYTQ2YWQ2M2IzZmY2NjVkODZkYmEzNzJlYzNjOWRjMjkyYjU0YTY4MjFiZGZhMmIwN2E0MzhlYTY2ZmJhZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjYzMxZDdiNmI0N2E4NDM1OTZhMTQzNTY5OGQ1MmFhOGZiOGE5NDU2ZWQ2NGRiN2ZiYjZjY2MzMjM5OGI3ZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4ZmIwZmFkZmVlNzBlMzA3ZjVkMjhhNTFhZTNhMTViNGJkMzU0OTIyMjFhN2ZiZTQ1MDAzMDhjZWE1NjAwYmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2NzYxOWFjMGNhNTM5ZmYyNGQ0MzlhZWQ4ODJlYzgzYzgyMGQ2MmU0NGQyMGI1OGZjZWRkMDFkNGViMWJjNzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2d48eadb1cc6406a85080d65c59f0def",
+      "statement": "The public type-check and sandbox-execution factories reject model or client unless code_extraction_strategy is 'llm', raising ValueError in Python and Error in JS. This guard is in each factory, not in the base evaluator.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/code/e2b/execution.ts#L40-L50",
+          "version": "repo-lines-v1:sha256:2c0e919ce6a19cb53ff5f320217a5afe17a0c8f069495355aa4a69fd6de0900f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzNWYxNWE2NzA3Y2EzMGJkYjFhNmM4NzMwNGZmMTBlNTJiYTY2OTM0ZTIxMWVlYTM2N2RkNjg0NTBmZjcwNjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiYjNmMmEwZjk2MWFlMjZlYzBhNGJiNWY1YmJiODRmMDI5NTM0NDM4MGY3ODY4ZTFiNDdiNmMwOTQwODQ3YmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4MDFlNTVhMTI1M2RmYWEwZThkZTNkOGQwNTVjMmQxNTMxNjM2ZmUxZTVjZGI1YjNjYjUyMmExNzNjY2VjZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiODg3NGJmODQxNGY0MTU1ZWFjZDIyMTAwOWM1Y2FkMDFiM2M1YjllMjVhMDBjNjM3ZmQyYjQ3YjllNDQ3ZmUifQ"
+        },
+        {
+          "resource": "repo://js/src/code/typescript.ts#L77-L87",
+          "version": "repo-lines-v1:sha256:0e574832e7cc7d7b8386a15382d0cf94b4ff85d7342c0efa078fba8f6b5d31af:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhODk2MDI5MWEwNzI2Yjg2NzJjMGYxMzM3YTg3ZTJkMTE3OGNkMzllNWNkYjM4NmM2ODQ4MzU5Y2I4NTQwNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiYjNmMmEwZjk2MWFlMjZlYzBhNGJiNWY1YmJiODRmMDI5NTM0NDM4MGY3ODY4ZTFiNDdiNmMwOTQwODQ3YmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzNzU4ZjczNGZjYjA0ZGNlYjE5MDc2YTA4OGM4OGFkYTQ3Njg4Y2FhMTk2ODU3MTNhZjUwYmUxMTk3ODMzMWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiODg3NGJmODQxNGY0MTU1ZWFjZDIyMTAwOWM1Y2FkMDFiM2M1YjllMjVhMDBjNjM3ZmQyYjQ3YjllNDQ3ZmUifQ"
+        },
+        {
+          "resource": "repo://python/openevals/code/e2b/execution.py#L75-L78",
+          "version": "repo-lines-v1:sha256:337b7640056f6e48b9974fab45c1a007b7abfe6607ae3e5a46bef078a2b4ed9c:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjIxMTUyZGJmZDA1OTA3MzlmNzllZGJjZGFiYWIyZDBhZWY0MTYxMTM4MzUzODYzOGY1MzExYjE1YmMyMDc3OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjRjMzIxMDUwZTVjNTY0OWUzYTNlYmZkMDk0NzU4Yjk3ZWQ1ZGIzZmIzMjc5MzNiNDQ0MjRkNGJjMDI5M2M0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2IyYzlkNTgwZGQ4ZjgxMWQyM2RmNmNmNWVkYjNmMjRjZTE5YzM2OTU1OGY3NzNjYWQ5MDQ5NDY2YTAzMjBlNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDNhZDMzY2RjZDMzYWMwM2FkYWE2MzYzMjY5ODk4Yzg2NDA3ZjU5NzQ4YTRiMjIyYzY5M2M1ZThlMmQxYmY0YyJ9"
+        },
+        {
+          "resource": "repo://python/openevals/code/mypy.py#L111-L114",
+          "version": "repo-lines-v1:sha256:4b0d3ca829a27411113c2d4f12ac0ce8dc44f092d015a685033213e2ecc6f691:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjkxZDJiY2ZiNDUyZWFjNjcxMjZiMDg0NzJlZjQyZThkODE5MTA0NmUzYTUwMTUxMWEwMDU1YzU0ZTNlYzQ5ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzEzNTJiMDE1MWQ3MTMxOTRhYTVjNWJlMDAxOGM4MWRmMGYxZWFlMDRiN2VmMTc1Yjk0NDM4NDJiMGYwZDBiMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDkxM2I3MDgxOWE5ZjEzNTBiZWU0NjM4YjIzMzNjNzVkYTAxZDY2ZmI0MDQ0MjI4MWY3ZmY2N2U3Y2M5OGNhMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTM5OGEzNmFmYzA5YTZlNjk3NWQ5NDVmMDQ5MGQxM2MwNzk3MmU0ZTM5MGM3ZTI5YmQ5ZWRiZjFjNjExNDU5YSJ9"
+        },
+        {
+          "resource": "repo://python/openevals/code/pyright.py#L103-L106",
+          "version": "repo-lines-v1:sha256:eca50e22edcafd34c3ff9c9905137ab29645fa0c34b9944a11dd87612d80d305:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTNkYzczZWFhNGM2YjBjMDk2MDJkMjkzMWU3NzA4MTg1M2I1NDFmNzkwY2IzNzJiY2M3NWQwYTQ2NDEyYWZkYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzEyMjY5ZmY0OWFhMTcwNGE0MDE1ZDNmNzkwNDNkMTY1Y2RiYmVmZmI4OWY5NzZlMGMwYTI5YmQxMzgwMmU4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGIyOTA5MDE5MmYzN2Y5Njk1MGVlNDc1Yjg2NzJlNGZhZjRkZWZlYjJhMmEyZTM4MWU1NzBmNDkzYzU4MmI4OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjk3NDJlNTkxZTM5YmZiODgxMDgwNmM0OWI5MDU0NWU0MjNiZWI2MzBmMWEwYmIwYmVmNTNkODU3ZWMxMDRlYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_94cd0dfa9b0d479cb0c9212419db4e3c",
+      "statement": "The local Python Pyright evaluator writes code to a temp .py file, runs `pyright --outputjson --level error` plus extra CLI args via subprocess (sync) or asyncio subprocess (async), and removes the file afterwards. It counts only error-severity diagnostics, ignoring rule reportMissingImports, and returns the diagnostics JSON without the file key as the comment.",
+      "evidence": [
+        {
+          "resource": "repo://python/openevals/code/pyright.py#L17-L84",
+          "version": "repo-lines-v1:sha256:bb6578c144fc96465a664095e44e115bac95512de921f4da68dad60255d9e8bc:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0YjIwNTRkY2M0Y2IwN2IxMmMxNmI2MzFkYWM3YWVlOGU1NGM2NjlhZGIxMzYyYzdhZWJjMjMwMTE4MWUwOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjNDViMzQ2MDBhMWI0YTYzMjdiMTlkZDBhYjdiZTVmNDBmOTJlOTk0NTQ4ZmIzMjk4YmI0NGQ0OTZiZDJmN2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2ZmYxM2JlZGJkODVhMjJiYWJhM2E1MmJlYzMxZTJlNmRhZTZhMDRkMzk4N2MxZTQxN2QzYzVjODIzN2I2MWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2OThhNmY2Yzc2MWU2OTJiNzk5OGVlODhiNTgzMjhkN2RkYTAxYzZjYWEzZGY0YTNiMTgxOTdiYWEzZjA3MWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bc7f9bc2d40d40049cc11509e2bc3a5d",
+      "statement": "The local mypy evaluator runs mypy on a temp file with default args --no-incremental, --disallow-untyped-calls, --disallow-incomplete-defs and --ignore-missing-imports (a custom list replaces them). It parses text output, counting lines whose first colon-separated component ends in .py as errors and renaming the path to python_file.py.",
+      "evidence": [
+        {
+          "resource": "repo://python/openevals/code/mypy.py#L17-L100",
+          "version": "repo-lines-v1:sha256:d880791f6b9873719827fa2e07f83797c779f55793fb1f70e831a51b4f517a65:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxMjI2OWZmNDlhYTE3MDRhNDAxNWQzZjc5MDQzZDE2NWNkYmJlZmZiODlmOTc2ZTBjMGEyOWJkMTM4MDJlOGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyNDhhMmFmMDNiZDRkMDZkZjM3Mzg0MTczNjVjNTEwNzMwNWE1Yjc1MmMzMGFiNzAzMTRlNTY1ZDhjMmM4ODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjZTQ3ODY1OTQ1NTMwNThkZTE3NWViMzRmOTJmOTVlNjk4ZmNjODhlYTRhZGU0NmNkYTIzMTNmYWYzNWViMGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_10b6dfef9b654b9d8df48ba103ea768c",
+      "statement": "The local JS TypeScript evaluator compiles the code from a temp file under os.tmpdir() with the TypeScript compiler API (NodeNext, ES2021, alwaysStrict, skipLibCheck). It filters out diagnostics containing 'Cannot find module', formats the rest as '(line,col): message', and returns [false, message] on a thrown error. The temp file is not deleted.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/code/typescript.ts#L11-L65",
+          "version": "repo-lines-v1:sha256:f5c63f8666412976ec8222303978416894c21cb8a464cf8c2536dc2d693d05af:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjNTIyZjBkM2VkZGJjZTg0MTcyYzgwMThlNjE3NGUzZDU5OTY4Mzk4Mjg0YjA5ZWNlYjgyMjE4YmM5NjRlYmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0ZjFjNzBlZDg2ZDc4NDY1NTg2ZmY5ZTY4NDZmMjNjNDY3MjI1Nzg4NjVhMDVlNDRmNTBmNzBhOTliY2U0OTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_66e9aee6c74d4e0189d9454d6ee8f9bb",
+      "statement": "E2B evaluators receive a caller-created Sandbox (async variants take AsyncSandbox) and do not manage its lifecycle. They write the code to <sandbox_project_directory or 'openevals'>/outputs.py or outputs.ts, run a single &&-chained shell command with that directory as cwd, and map command exit failures to a failing score.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/code/e2b/execution.ts#L51-L68",
+          "version": "repo-lines-v1:sha256:a8b36a1d60c32d7f2135752d16314545d36ffb0f669acc35a8761cb80ed0bbcc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiMTg3ZjdhN2Q5MDA0NmZhMzgwMjBkMmU5MTJjMjc0YTZlN2JjNDBlYmY2YmNhNTQ3YjQ3ZjFjNjBhMmNhZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjNzI5ODFkMjYxMTMwZDcyMGNjNWMxMzU4ZGQwZjQ1MDdlMDZjMmI0YzgxNzJlZjUxNTU3YzQwZjQyNTFkNzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjOGI0MThhZWM2MzFmMWY4ZmZiNmJlNzA4MjIzMzNjMGJkZmFhZDBjNDdkYTA5MjE4ZjU0NDM1NmRiZmUxN2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEwZDFiOTlkYjFmNWVkODhjYWI4MzM4ODY0Mzc0ZjY3NTVkNTU5MTVjMjNjNzkwZWM5NWE4Y2M2OGFjMGVlMmYifQ"
+        },
+        {
+          "resource": "repo://python/openevals/code/e2b/execution.py#L80-L92",
+          "version": "repo-lines-v1:sha256:cf73d0ec9d10ac0e1daa860162266f185cd63e505d33bb53d25172af0cb6e209:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkZThkNDkxYzlmZWUzZmY0NzllYzhhNzlmNzMzYzNiZWJkMDYwN2VlYjZkZjA0MjM1Yzk5NGQ5YWRlNWJhMDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0MGM2MDBhYjM5ZWRhMDgyMTU3NmM2NjY2MmY3MThhOTJhNTNlZjZhZmRmNjk3NmJhZjkxMmI5YjY4NGU0YjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4NDU4ZmJiM2YyN2NhODQ3YzkzMTRiMDhiMDI5MTA3NzQ0ZDY1Y2I0YWIyZTQyNjc0OGUwY2FkY2ZjM2Q4NjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlYTkzMmU5YzliMjQxZmE1OWI3YjM3NTViNjczNDVlZDA2OTBlOWE5NDUxZGViYmQ0OGNiNzM1OWM5YTA3NTYifQ"
+        },
+        {
+          "resource": "repo://python/openevals/code/e2b/pyright.py#L69-L83",
+          "version": "repo-lines-v1:sha256:11c844f8e699f11f81b8106ee83051b48053242f19c7d359a83b0f1469f30c4e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyMTE1MmRiZmQwNTkwNzM5Zjc5ZWRiY2RhYmFiMmQwYWVmNDE2MTEzODM1Mzg2MzhmNTMxMWIxNWJjMjA3NzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxZGQzZDAwZDMzNjgxYjIwMGEyMjVlMzIyOWNlMjlmYTI2YmM3MDRlMGY5OWY3YTE2OGMxMDhiMTlhMzQyNjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiMmM5ZDU4MGRkOGY4MTFkMjNkZjZjZjVlZGIzZjI0Y2UxOWMzNjk1NThmNzczY2FkOTA0OTQ2NmEwMzIwZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlMGYxYjQ2YTIwN2MzYjY0YTlkYzE4ODQ1ZjZmOTA1OGYxZmI5ZWU2ZDE5MTA1Mzg0ODNjNjBiMDAyNzU2N2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_60be3783b95345c9b58ea8adaff43541",
+      "statement": "Sandbox dependency installation works by echoing an import-extraction script (EXTRACT_IMPORT_NAMES) into the sandbox. The Python script AST-parses outputs.py, skips relative imports and stdlib modules, and writes openevals_requirements.txt, installed with uv if available and pip otherwise. The JS script lists non-relative imports, handling scoped packages and node: prefixes, and installs missing ones with npm install --prefer-offline.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/code/e2b/execution.ts#L11-L18",
+          "version": "repo-lines-v1:sha256:154eafbbb4aab9732b1f0c2b60360e6eb3f4bee8f96bc2df04242d62aae63008:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGI4ZjgwNzRjYmVjYjIzZjQxOGQyNDkzYzlhZjk1MTk4MjAyOTA2NDA5ZjM1OGY0ZWUzNWIxMjExZjczNGUyYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWE0MDZiNTMwMTUzZTA1NjE3NzdiYTNlYzM4MWQ0MzZiMGNhNGM1ZGE2MDhmNzAzNmUwYzA0MzI0NzdkOTYzMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzVmMjc2MTFjMmJiMmY0ODhhZjk4NWZmYmFlNTRjZTkxNWJiZWEzYzRlYjBiYTEwZWZkNjNhYWM5NTI2MDIxMiJ9"
+        },
+        {
+          "resource": "repo://js/src/code/e2b/sandbox/files.ts#L74-L102",
+          "version": "repo-lines-v1:sha256:8316be6ce89185cb17d2d2c7cbf47a5a44e021c0f13485ed4effd6716d48b9bb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwY2U3ZTUzMjFlMWNkZDhlZTMyYmI1OGFjOTAwNTQxMDFkYjY3YzNjNzI0ZjBkMzFkYmZjY2IxNGY2NjM0MjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhZDI5NTI1MzZmYzYwMDBhZDkxNTY2YmQ5NTNmMjViYzk1OTYxMGU4MTFhNTI5YTliZWY4YjRmMDdjMWM4Y2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0ZDljZTEwZDJiZjYyNWRhZDUyYTM0NTZiMDgyNGViOTQ2MmNlYzFkYjliNTA3ZmI2MDYyYzY5OTIwNGFmYTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://python/openevals/code/e2b/execution.py#L19-L32",
+          "version": "repo-lines-v1:sha256:74adcbad609f8cdd4e05a9e9dba8b4ed0da82f2b982af33f1ea95d94fadcfa9b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyZmIwYTQ2MjBlZDhjNDY4NGZlZjVhY2FjNjY2NDViZjk1OTkyOGVjMzdlMDM3Njc3NzJlOGIwMzNlZmYwZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2OTU3N2UwOTk2YzQxYWFkMGE2MTk3ODZkMDQzNTc0OTAzNGQwYTRkZTdkZDZkY2M3MDlhMWQ3ZDE1Njk5NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5MjhiMTRhYTg3NGNjZjY0OTkzYmU5MTkxM2RhOWQxNWEzM2Y1ZmIwNzNlNWI4ZGQ0MmVlYmE5MzFlMmFiYjQifQ"
+        },
+        {
+          "resource": "repo://python/openevals/code/e2b/sandbox/files.py#L47-L79",
+          "version": "repo-lines-v1:sha256:9de83d499930827891a2baf08ad1f4c8b281814f5c7feeab65198dd86bef4a36:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2YzczNTBhMmM1ZjFmODNhMDBlYzlmNmQzNGIzZDE2NzU4ZDZlMWM1Yjg0OTI3ODAyZThkNWQyZjljZTdjMDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4OTg5MTI0ZmVjYTM5YjkyZjkxMzQ5NmRhY2RhNDFmN2I5MGY1YTNlNDNiNTc3YjY1MjU0NWZlM2U4ZWMwOGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8469354e5fc74bb2bfce7ecd4619e4e8",
+      "statement": "The Python E2B execution evaluator succeeds when the install-then-run command exits 0, returning (True, None). A CommandExitException yields (False, str(e)). It supports a configurable execution_command (default python, via uv run when available) and environment_variables passed as envs.",
+      "evidence": [
+        {
+          "resource": "repo://python/openevals/code/e2b/execution.py#L19-L92",
+          "version": "repo-lines-v1:sha256:64cee614e95419fde98d68b45b97017f8e332716e6ed2068d60b7688fb762338:eyJzZWxlY3RlZExpbmVDb3VudCI6NzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyZmIwYTQ2MjBlZDhjNDY4NGZlZjVhY2FjNjY2NDViZjk1OTkyOGVjMzdlMDM3Njc3NzJlOGIwMzNlZmYwZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0MGM2MDBhYjM5ZWRhMDgyMTU3NmM2NjY2MmY3MThhOTJhNTNlZjZhZmRmNjk3NmJhZjkxMmI5YjY4NGU0YjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2OTU3N2UwOTk2YzQxYWFkMGE2MTk3ODZkMDQzNTc0OTAzNGQwYTRkZTdkZDZkY2M3MDlhMWQ3ZDE1Njk5NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlYTkzMmU5YzliMjQxZmE1OWI3YjM3NTViNjczNDVlZDA2OTBlOWE5NDUxZGViYmQ0OGNiNzM1OWM5YTA3NTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a6eafb1baa914849b367c81fc5fe5cef",
+      "statement": "The JS E2B execution evaluator installs typescript and tsx via package.json and runs outputs.ts with npx tsx. It reports failure using stderr from the thrown command error, and rethrows errors without stderr. Because tsx does not type-check, it verifies runtime execution only.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/code/e2b/execution.ts#L11-L80",
+          "version": "repo-lines-v1:sha256:de8a9543f3f7df6cc98d6123e8b7ca71ac43c80289bc9d46135baaed1dceca67:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhNDA2YjUzMDE1M2UwNTYxNzc3YmEzZWMzODFkNDM2YjBjYTRjNWRhNjA4ZjcwMzZlMGMwNDMyNDc3ZDk2MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://js/src/code/e2b/sandbox/files.ts#L84-L91",
+          "version": "repo-lines-v1:sha256:bba048b5ac1e308bc7da06d2ee06f261d04c21e7eed30d62ba1d067559148ee9:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTU5YzJhOTc5OWVlNzY0MDU0MjI0YTVjYjQwMWMzODdiZmI5NDQ1YjczMDZjMGNjOTQwN2U5ZTEwM2MyOGJhOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTMzODBmOWZhYzg2NzI2ODVhOTU2Y2U4YTdjY2I2NTViZjI1NzdiYzBhODYxZWNlNmM5ZjNjNzk0NDU3YjViYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTk1OTJjZGRkNGJkZjZhMWUzNDU3ZWFiZmY2NjY2ODhhNmI0ODJiM2QzN2U1ZTExMGI1NDc5YzNlYzMyNTRkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWZjN2JmMjNiODY4YmE4MzlhYmM0ZGZjZDcwMmZiOTJjOTkzMTMyZWMzMjRjNWM0MjExMWYzNzAwODEzNmVkMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f785032a8b6241a784014e9f69e9598f",
+      "statement": "The sandboxed Pyright and TypeScript checkers print a separator marker (---python-eval-start--- or ---typescript-eval-start---) before the check and print JSON after it. The host splits stdout on the marker and parses the JSON into (score, comment). If the marker is missing it returns false with the raw stdout. Both sides of this protocol live in the sandbox files modules and the evaluators.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/code/e2b/sandbox/files.ts#L1-L55",
+          "version": "repo-lines-v1:sha256:8f91541c86e2bf7e12288da56b2e92b2d4d2390afd35c0df860607a4f7c475cd:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwZDdhN2MxNTdlYTc0NWMwMGRiOWVmY2ZhOWNkMWM4MGExNDZiNGQ0NDAyZTc0NWYxYzExZTZmNTFiYjc4M2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzZjMwYWY2YjVlYjg1ZTc0YjM1Y2M4Y2MwNTY2MWMwZTg5MTY0ZmI1MDljYjlmOTg0MTNkYjkxZTdjYWFmYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiNDZkZmU1MGI4MGQxMTlhY2FlZWFiZTBlNmM5NzM3YzYxMTlhMzdhNjU1NTdjYjgxNWZhYWU3YmRiMGMwMzAifQ"
+        },
+        {
+          "resource": "repo://js/src/code/e2b/typescript.ts#L11-L68",
+          "version": "repo-lines-v1:sha256:16241bd27f7ed8d22b47f916e299b2258c9c8dfdad3fa1d58b73eb2f592dadd1:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkYmNmMWU3ODRkOTg0ZmE3NWJhZTk4NTZlMGZmMjJkYTNkNTU1NzcwNmEzNzBmNjBmZTBmMzgxYjE4ZTVmNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzMmEzYzFjNzc2OWYwNjJhZjhlNGZlNTcyNjY3ZDhlMDIxNmQ3M2FiYTZiMmQ0ODZjMmEwOTIwMjNkOGU5ODYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjYTgxMGI1ZGRiZWIxOWYzNDA1MjhmMmI2ZWVjZDY1YmYyY2RhODAzMjk3YTI3ZTMzNzQzZjA1MTAxYjIzYzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxNjEwNWUzZTRjZjk2NzEzYjZjMTRmYWQyM2MzYTg0YzcxMzg1M2ZhMDRlZWE2OGU5Njk2ODg3NTQ5NmUyZWQifQ"
+        },
+        {
+          "resource": "repo://python/openevals/code/e2b/pyright.py#L25-L38",
+          "version": "repo-lines-v1:sha256:f198f9db91fea41699d2ad1a8be5fbff193500fe52e5910e3d28bdbe9cf6e78e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzNjc5ZmU4YzA3MmQ4NTgzNWVmMjdlZWIyMmMwN2E5ZmYyNmExMWY4YzhiN2UwM2ZlZjAzMzUzNmMwZmI2YTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhNGU2MDBlZDBiMTRhYzIyZmZkZjg2OWU0NGE4YTNkZDRhMzBiYzU0ZjlmOTk1YTJhNDkyYjQzNDQ4YWQ3NTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlNTg4NzU0YmE5YjMzYWIyZDdmNmM4ODBlZjgxYTQwMjY2NDY3MDMxZGI4NDRiMDBhMzA2ZTVkMTFkMzhlNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzNDg2YWVmYWFlMzMwZGEyYjFiNGE1ZmZiN2I5ZmRlZDBiNGI3ZTBlMzJmMzc4ZDNhMTM5ZDQyZjBkNjY1MGIifQ"
+        },
+        {
+          "resource": "repo://python/openevals/code/e2b/pyright.py#L69-L83",
+          "version": "repo-lines-v1:sha256:11c844f8e699f11f81b8106ee83051b48053242f19c7d359a83b0f1469f30c4e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyMTE1MmRiZmQwNTkwNzM5Zjc5ZWRiY2RhYmFiMmQwYWVmNDE2MTEzODM1Mzg2MzhmNTMxMWIxNWJjMjA3NzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxZGQzZDAwZDMzNjgxYjIwMGEyMjVlMzIyOWNlMjlmYTI2YmM3MDRlMGY5OWY3YTE2OGMxMDhiMTlhMzQyNjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiMmM5ZDU4MGRkOGY4MTFkMjNkZjZjZjVlZGIzZjI0Y2UxOWMzNjk1NThmNzczY2FkOTA0OTQ2NmEwMzIwZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlMGYxYjQ2YTIwN2MzYjY0YTlkYzE4ODQ1ZjZmOTA1OGYxZmI5ZWU2ZDE5MTA1Mzg0ODNjNjBiMDAyNzU2N2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4537f5c6651d45cf81c40a602dcf6f69",
+      "statement": "Sandboxed type checks do not ignore missing imports, unlike the local checks, because dependencies are installed first. The sandbox Pyright script keeps all error-severity diagnostics, installs pyright via npm if absent, and the sandbox TypeScript checker resolves packages through baseUrl/paths on node_modules without filtering 'Cannot find module'.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/code/e2b/sandbox/files.ts#L1-L55",
+          "version": "repo-lines-v1:sha256:8f91541c86e2bf7e12288da56b2e92b2d4d2390afd35c0df860607a4f7c475cd:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwZDdhN2MxNTdlYTc0NWMwMGRiOWVmY2ZhOWNkMWM4MGExNDZiNGQ0NDAyZTc0NWYxYzExZTZmNTFiYjc4M2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzZjMwYWY2YjVlYjg1ZTc0YjM1Y2M4Y2MwNTY2MWMwZTg5MTY0ZmI1MDljYjlmOTg0MTNkYjkxZTdjYWFmYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiNDZkZmU1MGI4MGQxMTlhY2FlZWFiZTBlNmM5NzM3YzYxMTlhMzdhNjU1NTdjYjgxNWZhYWU3YmRiMGMwMzAifQ"
+        },
+        {
+          "resource": "repo://python/openevals/code/e2b/pyright.py#L19-L30",
+          "version": "repo-lines-v1:sha256:f621e77963b5240c128c9f267d7b2776302e8e62f54ddcc9bb6f0c9d8966322a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkZDI0NDU4MmI2ZmIwM2QyM2I4NDE1YWJlY2QzNDZiMGM5ZjQ2NmI2Zjc1MmIwNjgxODljZTdlOWEyZGMzNTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5ODc5YzJlMGRmNWI1MzkyOWIxZDg4N2VmOGYzNTMxZTFlYzJiOWU5MTc1ZjVkNGY0NGE5MGUyZGZjMWYyOWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5OGIwNjNkOWI0N2U2NTM3OTYyNTU3MmNjZTE5NzY2OWQ1NzY3ZTEyYzE4YmUwNzU2NTJiOGNkOTgxY2U4ZDUifQ"
+        },
+        {
+          "resource": "repo://python/openevals/code/e2b/sandbox/files.py#L1-L40",
+          "version": "repo-lines-v1:sha256:a551a6eac9c98072d053f81068b187c542e76261083afe24a1712724ba1cdca3:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyYzFhM2RhNjJmYzViYjU4YmYwZjMzZjU0N2E5ZmUxMGI4MjBiZTNiMjRkMTAzNDdhZWJiODU5YTI1ZjI0ZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwMDI2ZWEyNTNjY2I3ZmVkZTU1MjBhOWRiNjYzZjYwMGNiNTViMGQ5ZGYyMmNkOWRkZGE0MjUyOTI1Njk4YjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiYmViZjZkMWM4YzcyYWE2ZWQ1M2YzMjRhMjRkMWI3ZmYwOWRiZGNjY2RhZWNjNjFjYzhiMjFmODYwZDIxNjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_49190b06ec644e4f876317284180a740",
+      "statement": "python/openevals/code/__init__.py and python/openevals/code/e2b/__init__.py are empty, so evaluators must be imported from their submodules. The E2B modules import e2b_code_interpreter at module top, and it is only installed via the optional e2b-code-interpreter extra.",
+      "evidence": [
+        {
+          "resource": "repo://python/openevals/code/__init__.py",
+          "version": "repo-file-v1:sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "resource": "repo://python/openevals/code/e2b/__init__.py",
+          "version": "repo-file-v1:sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "resource": "repo://python/openevals/code/e2b/execution.py#L1-L3",
+          "version": "repo-lines-v1:sha256:9a1a418e43ae9462499597b84dc25b39a1b162f330043ab7baf5a2db53026a09:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQ3MDc4ODQ1NDE3NGZlMDczOTJhN2JjNTZhNzExMzYxMWZjMDVjZjhkNjA3MzVjYjkzNWNjZWY0NjY5NjI5MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzgyNzhiMGZjYzg2YzAwMGE4MDg2MjM1ZTNjNDU4YjIwMzI3MTY1Y2IxZGY1NjI4MTRlOWYzMzVjMDhmZGIwZiJ9"
+        },
+        {
+          "resource": "repo://python/pyproject.toml#L35-L38",
+          "version": "repo-lines-v1:sha256:f8f6b4696253c961946337fa30291f40b1496a9d705f8a430124f2a06d29920a:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTkyMThkYzRjZTk3MWNiZTNkMzhkNzc0MzBlNjM5OTE4ODg0ZGQ3N2Q3MTg0YzdiOTNkZmRjMmU5OTg2OTFiNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjk0MTZlMDlmNzhiYTMxNmMwMzI1NjgyMTNiODU1ZWU3NTZlNDE1NjVkOTE4ZjA5NTE5YzgxZmQ2MjBmNDA2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODdkOGFkOWJjNDM5MjU1MjM4YjVkM2Y3MzkwZTU4NWJjZDQ5ZWMzY2FlYTVlYTU4MjNkNGFjYWI0YTQ1NTk3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODQ0ZDMzYTEzNjEzMjEzZDdkNGJiZjgyMWM3NjkwMzQ2MjdhMTAxZWQxZDNmOTQwNTZjZTAyNjljODhkZDdlMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f8ee125dc21541ccbb42295adc7db5ff",
+      "statement": "The JS package exposes the code evaluators through subpath exports (code/typescript and code/e2b). typescript is an optional peer dependency, and @e2b/code-interpreter is a dev dependency, with js/src/code/e2b/index.ts re-exporting the execution and TypeScript sandbox evaluators.",
+      "evidence": [
+        {
+          "resource": "repo://js/package.json#L118-L126",
+          "version": "repo-lines-v1:sha256:a545fe01391c683e9ee1e71e4ff073894b21f4d088f3c03d2500c678df8aa1be:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODE1YTBhOWExNmMzM2UwZWZjZTJhYTc1ODc4NjA5ZDQ3MjQwMjI4MmVjNzMwYjM1ZGYxM2E3Yzg4NjhiNzRhMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYwY2RiOTcyYTdiZmI3ZWQyNDZmOWZmNjcyMzg1ZTU1ZjQ5NjhmYzExMDQzZGM1YjY4NGQ1MWRmYTMxZGJjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTJlN2UzOWNjOGFiMTcyN2FlNGUyM2NhNmNmMjhiNTlmOGUzMWFhNjkzOTY1NDM5ZGMwNWQxMDVkODkxYjZhYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzYxNjA4Y2I5YmVjOGE1MzhjMGIwZjBjMmIzZmZjYTVlMzAzZDNjYTNhMDcwMDMyZTAxOGM4YTNiMTI1Yzc2NiJ9"
+        },
+        {
+          "resource": "repo://js/package.json#L23-L63",
+          "version": "repo-lines-v1:sha256:ef66529f1f00a6c1063c420a1971bf4edc382cb7e8a3229f6936a01187b411fe:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjZTFkODJkZDM2NzdmMTUxYTUxOWE5YjRlNzU1OTM0ZmI4NGM1YjM0YjY1OTU3ZjUwNGVhOWJmOTVlMzNiZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzNmE5YTJkNDM5ZmVlYTkwYmZjODUwYmM4ZDQ4NDRjNDViNGNmMzcwY2Q1YWJjMmVkZTM1Mzg1MzY5NmI5M2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1OTY4NmFjMjE3YmVkOTE0YjEwMTM4ZDgzN2ZkMGE3YzlmMTFlMGQ5MWRjZWVlNjNlMWVkYjM2NzY3NmEyZDcifQ"
+        },
+        {
+          "resource": "repo://js/src/code/e2b/index.ts",
+          "version": "repo-file-v1:sha256:8d0f2214da355693dcd9215a0a75bad9168dfb2f59dd374cc97eea4fe542935a"
+        }
+      ]
+    },
+    {
+      "id": "claim_36b382a8255b41fc98726757d40a0c36",
+      "statement": "Python provides Pyright, mypy, E2B execution, E2B Pyright and code-judge evaluators in sync and async forms. JS provides a local TypeScript checker, E2B execution, E2B TypeScript checking and the code LLM judge, all async. Each language therefore type-checks only its own language.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/code/e2b/typescript.ts#L44-L81",
+          "version": "repo-lines-v1:sha256:5b77e60d29d13e53857fee1b05356d176b3482395b9d6c4536b30b51585b3b84:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5MjNiNWQ0ZDIzMDc5MDQ5Y2ZjYzFhYzg4M2IyMzY0MzIxYzg4YjhiYjdjZWQzNmMxYWIxNmY4ODY3NDFiNzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmNjllYzM3YjZkMjMxOTEzNmZjZGQ1MjMyOGE5M2Q2MzRjMTgwNDQ5ODA5Y2QxNmQ1ZDc5ZmMyNWZiN2EzMWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://js/src/code/typescript.ts#L70-L102",
+          "version": "repo-lines-v1:sha256:9bcaf0aa5449a964bffd3300fd229655bf581a5f08d4cadb27dbcfbd6491f897:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhNTIxNTAyNzhlODFmOTk3ZjJjNmJhYjNkMDM1NGMyNTMxODY2ZTI4ZjkyMGM5NzJkMTk2YjNjZGIwMmIyYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1YTg0YjRiNDY2Y2RlMTA4OWY3MTlmMmY5ZTc5N2I4NGZhNDg3ODVlMGZjYzQ1MzY1NTI0ODVlNTQ2YWI5ZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://python/openevals/code/e2b/pyright.py#L36-L157",
+          "version": "repo-lines-v1:sha256:9fb8ffee27c77b33d4a1965f45c0f03773688f7e4da91ce1c00a5ab06649188a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI5NWRkMjg4YTg3NGI4OWU0YTM0ODhlNzU5YWRhYTFkNjM0ZWZlMGY2Yzk2N2QyZmFkZDEyMmE4MDhjYWQ3ZmI2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIzMGMxZjE4OGYxNDJlZDdhODI0NjgwYjIwNzE3MmM1NTE5YmM2MTRhNDhmZGE3Y2YxNjdlZGI4ZGRmNzk5NTZjIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1ZDI0YmNjYWU3NjhlYjQ4NzA1ZmI4ZTAxYTRmNTRhOTRjOTZlZTYyNjljMWI2MmFlYjAzZWM3ZDBlNmJkYWY3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://python/openevals/code/pyright.py#L87-L210",
+          "version": "repo-lines-v1:sha256:74e1cf47c320765451b36ecb6b0af35f210ad62900c0b3bcc9301a9d7688dd6b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkMGRhMmVhYmJhMTE0NDM1OWY5Mjc1MGMzOGNlM2RhMGUxODgyYTQxOWE4MTYwMmM0ZjBjZTQ2MDZlZjYyYzQ3IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIzMGMxZjE4OGYxNDJlZDdhODI0NjgwYjIwNzE3MmM1NTE5YmM2MTRhNDhmZGE3Y2YxNjdlZGI4ZGRmNzk5NTZjIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJjYjRmM2RmNjk2ZDkwOWQ1MDIzYTU4ZDJiNTE2MDRmMDk4MjIwZjhmNjgxODQyNWJmMGZjNzJmM2ViNGYwYjkyIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_e8e12a70ca02490fbab30a56c7bb62d4",
+      "statement": "E2B execution and type-check tests require a live E2B sandbox. The JS E2B tests return early when E2B_API_KEY is unset, and the Python E2B tests exercise pass/fail code samples and custom environment variables.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/code/e2b/tests/execution.test.ts#L8-L16",
+          "version": "repo-lines-v1:sha256:92a8f6c72816472bae64d99595d46776db2dc935f8624e136f1b0d00bcbc0a89:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjVkNGIxNGRiOTdiNjdkYmU4N2RiZGMyZGUyZTVkMTRkZmYwZmQ3NmUzN2FhN2ZhZDdiN2QyN2Y4YjAyOTliNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTkzYTJhYjI0MzE1ZTVkNTJiNzdjMGMzYWI1YWQwMTgxZmU3NjczOWRmODAzMmI1ZDAxMTUyODdiOTViZWU0NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGUxY2UyOWZmNmQ5ZGNkNGI3NGI3OGE0NGU5ZTljNjEwZmZjZWU0NGZiOTNkZGNjMzAzOWZjODg2ZTk1ZWUwYSJ9"
+        },
+        {
+          "resource": "repo://python/tests/code/e2b/test_execution.py#L80-L100",
+          "version": "repo-lines-v1:sha256:63e805a7e36ad95bd9b5cd13bbd37538a0361e0107a940fbccd0083cc49b8117:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzZTMzNTdjZGY2YzZiMWE4ZDk4ZjFjNDJkNTBkMzMxMWJiYTBlODJkOTYyOGNkMzBiYTA4MjY0Y2U2NDc4ODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MzNjZGM0YzQzOTBmNDEwOTg5MjIwODg5Y2QxYzAxY2RiYzJiYzYxNTUyZGFkY2YyMWEwMTg0NzU5MTRmZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiZjk4ZWM5OTczNDE5MmZkNDRhZmRkNjc5OGNlNTgyNDkwZWE1ODAxMWMwOTlkOGYyNzI0ZjVhNmUwMzdhYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhNWIxNzJkMjcwMjc5MGY1ZWNlN2Y2NDNmMGE5ODAwMjgwMmExZWE2M2Y5ODdkOTMzZmMzNjRmMTViZWMzY2YifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-22T07:28:42.307Z"
+  }
+}

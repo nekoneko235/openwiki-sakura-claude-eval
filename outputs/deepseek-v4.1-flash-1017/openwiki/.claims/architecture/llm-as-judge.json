@@ -1,0 +1,486 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:a2dfcb99d148df19a8835c99b6bbb8f7b297fb80496d250a2f4758e795333048",
+  "claims": [
+    {
+      "id": "claim_df0a338f4da449f29dc4a2595849c898",
+      "statement": "`createLLMAsJudge` / `create_llm_as_judge` are thin public shells: they reject `outputSchema` combined with a structured prompt, build the internal scorer once with the captured options, and wrap it in the evaluator runtime with the feedback key and derived run name.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/llm.ts#L628-L666",
+          "version": "repo-lines-v1:sha256:b0bd61e1ab968517b37dd59146b65257e227e185d827c476e7068134bfffa271:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2Zjg5YmNiYzkxMDdhN2Q1YWQ2ZjI4NjBhMDNmNDEyMjdiYWJhNWZlZjNkMTA1ZDdmODA1MzAxOGRjMzIxZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5YTMwMjY5YmRjYTEwMDYzOGEzNGM1OGZhMDJjYmVjMWEzZDEzMTc2ODM3MTEyMTAwZjdiZDc3MjY4ZmU2ZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://python/openevals/llm.py#L622-L666",
+          "version": "repo-lines-v1:sha256:bbc59ea15ce7181b5481a2158d8694cb13445a4251c6a406ada4e8d8e8660161:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxNWI2MmI0MTY0YTRhMDA0MDEwYmRjMDAwNDYyMGMzMWFkZWQ5MGFkODEzNTlmNmRkM2QzOTY5NzM3ZDcyZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwNzFmZGI5NWJiNGVhZDkyM2RjOWM0OWM2N2FiNzU1ZWRkMDJkMTZjNDIxMjhiN2YwZDU5MjJlMTZlNGY3YWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhMzZkMTk1ODU0NzU5MjUzYTE0NDViMTI1YmNlNTZhNTM2MWZlM2E1NWE2MzM2NWYwMDJhMzVmMjEyYTc0OTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlODgwZDMxNmIwMzQ5NDM3NjQ4NWI0YjEyZjU4OWFmNTRjZjQ3MzNkNzdmNjUxMzAzZTcxNjQ5YWY2YmZkYTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b546adaf3ded4e039b3f58be45ac5aaf",
+      "statement": "The internal scorer factory (`_createLLMAsJudgeScorer` / `_create_llm_as_judge_scorer`) is the reuse boundary for other evaluators: code judges, trajectory judges, and the JSON-match rubric path all call it directly and pass a custom `schema` so the judge returns a keyed object instead of a score/reasoning tuple.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/code/llm.ts#L33-L44",
+          "version": "repo-lines-v1:sha256:3dc63e51b0bba696e447fc02fa3d5e17beba7734719512e625c74deb3a2e5ce4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyMGJjNWY4Y2NjMDQ2MmQ4MzAzNjg4NzZlMTVlOGY2YjgxMDhiZGFiNGFlMDE1MWNkNzYxNDAxOWU0YTczMmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2ZWU1ZGM3OTE3YTA5YTQzNzA3OTgzODUwM2QzNjdiMDkyZjEzNTQ2ZjhjNGQwNTEzM2M0NTI2MmM3YzYxNTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://js/src/json/match.ts#L605-L620",
+          "version": "repo-lines-v1:sha256:e1b366f93812fbd4831915e1789e345250278c77f5e22ab3305af4e97685da75:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyNTk1YjZlYWE3ZGE1ZGVkMmY5MjFjODU5NTRiODJlZmNjM2ZjNGNhZDRiNzI5YTUyZDc1YzllMGI4NTZiY2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmNDU2MGUwZTMzMTc1NTRmN2ZlZWQ3MzFiZjM3NDYzYTQxOWM2YmZhYjQzZDZkZDQ2MmFkMTUxMTk1N2FhMjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkMjYyYTM4YjBhMWFmNzVlYzE3M2M5MTc5MWE1Mzk1N2NhNjMyNGZhMzAyNWRlYzhkMTYxOWY4N2NkNTk4ZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0ZjNkNGQ4NWQzYWQ1OGIwNGQ5NTJlNmUwZDkyYjRjYjk4OWUwM2E5MDAxMTY2ZDVjOTU1OTRkZTRiYWZlNGYifQ"
+        },
+        {
+          "resource": "repo://js/src/trajectory/llm.ts#L78-L87",
+          "version": "repo-lines-v1:sha256:45e55112bd8b1218cbfb9a4da3bca69177426099ff5f9404e33b2a590eb9875f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiN2Q0MWExNTY4YjUwYTgyYzBlMjlkNDdhNmNkMzhmOTZmNDMxODA4ZTU5ODk0MjlmZWI1MTNlMTc4NTU2MDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxNjdlMTRlMTBlYzEwNmFkY2EyNTVjMjJjNWRiY2JhYTRjNmU2YzBlOWEyNzYzMTdlZjI4NWYwY2MyNWI5NGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkMmE0OTQ5ZTcyZTBlNWMxOTI1ODEwN2E3MTlmOWFhODhkNTUyOGU5ODRjNTIzYmJmYTcyM2I1OWI4MjlmYTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0Y2Q0ODgyNzE3MWI0MmJkZGE2ZWY5ODkwMGU3MTU5YjhlMWVlZGEwZTE4MTE5NTkzY2U0MmExOTM3OWYzMzQifQ"
+        },
+        {
+          "resource": "repo://python/openevals/code/llm.py#L76-L86",
+          "version": "repo-lines-v1:sha256:33be676f29b9776c7f1eefc6d1c93e6c68e3f689e1c29cfa6edc5cd7d5376391:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhNjdlZjFmMTdmYjUwNGQ4MDg2ZDE0MmQ3ZjgxZDE2MGMwY2FlOGJjODM0NjJiMzdhYzk4ODc3MDQ0MTVlMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmODA4ZWExNzg2OTAzMTNkOTc2OTg3Y2ZiMWNjYmRhNTdkZTY4MzdiODQ3NjM2Yzc5MWI4YjVlZTA0NjY0NWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjN2RlM2NjNTZiNTljNmE0MWM5Y2NlYjVkMmNmNjM1ZDZkMjk1OTRjN2IxMGRjNjRiMTlmYjJiZTEyMjVkOTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhN2U0YWRhMTJjNGY2NTJmZjZhMDNiMWI0ODI2MGY0NjgxZWIwMDg5NjU0YzY3YzYwODRjZGM5YTc4Y2JlNDkifQ"
+        },
+        {
+          "resource": "repo://python/openevals/json/match.py#L536-L556",
+          "version": "repo-lines-v1:sha256:980c75a912fc790589a7734133c589ca012d1167b03c4fcb86fa694b1912007c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlNzgyZmRmZjgyODBlNDc4OGI5MmM2ZmFiYTQyMTVlMzA1Yjc0ZTVkMmEwYmZjMDhhYzRjZTk0OTljYWJlZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0MjFlMGRkMzljNjQ5ZTY3YmMyZjFhZjBjZWRjY2UxODM0YTQ4ZDFjZmM5ZDA2MzJjNmVkYTFlYWVlZmM1M2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhNmZhNTYxZWFjNGNkZWYwYmYzYjJhMjRiMDhjMDlkYzRkY2ZlNDA1NTlkMTUyN2Y1NTQwNTBkOWE0OWNmYTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwOGRmODkwZGRlMmJjYzY5NTQyY2NjYmYwNGZiOTM3YmU5ZjQ1OTJkZTBlMWYwNmQ0Mzk0MzQ2ZWQyZjlkNmUifQ"
+        },
+        {
+          "resource": "repo://python/openevals/trajectory/llm.py#L100-L111",
+          "version": "repo-lines-v1:sha256:31fa4758afd20d9bb6bcf6b22168b7d385e1a2c1237c35ad42b9e60fe8827c63:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhNjdlZjFmMTdmYjUwNGQ4MDg2ZDE0MmQ3ZjgxZDE2MGMwY2FlOGJjODM0NjJiMzdhYzk4ODc3MDQ0MTVlMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5ZTQzMmY1MzA5ZTQyNzBhMWQ4NDQ3ZGE2YjY1MDJiYzc3M2M0NmQ1YWUwYzlhOWE0ODdlZTMzZjYzNzA4YTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViZTgzNGVlZTM5Zjk1YmFiOGI1MDMxNjBkY2JmZDZkM2RkNmRjOGUwODZiOGRmNmM2NzBkYzA1NzFmNDRmOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxYjcwYWE4ZTlhOGQwNWFlM2NkYTI2MmY4MmJmNzg0ZDVmNmIyNWFkMDllODI5N2FmZWU3ZDNiZjNmYmNjM2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1f4fe3f0971842a7b747dc4c3817a21d",
+      "statement": "Evaluator inputs are stringified before templating: strings pass through unquoted, `BaseMessage` values are converted to OpenAI message dicts and JSON-encoded, lists are JSON-encoded element-wise with `BaseMessage` conversion, dicts carrying a `messages` list are converted then JSON-encoded, and everything else is JSON-encoded; stringification applies only to the string-template and Runnable paths, since callables receive raw values.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/llm.ts#L204-L228",
+          "version": "repo-lines-v1:sha256:66a5f455027b4815173cec720fce169a64a6091893f2718649e2279270d7ebb7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwYjBkY2VlMmI1YzJhZTNhNzA5MGIxNDYwNzQxMzUyYWE1ZDA0YTUzMDZmYmJmOTliMDAwMGQ2OWE3OTEwZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2Mzk2OGVmNjNhN2YzN2JmYjcwNDEyNjEwZjRhMTgxODI3NTA0NTU3NjQ0OTJhZGE2YzcxOTJiOGU1NTQwNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4OWI3MjM1MTVjNTcyZGY3NDU1NDM5ZTIyMGU5NmRjYjE0MWI3YTNhZDMwYjFlOTM2Y2Q3OWQ1MWQxYmE1M2EifQ"
+        },
+        {
+          "resource": "repo://js/src/llm.ts#L355-L362",
+          "version": "repo-lines-v1:sha256:9f655ff830b04f2305c391bda585a3390b55a6b63e476e829d98af07b86d4250:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI2MmY2MGQ4NTkwYTU3OWNmNDZmOGQ2NzM3OGM0YzU3MmI5NjJjZWNjZGI5MGM3YTVmN2I0MmI5NjA3ODJhNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzE3YWYxMTAxYzk3YjdjMmY1MjU0MDc4MmU2MzRjYzQ0NDBmMGU5NzAzNDFlNTJmOTc1MjMxMWQ3OGI3ZDdkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGNlMjMzNjY2ODgzNTI2NWRiODczZTdmYzZhZDc0OWE0MjhiNzUzODRhMGMzZWI4MGU5NmZkY2MxM2Q2OGIzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODAxYjliMGVhNzcxMTE1YTMzMTFhYzZjY2Y0NDZlNzZhZmU3N2NlNjlkMzg1NTdiY2NjMmE3NDM5MTkwMzI5ZCJ9"
+        },
+        {
+          "resource": "repo://python/openevals/llm.py#L131-L153",
+          "version": "repo-lines-v1:sha256:ff6b1e2306a574e74bebdcfb5c4df53dddd8be07d1616cd16789dd582c12f93d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MzYyNGJmYzRkOTE5NGI5YTFjN2U4NzUzZmM5YzRkMjcxOTI5NTFjY2I5OWFkOTU5YjNhMjZiZWMxYzRlMmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViMzQwNzAyYmIyNDE2MGY5OTkxNjY3ODRjNTJmYmYxNjMwMjQwYTU2YmY4OTlmYmNjNzllZDg2ZDMzNmM5YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2MTBmMTE5Y2JjZGMzZTcyMTdiMGU0MjQ0OTViOWFlZGQxZmM0NTYyYjAxN2RkOGJjODgzOGUxYTJhOGUwM2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzYzQyNGUwMjk4NTY0MDc2OTkzMThmODU0MThmYTRkNmEyN2IxMTg3MGYwMDIwMGZmNDRlNmJlM2I5ZTQzYmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_053c40f9b28d4f92b505226bab24e2ef",
+      "statement": "Template variables are named `inputs`, `outputs`, `reference_outputs` (note the snake_case mismatch with the TypeScript `referenceOutputs` parameter) plus each extra kwarg, and absent values are dropped from the format parameters rather than rendered empty; TypeScript truthiness-tests the three named params while Python tests `is not None`, so falsy-but-present values are stringified only in Python.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/llm.ts#L276-L297",
+          "version": "repo-lines-v1:sha256:e846293d168f84e7828ea484301122a9dded16af6c60b9da3c555094d14e056d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxMzk5YTE4NTEwZjhjNDdiMWM0NjJkOWM1YWRmZjI1MWM3M2I4ZWU0NWY4NGQzMTg0ZWNlMzFkMWNjOTQ4MzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxNDhkMzc3ZTg1NWM5NWYxNWRhMzlkZmQ4YjkwNzhhYWRiYmU5MGFkYTgxZGNjNTNmMGI2ZjBmMDBhNDdhYzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4YTg0ZmYzNjIyODI2MGMyNDI1ZmQ3ZDVlZWM3MDExYzMxYWZiYTMwNGZkNGY3ODBkZmY0ZWJhNWNmOTIwNWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2YmQ2NTZlYzM3ZmI2ZGM3MWNhYmVhMTJiN2MxNmZhZTc5MmFhYTkzM2ZlZGEyZTNkN2FmMTYwNTBiMTEyOWQifQ"
+        },
+        {
+          "resource": "repo://python/openevals/llm.py#L186-L207",
+          "version": "repo-lines-v1:sha256:ad1d0dde67debbd26e55e772fff48a9da6b9d41a9d3b756b6bdfac29eda44c6d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0YzljYTc2YzM1OGNhMWFlNDEyMDkyZWRlYzZjMGJkNzdmZDU0NWI3YjE4ZjEwMGUzNWFhY2RiOTRiZDBmNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiNDQyOWExNDkwMTY1YTgxZWJiYWI3NjhiY2ZhMjc5NjYxM2FlN2E2YWYwMzhjNThkMzJhMDYxMjUwNTQ3ODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3MmI0Yjg4NDBlMTc5MWJiMmZjODdlZTk4NWNkY2NmYWZiMjA0NWYyNDljZjNkOGM4MWVhMmYxMDdmZWVlY2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0e47153e4fc34a6ebfd03c1ccb417a58",
+      "statement": "Prompt resolution branches on three accepted forms — Runnable, string template, callable — and when the Runnable is a `StructuredPrompt` its schema is adopted at invocation time and overrides the schema the factory computed.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/llm.ts#L300-L305",
+          "version": "repo-lines-v1:sha256:d1759de42ba6f22c1da99bbdf952c99cd8c4ce21afaa659c78ee9e41c2d88142:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTk0Mjc4M2JjY2YwYTQxYzkyZGUzNjkxZmUzNjdjNGI5NTk0MWY0OWI4NjYwM2ZjOTI2ZDc0YWZkYWEzOTA5OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI2MmY2MGQ4NTkwYTU3OWNmNDZmOGQ2NzM3OGM0YzU3MmI5NjJjZWNjZGI5MGM3YTVmN2I0MmI5NjA3ODJhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDdhZWU4MWU5MTA0MmRlMmI1ZDAwNTE4ZjAxYjc1ZDkxODM2Mjk1YmJiMzU3ZmNlZTcyYzU3NjlmNGQ2NmUxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmE2ZGE2NTE2YjQ3ODRkZWJiOThlMGJlNjk1YmE3NWFiMjI5ZmVmZjI0NGVmMjZhYWI3OTA2MDNkMzgxMDM1NyJ9"
+        },
+        {
+          "resource": "repo://js/src/llm.ts#L66-L70",
+          "version": "repo-lines-v1:sha256:2459d1ef4bf0fcfff90b4b2741f818697e1dedf2f1ae784f68cfb9464b9c9a4a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjZkNmYyNmIyZjA4ZjFmN2MwYWRmY2M4NmQzMmY3YmE4ZmY5NzgxY2M0OGUyMDMzNWUyZGI1NDU3YzkzZjk0OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzg2MTc2ODJkYWQ0MzA3MDE1NzY2NTc4NTc4Mjk2YmU3ZDk1OTYwYTZiYzMwMTQ0NWUwMDhkNzkwNzM0ZWM5ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDZhZmY0MzRlOWJhNDkyMDI4NjI1ZWIxYjg1YjA1NmU2YjliYWI1MjU2ZTNhYjhiZDcyZjcwNTM2YjI3NTljNiJ9"
+        },
+        {
+          "resource": "repo://python/openevals/llm.py#L210-L215",
+          "version": "repo-lines-v1:sha256:0b4d9bbfd5a63bc7ab171c6ac6343debdea366137512677c61f66451e9cb4c42:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjFmNzllZTBkYWNkMjhkODNhYWQxNmFiN2E5YTA3ZjVkNjE4NzcxOTdjZWY5NjJlM2Y2YWJiMDlhOTQyODc3MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGYwY2M5NjZiNjgyYTk1ZmQ1ZDQ2OWFlNjAwZDE1NjUzZmUwZTgwNmM3NjZmNDcwMmIyZTVlYmQ4MzQyYWRlMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTU1YmJkYmNhYTRjZGIyY2E3NDQ5MDI5M2JkMWRkMTQyNWYwMGQ4YmE3Y2MyMDhiNTcyMTY4OWFiYzI0NmE4NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmJiOTlkYjA4NzVjYTY3NWNmNDAwM2E3MWNhNTE5ZDAwYTlkZGQ0YTQ2M2ZhNWUyOTMzZjM1YzY3M2E5NzBjZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7070dc0fcf864f26b727d4a7764595c9",
+      "statement": "Because `attachments` is destructured out of the invocation parameters before prompt resolution, a callable prompt never receives attachments and must build multimodal content into the messages it returns.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/llm.ts#L259-L274",
+          "version": "repo-lines-v1:sha256:bf120ae8530c5b87111ea415b1f359b58d941f0a4d70bb644bc6695ce69601a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlNDA5NmUwZWEwZDQ5NzZkOWNlOTkyYWM0ODllNzkyNTkyNjAwNmNiZDVlMWRhNTEzMjZiM2I3YmQ2ZjBmM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlMWQ2OGQwNTU5NmI4MTllMGVlODU5NWI5MWMzYjA1YTJmYWNiOTU1OWU0NWQ5NGYxZDc3MmJjNmFmNjk0MmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkYmY0YmU1NDhkNGVjMjQ4NDJhZThjN2Q5N2EwNDYzZTcxYmUzYTEzNTFjOWE5MTQzMzZkNTMyMDFlZmQwYTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyNTJkY2Y5NzFlY2NkZmZiZTBkNzE0NmFiN2IyNmFlNGVhZmEyODg2OTU1MzY3NGVlZGMyZmE2MzkyNjliZTIifQ"
+        },
+        {
+          "resource": "repo://js/src/llm.ts#L355-L362",
+          "version": "repo-lines-v1:sha256:9f655ff830b04f2305c391bda585a3390b55a6b63e476e829d98af07b86d4250:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI2MmY2MGQ4NTkwYTU3OWNmNDZmOGQ2NzM3OGM0YzU3MmI5NjJjZWNjZGI5MGM3YTVmN2I0MmI5NjA3ODJhNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzE3YWYxMTAxYzk3YjdjMmY1MjU0MDc4MmU2MzRjYzQ0NDBmMGU5NzAzNDFlNTJmOTc1MjMxMWQ3OGI3ZDdkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGNlMjMzNjY2ODgzNTI2NWRiODczZTdmYzZhZDc0OWE0MjhiNzUzODRhMGMzZWI4MGU5NmZkY2MxM2Q2OGIzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODAxYjliMGVhNzcxMTE1YTMzMTFhYzZjY2Y0NDZlNzZhZmU3N2NlNjlkMzg1NTdiY2NjMmE3NDM5MTkwMzI5ZCJ9"
+        },
+        {
+          "resource": "repo://python/openevals/llm.py#L179-L182",
+          "version": "repo-lines-v1:sha256:7424bc7c16bd64b262be3803cb3d1b0561275e8c9eab61b3bfd3272de08cfb23:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDZmNTI4Y2Y4MjE0ZTA0NWQwYWE0Y2I0MmYzMjk1MGI3NGNiMTI0MzNiYjNiMzBhN2QyMDVhNmE2MTZjNzczZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWFlOGEzOTZkZjJkODI1NDViODkwNWIzYjA0NzI5ZDExYTNlYmJiZWM3MjBjYTRlMDBmNDYzOWRhMzg0MDU0NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmI0NDI5YTE0OTAxNjVhODFlYmJhYjc2OGJjZmEyNzk2NjEzYWU3YTZhZjAzOGM1OGQzMmEwNjEyNTA1NDc4NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_999d200cc4844f61b86275c131a8f6ec",
+      "statement": "`system` is prepended as a leading system message after prompt resolution, but the factories only permit it when `prompt` is a string; supplying `system` with a Runnable or callable raises an error, so multi-message prompts must carry their own system message.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/llm.ts#L261-L265",
+          "version": "repo-lines-v1:sha256:68b19923c5cb22e83a6a3ccad5b4bf108b69e36e5040a9a5728c9fe460ef4046:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjBjZjRjOTNkYmI0ZTBkMWVjMjUzMDA0MDY5YTgwM2RiYjE3ZThiMzc2NzZjNGMyMTlmN2VhY2VlYjk2YjUzMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTRjZDlmNWUwYzEzYjU0OGQ3NDE2NWYwZGRjYzc4OWZlNzdlZDI5MTk3OTZiZjViY2Y5ZTlkZGQxYTkxYjgyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjJkNzg5ZmQzNDE0OThmYjFhNTJjMzJkMDNlNTVhMzBlY2VhODc4OTgxMWUyMDA3ZWNkY2MzNTgwYWU1OWFkNiJ9"
+        },
+        {
+          "resource": "repo://js/src/llm.ts#L365-L367",
+          "version": "repo-lines-v1:sha256:e679c2e5dddcdcd6d1f17fb6da034b00687c42855aedd770ad7cbfcf99589bb7:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmMwYjRiZmI2NGE5YTRkMDNjYzgxYzk3OTk5YzZmNGQ1MmRkNzkzZmJkM2I4ZmE1MDQ1NzljMzZkYjBmZmRhYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzA2M2JmMmU3OWYwMGMwOWJmZTA0YTEzNWRmZGM2Zjg1OTVmNTI4NTYyYjMxYWU0MjNjZmQ3YzE0YjYwOWE1YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjdlZDM4ZGIzMGNhODdiNGIyMjM1MzlkOTc3YTc5OGQwNGUwNGVlMmYwMWFjOTgyOWEwNzFiOGVlYjljNThjZiJ9"
+        },
+        {
+          "resource": "repo://python/openevals/llm.py#L183-L186",
+          "version": "repo-lines-v1:sha256:3ac9fdc4c208b1914308603f5a32ccad3360e32c7418d53f63308c05fa0db5dc:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjI2Yzk2MjdkYTM4YmQzZjBiY2ExN2JiYzBmZWRiYzI0ZTZlOWQwYjZmZDBlODQ2Yjg0NDRmZTA4ZTFiZmRjOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTUwMzJlOTY0ZDA5MzIzNTFlNWQxODUyNjkyODFiMTcxYTNhMDliMDhiMjg2ZTY2MWVhNDcwMzIzYzgyZWI0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGFjNzlhOTQ3M2I0OThmOTZiZjM4OTAyMmIzNWYxMzdiMTBhZjU1NWRmY2YwNDVkOWNiY2M3Y2Q0Mjk2MjljMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTU3Y2QxNjRiMmNlYTNlYzQ5ZjQwMDhhY2ZhMmE3ODAyMDAxZGY3MTA1ZDQ4YjA3ZTNmYzAwMjFhNDI3ZTY1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_da64b48174184f0b8c48e097692ea9c2",
+      "statement": "Few-shot examples are appended to the last user message as `<example>` blocks with `<input>`, `<output>`, and optional `<reasoning>`/`<score>` tags; block-array content gets a trailing text block so attachment blocks survive, and a prompt with no user message throws.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/llm.ts#L89-L137",
+          "version": "repo-lines-v1:sha256:d770956508cc52a5ddcaa1447351fe463f2704a8055e26a3d78b76ee5a9c0bf8:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0YWRiNTZmYTA4MGI0YzM5NjEyYjkxOGMzNzYwNWViN2NlZDU2NGY3ZDE3OTk0ZmJmZjI1Njk5MTNhOTYwNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NGZjMGMxNzNkMWVjM2ZjNTAxZDdkZmE5Mjg1NTAxYzUyN2NmYjQ3MTI1ODNkYTNjYzM2MTgwNTY2YjRiZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjODZhZTgwYWNmOGMxMTA4YzVhMWU0NTRjODdkNDA0YjEyZDUxOTY5MzU5MWNjMzMxMTQ0MjExMDc1ZTczZWYifQ"
+        },
+        {
+          "resource": "repo://js/src/tests/multimodal.test.ts#L231-L262",
+          "version": "repo-lines-v1:sha256:b2f5e75cef02cd74d68c294080ce535ed48dc22e9138cf5f0fe2121e12866112:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1NGE3MmNmYmI4YmVmNmNlYmFiZjVhZGJlNmIxMTM1OTdlMDI4NWQ4ZWYxNmQyOWFlMWMwY2E4NGY1MWYyNDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1OGQwMzA1ZTlkMzNlMzI2NTI1YzFkODJiODUzMzYzMjhkZWJhZjVjMmViNWNlYzIyZDYwZTE4ZGEwMWJlZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2NjVhNTc1Y2JiYzQxNTIxNDJhODQ1NTUwNzBlZWM4M2Y4YjIyMDFhYjE1Y2UwMGJlMmM1YjY1MTVhNzU3ZTkifQ"
+        },
+        {
+          "resource": "repo://python/openevals/llm.py#L37-L77",
+          "version": "repo-lines-v1:sha256:b848b735e38516dbb1b6069173da08f36a276a9bcf408c46c98f49e8470d760e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0YWE2NTlmYTA5ZTMyOWUyMTFmZjYzYTU2YWU3ODk5YTc4YWYyZGQ2M2YwYjY0OTliNDBiMDI2Nzg1NTQyYzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4MWIyZWJmMmVmOTk2MDNiYmVhMDJlNDBlMjQxN2NkMGMwMGQ0MDJlNjg5NDBkNmJiZjJjZTAwOTQ4YThhMDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwODhiMTkxZmZjMGU4OGUxYTFiZmU0OGQyNTNjMTcyYjljZTBhNGU3YWUzMmQ0ZmM0YzFjZWQzYjY2MThmZTEifQ"
+        },
+        {
+          "resource": "repo://python/tests/test_multimodal.py#L227-L265",
+          "version": "repo-lines-v1:sha256:c73af0217b7b91f3d034864c494fb2380e69413670bc2ccc4d99918e74d37efe:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxYzlmZDAzODljMTE5MjUyODg0MjljMmFjNjhlNDM5MzZmOGJmZjhhN2JiYWZlYzEzN2MxZDhiZTBhZjQ2YmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzMDZjMWQzYmM5ODQ5YzE3YWYxYmRjMGZmOTY0MGQ5NWQ0MDQ5YmMxMTEyNWE1NDI0MDU5ZjkwMmQ4ZWI2ZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3ZGViZDg2MjY1ZWEzYzViZTViM2JlZGRiYzI4ZDcxMGQzODdiZjc0YjU4OWY0MGQwNmU3NTgyZTRiODg0ZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmYzk3YjRlMmEzOWNkZGM5M2IxMTJhMTlmYWRkZTU3MjYxZjIzYmM3MTgwM2ExN2UzN2YxNGI3Yzc5NmMyNDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_106ab4211bfa4fbca92ea9f4bd6a23a4",
+      "statement": "When a string prompt contains `{attachments}` and attachments are supplied, the template is split at the placeholder, both halves are rendered against the same parameters, and the message content is assembled as leading text block, one block per attachment in order, then trailing text block, omitting empty halves.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/llm.ts#L306-L332",
+          "version": "repo-lines-v1:sha256:daa8db146846889398fd034577970b4e6291f5ca6deea067a0563d1ca43e7ad1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyNjVhN2E0N2VmMGFkODkwY2NjZjZmNzI2NzYxMWQ4YTI4YmZiMmVkZDJhNzI1NDZlYTU3YzYzYWMyNjFkZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhNzlmNDFiOTc2OGY4MGNkMThiOGYwNjBhNGIwZjUyYzljZWFmYjZhYzNlNzkwZTY3MWRhODUxZjIyNDEyYzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3N2VlNTc5ZDRkNTM4MDljNTQxYjc5OTgwOTFiZTdmZDVmZjJjZjMyNGZiZGQ2MmM2NDFmMzkzZWQ5NDhiYjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmNGE1ZjhjYjhmNmM4NmFmY2RjNjVlN2ZkZWQ2ZGIxNjQ4NDY4OGYwZDJjMjM3OTAwYWU2MDgyM2ExYzU0NjIifQ"
+        },
+        {
+          "resource": "repo://python/openevals/llm.py#L216-L235",
+          "version": "repo-lines-v1:sha256:881b1c16d720f0bd35e7681e9d3413edbe28c5f75e1131930099a7a7f78bbd73:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViY2ZhNjEzNDRhYzA1ZWM3NGJiNTVjMWRhNDA4ZmE1YTQ1ZmQyZGY4NjQ5ODllNzEwNThiOTFjYTA4ZmI0ZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1NmExYzgzYWI2OGQ3MzEyYWNjYmRkZmUwNjIwM2QyNmFlNTMzOTYyYmY3YTJiN2Y1ZmFjZTRjNWEyNzBiOTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0OTY3M2FiMzliODQ0NzMwOWViZTJhYTU1YzI4YzFhYTU2NTc0Y2Q5YzM0N2M2ZWFlYjA5YTJjNGFhZTM0MDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyMjRiY2Y5ODhmZjIyNjZmMWI3NDYwMDY5YjQ5MzMxYjQ0NzUyOWM3ZWJmYTNiMmI1YWNlNWU0YzkyZWM5NDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6efba9cc0b5f459e87df51e25f173bdf",
+      "statement": "Attachments supplied without an `{attachments}` placeholder behave differently per language: TypeScript blanks the `attachments` template variable and appends blocks to the last formatted message, while Python partitions on the absent placeholder and turns the entire template into the leading text block of one user message.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/llm.ts#L333-L354",
+          "version": "repo-lines-v1:sha256:af377b801d7c7466aa8206bd15b588bd2f6bad00fa61cc263c4468b7acfc8a2a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzOTJkMjIxZTcxYjVmODAzODJjMWQ4ZjFjNGQ5ZWRkMGMwNzk3NWJlOTMzNzFjZDE4ZWYxMTllZGY0MjE0Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4MmM2M2FlZTk3N2UyYTU3ZDBmZDgwY2VlMWEzZjRjNjc3MDVkNDdhYmY5YjRhZjlkYjEyZDU1NTIxMGU3NTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmNDcyZWY5ZTA2NmJjNjhlMWYyMmE0M2RjMGI5MzE3OGZkNTdhOGI0MDRkNDNmMjAzMGQ4ZDI3Y2Q5ZmQyZmMifQ"
+        },
+        {
+          "resource": "repo://python/openevals/llm.py#L216-L235",
+          "version": "repo-lines-v1:sha256:881b1c16d720f0bd35e7681e9d3413edbe28c5f75e1131930099a7a7f78bbd73:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViY2ZhNjEzNDRhYzA1ZWM3NGJiNTVjMWRhNDA4ZmE1YTQ1ZmQyZGY4NjQ5ODllNzEwNThiOTFjYTA4ZmI0ZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1NmExYzgzYWI2OGQ3MzEyYWNjYmRkZmUwNjIwM2QyNmFlNTMzOTYyYmY3YTJiN2Y1ZmFjZTRjNWEyNzBiOTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0OTY3M2FiMzliODQ0NzMwOWViZTJhYTU1YzI4YzFhYTU2NTc0Y2Q5YzM0N2M2ZWFlYjA5YTJjNGFhZTM0MDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyMjRiY2Y5ODhmZjIyNjZmMWI3NDYwMDY5YjQ5MzMxYjQ0NzUyOWM3ZWJmYTNiMmI1YWNlNWU0YzkyZWM5NDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_28483c3466a94e3893889299b6d5740d",
+      "statement": "`_attachmentToContentBlock` / `_attachment_to_content_block` is the single MIME-to-block mapping point: URL strings and `image/*` become `image_url` blocks, `application/pdf` becomes a `file` block defaulting to filename `attachment.pdf`, `audio/*` becomes an `input_audio` block with the data-URI prefix stripped and format taken from the subtype, pre-formatted blocks with a `type` key pass through, and unsupported types throw.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/tests/multimodal.test.ts#L22-L160",
+          "version": "repo-lines-v1:sha256:b1660a4e8d89d73acfead62b0ce780fc8adf068ceacca33dbc2db8fc3d66f905:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI1M2U5ODhhOGNkMzVkZmFhN2Y0ZGY3Y2Q2Y2NjYTVkNjU4N2JkYjJjY2VkZThhNDZlZDhjOGEwNDYyNjI1Y2E5IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJjNzE5YWI3OGZhNThmMDc5NWEzOTQ4ZDJiOTg2NmY4NmU5MDg2YzFmMWI4NWNmZGZhOTUwODlmZGNmZjYxN2VmIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjYTQ1MjZkZWMwZWI3ZDRjZDNkMDRmZGRlNzQwM2YzMTkwYmZhOTNhYWFhNDU3N2JmYWI0NjljMzc1MzBiOTNmIn0"
+        },
+        {
+          "resource": "repo://js/src/utils.ts#L163-L207",
+          "version": "repo-lines-v1:sha256:2596305af25f01bf59a4d0760bfe06e650fd206fbd5a324d562b639d64aa62ff:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMDU4ZDgxNDI1MWJhNzQ1NjY3MTBiNzdhZGI1NjhhYTVjN2M2YTU3N2Q4ZWMzMDA2OWJmZjgxZjVmZGJmMGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxNjZiYTJlMTcxYmY5ZDQ0MmY1NTlmMDQ2ZGFiZjU3MmFmOGYyYjkwOTk1MTI0MGZhYjMyNjA1MDYyYmIzYWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZDcyZWE1MDYyNWRmYjdiOWUzMzQ1MGRhMWI1YWNmYTE4NDMxMjQ5YjcyMzVhZWRjYTE0MTJkNTY4YTRiODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2YjYyODUxY2RhMzZmZDc0M2FjYjAwOGQxODM5Y2YxY2YxN2YzMmNiMGVlZGEwMjBiODU5MjhmNGJmYTc1YTUifQ"
+        },
+        {
+          "resource": "repo://python/openevals/utils.py#L79-L133",
+          "version": "repo-lines-v1:sha256:1fa1bd637be49720eeaf27e014f74f345afb579f54dba70c6ef96f42881fe9fc:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2ZDczZGM5OTE2YjM4NGMzZmE0ZTgwNWUyZTExM2Y5NzY0Yzg0NWVmODg0NTMzZWI1ODEwMGI3OWVkODAxYWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmYzcwYWFkYmY2OWQyYTE4YWMxNTU3YWQwYmMzNjk5MTFjNDAwYjNlMTkzNzIwNGI4YTQ1NWI5MTg2OTFhYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3Yzk1OGI4MzFjNzY3MjkzZjVmNzMzZWI0NTk5NmNiMjJkZmY4YTc3Y2Q1MmYxMGQyNDY5YTM1ZjcyNWM5ZmIifQ"
+        },
+        {
+          "resource": "repo://python/tests/test_multimodal.py#L43-L151",
+          "version": "repo-lines-v1:sha256:ccc9d33c4c86c1dec4a22614a1a9c8c49ee26cc7825950949d443985c2cdde11:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmYzdmNDU5ZGUwZjAyZjEzYjlhMGFlYWVlY2FhYTJhYWI4YTRmYzU2M2Y1ZWUzNjVhZTA3MmMwZmEzNzZjZjJmIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhNjIwOWNmZDE5MWYxMzNiNmI2OGEwODA2MWM1NTRlNzJkY2E1MGU4ZGI4OGY1MTQ3MTVjN2FjZTkxZjk4NDhjIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIwYTliMWEyYWEzMzg4YmI2ZTE5NjQ1MTJmMTUwZmM5YTI3NDY3ZDkxNDBhOTExOTdhZDkyOTI3MTg5MGQ3N2YyIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_9a47de24334447a3ba16818d1d15ee86",
+      "statement": "MIME aliases are canonicalized before mapping: `audio/mpeg` becomes `audio/mp3`, and `audio/wave` and `audio/x-wav` become `audio/wav`.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/tests/multimodal.test.ts#L111-L125",
+          "version": "repo-lines-v1:sha256:07633751a470d4b4a95cf0ad5f45ded8ff9371f0a93fe88c37d24c1c627eaa59:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViMzFiY2YwYTc4MTg2NTMwZDc5NmJiZDZjMzlkMTkzN2E1MDc1N2Q2M2MzYTFhMjU3ZjFkMmY0N2JmNjdhNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlMzNkYzczMWU3ZDA3YjFmMGMwNWNmZWJkN2UxOTIyMDIzZTYwNzdiYzBhZTdiYTMwMTQ4ZjUwODMzYTI1YTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3MDhkODZhZDg5ZTA0ZWE0OGE1MzA4Y2MxNDBhZjNjNWYwMzJjY2MyY2MyZWQzMDA1MzJhYjFhMDJlNzBiMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyMjZkNmUzZWRkNGM0ZDY4ODdlYjcyZjJiMzEwYTY3Mzk0MjEyNjY4NzY1MTdmZjFmNmYwNjJjNzc3ZDcxMjcifQ"
+        },
+        {
+          "resource": "repo://js/src/utils.ts#L122-L128",
+          "version": "repo-lines-v1:sha256:fcf4630a3d864d801fb1f330e1d80dd64f3d798178e8e77ba736ed32511f8117:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2I3ZGU3YjA3NzI2NTJmY2ViN2Y5ODUzMmY4NDk3NzJhZjQ2ZGIwNmU1YzEzOGRlYmIwMGIyMzNkOWJiMTM4MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWI2OTA0OThiZGRlMzhmMzYzNDM1NDYyZWU0NThlMjJjMDA2MjE4Y2I5YWQxNDhmM2U4NjQ4NzljMDE3OTUyMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGIzMzQ2MWIzYTBlOGIyOWUzZTlkYzQ0NGYzYzQ4ODUzOTkyNDQ5M2EzZjM1NTYxYjY5MDAzMDQ2YjgyOThhNiJ9"
+        },
+        {
+          "resource": "repo://python/openevals/utils.py#L60-L68",
+          "version": "repo-lines-v1:sha256:d628aca048121701e0da99411c20fadf1e8fd55bef97b40d02fb3f8322bbdcb9:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTY5NDdmY2MyZjc3OTI3MGU2YjE2NTE1NWZlMmQyMmUzZGI0NmZlZDMxYTNiNWZiZTIxNGYwN2NiNTkyZmRjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGMyMjI2NzZiZmIxN2ZiYTFkNGViNTQ1NzNhYjY3M2EyOTdkNmFlNGU3OTZlMmVjYzVjMjg1YTkyZTc1NGE5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmYxNGJmNzQ4MmUxNjI0MjIwYzY4N2YyNzU2YzFiZmZlYjlmYjlkYWY4ODk2YjljNjI2MjFiZGQ4YjljOGQ2MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb8be927fbb540bf8d27f31432e32bbf",
+      "statement": "Provider-facing normalization differs by language and backend: on the TypeScript LangChain path `input_audio` blocks are rewritten to LangChain canonical `{type: \"audio\", source_type: \"base64\", data, mime_type}` while `image_url` blocks are untouched; on the Python LangChain path list content is re-normalized through `HumanMessage(...).content_blocks`; and on the raw OpenAI client path neither language normalizes, so `image_url` reaches the client unchanged.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/llm.ts#L408-L436",
+          "version": "repo-lines-v1:sha256:c6f9e9ac90d2afa2cbbf5eb60bfed823837555c07b6b5d5418980735561edc8f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMWQ3ZjE5YjdlMDdiMTJmNmFiMDFjNDkzMjM4NjQwNDFmNGVlNGM4MTg3OWI2MGE2NDI3NTgxZTYyYmY2NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0YjMyMzQ4NjNlYzc1MWIwMDQxYzM0ODhlMTU1ZmQ1MTE1MzVkYjBiMzI4ZTYxZGI4ZDZjYTAwMzRmMzVkYzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4ZTU5ZGIwMjQzOWM2Y2ZlZGU3M2Q1ZTkwZGM4YWFhMWZkNDkzZjc5YTkwOTY0NThkZTE2ZjY0MWRhNzgyNjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5MzgyMDY3ZjYwNjQ1ZTZiY2Q0ZjU2N2I2MmE2MjQ2YWQ3ZjVjNjQyNzc0NTljMTZjMzM4ZDZhMWM5ZGRlM2QifQ"
+        },
+        {
+          "resource": "repo://js/src/tests/multimodal.test.ts#L280-L328",
+          "version": "repo-lines-v1:sha256:c2edbc2767d3bf2851a8adcb08cfb9fac55bb158b4190232ea41b82e69d70966:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwMTJmMGU2ZDgxZjU3ZDRiMmMwZDg4NzAwNTNmNzIzYTZhNzYwYzFiNGM5NGJiMjY0Mjg1ZmQ5NTkxOWU1NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzMWI0YzlhYjkzZDRlZTc2MmRmOTRkNDk1YzQ1MTJhNjNjZGNkZTk1OWE2NTg0ZjU5ZGViOTgzN2M4ZWIxZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2ZWVmN2JiOTg4NjdkY2FlZGU2YzhkYTA4MmMzOGQ5NzI5MWVhNmU1YmU3NjI3MDUwNTc0NzYzMjY4ODI3YjcifQ"
+        },
+        {
+          "resource": "repo://python/openevals/llm.py#L283-L301",
+          "version": "repo-lines-v1:sha256:fb340cc71a8929f4107908206caa272a01a855755ea845c2bdf844cfbee961d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4MGNkNTk0NjZmOTliMmYxZDY1ZDY5MWY1Y2VhMGIwMmJiMTIyMjJmOWQ3MDMzZmZlNmQ0Y2FkN2FmYmVlNjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhNjVhYWZjNTYzN2RmZDYxMWQ4NzU4YThjOWVlZmNlN2QxYmVkMjZkMmQxMjJkNjFjMjg4NDAyZTNhNjllYzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhMmMyOGNlM2E1ZGQ2YTUwYjcwMDkwZjM3Y2JlZjMyNDY2OWEwMGZjY2Q3YmEyY2MyYjU2MDU4MTBjOWI2ZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkNmJkNDFjZWJmNDFkNDQ0ZjFhM2I1NGUwODlkZmUxYzA1NDExODdjMjBkZjlhYzliZTQ5N2IzZDJjNzU1NWMifQ"
+        },
+        {
+          "resource": "repo://python/openevals/utils.py#L70-L77",
+          "version": "repo-lines-v1:sha256:d3d429668e7bf07b2c7f79e51449b6a88aff95a350c8efcdf16f0e08b12f364d:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWYzZTYzZmE2ZDkwNGQzN2Q1Mjk4M2E3Yzc0YjM0ZGU4OTMyMDRmZDE0ZDIzNjI2MDRjOTUwNGQxY2NiZTc1MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmRiMjhjOTVlNDQ4MTYyZjI3YjNhYzU2NjllOGYyNTQ1OWUyOTIzNWJlMjI5MWFkYzI3MTMzOTNjNDdjMDE0YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTU1YTQ2MWM4ZWVkNDNjZTg5MTA4MTEzM2QyODEzNTY1ZjQ2OThiMTQ2MjkzMGMwODk5YzVmNWM5OWU1OGU5NiJ9"
+        },
+        {
+          "resource": "repo://python/tests/test_multimodal.py#L290-L322",
+          "version": "repo-lines-v1:sha256:059376807836f467b0f7ee235f38b4b07e500b37959f6f4ef3177c23341621eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwZjc4MDEyMmU4ZTA0MjFhNzVlMDcxY2Y2MzRhNjcyNzhmNTEyNWM3NDM5OGM3MGFkYTRjMTgwYTEzMDUzMTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2YzdkZWE1YTkyNzZiMWNiMDMwYzk0NzAxMGU2NmU2ODhjY2U4MTJkZmZjZjc1OGYzYmI1MjMxMzdmOTY5NmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhYmI4NDhiNDEwNWJmZTIzMDNkYzgzZGMxZmUxMjVkNGY0ZjAzNzVjMzJjZDBiNGFiMWVkZGRlNjk1ZGUwZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5MzNjNzA2NDY3M2M4NThlNjcyMmI3NzA1YzMzNTkxOTA4YTg3MTJmMDdiYmYzMGJmN2M1NzZhZTgxMzNkYjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8469d6eacb5a4f24b9741a529840faf8",
+      "statement": "The default output schema sets `additionalProperties: false` and chooses the `score` type with strict precedence choices > continuous > boolean, carrying a tailored description per case; `useReasoning` (default true) adds a required `reasoning` string property whose description demands the model end with a fixed sentence.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/llm.ts#L139-L202",
+          "version": "repo-lines-v1:sha256:81f27a7d9163220a4ce165cbe7ae871dcfdd31557150ce05e32d13938f52aa83:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMDU2NDM1Zjg5ZmRlNzBmOWMwYzI5ODkzNDU5NjIxZDI0NWU5MTExYWJhZGQzYzdhYmI0ZWJlMzgzNDA4NTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4YTg4NWZmZTllYzg5NjVjNzQ0MjI1ODgyNGVlZDVkYzNhOTc0Y2VhZmU2NjhjM2FiN2NiYWNkMWEwZGYxMWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmYzUxODM3YzZkMzJhMzM1OWUyYjRiMjhjZDU0YWM2M2NhYjM5NzUxMDhhMzllZTQ1NmM1OGIwZjc0MGVkNGUifQ"
+        },
+        {
+          "resource": "repo://python/openevals/llm.py#L80-L133",
+          "version": "repo-lines-v1:sha256:df40a6c584cefec5887fc32c7dd99c6936937b54d49c199c02eedbc2ee3b645b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2OWQ1ZjEzMWQyZjM3MzMwNTUyYWU3Y2QxZjQwZDlhMjljZGJjMmY5OTI0NGY3OTU0YjBlZmE4M2EzMGYzNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxMDQ0NjVlNGFkM2NmZjZjMzlmMTZkYmYyMzNmMDQ5NTUxZWEzMThlNGM3ODExOGQ3ZWZmOGQzMWUwZmFkZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1OTdlY2NhMjVlOWNmYzA2MzcxZTFiNDk5MjZkZGNjMGE2NzFlZWNhODQwZmZlYjUzNzM3MDc4ZDU2YTMwMGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5beff5f6ba3f45c68a62aeae5a92f3af",
+      "statement": "`continuous`, `choices`, and `useReasoning` only shape the derived default schema; a custom schema or a structured prompt fully replaces it, so those options are silently ignored in that case, and `choices` wins over `continuous` when both are set.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/llm.ts#L139-L152",
+          "version": "repo-lines-v1:sha256:68bb286db8c07f817b9815cc9049d04ce4260ad88064d22f5dc84cd59532687b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMDU2NDM1Zjg5ZmRlNzBmOWMwYzI5ODkzNDU5NjIxZDI0NWU5MTExYWJhZGQzYzdhYmI0ZWJlMzgzNDA4NTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4YTg4NWZmZTllYzg5NjVjNzQ0MjI1ODgyNGVlZDVkYzNhOTc0Y2VhZmU2NjhjM2FiN2NiYWNkMWEwZGYxMWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzMGNlYjQ5ZTZhZGY3OTMzMTMzOWYyOTBjMzBhZWVmNDE1OWQ5M2RmZmYxY2JjMjQwMTc1MWUwYzdhMjNmZWYifQ"
+        },
+        {
+          "resource": "repo://js/src/llm.ts#L377-L380",
+          "version": "repo-lines-v1:sha256:1abca411fd0b7a472cba956a365c92cb7312f3d856bb7d299cbb62514764f944:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTEzMjY5NzFjMzQ2YWU4ZGUxM2RjOWE4OTQzNGNjY2Q0OWI3ZjdlZWU2ODZkZTUzMjY0MjE2NmY2YzcyZDY3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTZmZjA0Y2UzMDMwZjFhY2VjMjQyYmQ2YzJiYzkzNmQ0ODU1ZDQ3MTZjMTI1Y2MzNDhmOWZjMDI1NTBlOTgxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjhjNjk4ZjMzYTFkMTFmMGM2NDcxZTNhN2JhZjRmN2ZjMDYxZGYyNGI1NGY2OTE4ZDlkYTEyN2M0YjI0MTY2ZCJ9"
+        },
+        {
+          "resource": "repo://python/openevals/llm.py#L81-L96",
+          "version": "repo-lines-v1:sha256:72173bd003cef141909ee123687115c1160b55060455038b3b94ef033634e8a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2YzZjNzdhYWJiMzkxNDZmNTViZWJmNzlhNTRiNjkyNjRhOGY4Mzc1NzFkM2I0MmExZjE5YTkxNzQyYjQ2ODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzNmQ2ZDcxZDA0OTc3NjQ4OWUwM2IyOTQwNWZlZjVhY2RhNmVhYzZiYzkzNDVkYzljNDAxYWMzNmZjNThmMDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwODhiMTkxZmZjMGU4OGUxYTFiZmU0OGQyNTNjMTcyYjljZTBhNGU3YWUzMmQ0ZmM0YzFjZWQzYjY2MThmZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2ZDE3NDk3NWMwMTY2MWQwM2YzMjdhNmEyZDYxY2QzYWIwZWI0YThlNzEwNjk3YWE1NDZlMGMyNzljYWNlM2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_23d5653c17594638b7b8f463bf5dca15",
+      "statement": "Custom schemas enter through `outputSchema` / `output_schema`: TypeScript converts a Zod object to JSON Schema via `toJsonSchema` and passes plain JSON Schema through, while Python passes the value untouched so that `with_structured_output` can accept TypedDict, Pydantic models, or JSON Schema.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/llm.ts#L243-L250",
+          "version": "repo-lines-v1:sha256:30d360656d627c1affd5982e7d2797a5bb4552fa549805066b237d5d876d72f3:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Q0MDE3YzY2YWRlOGY0M2E0OTU2NTYxN2NmZTc5N2U2YjExNzc3ZmRkYmRmZGY5NTNjZGVmOTU3OTZiNGJhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzA3NDRjN2NkMzBjNmU1OGQ5YTFiOTZlYzMwYmZmMzVlNTdhZjc3NjIxNmFkNThhY2YyOGJlNGNkOTcyYmEwMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTljZTZkMDhjYmQ4MjlkZTkzOGZhNWE4OTBmZmFiNjI5ZmY3ZGYwZGJmMzFjZjA3ZmI4NGU0YTk2YjkxNjU5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWViN2E2MGQ2ZjNjMzJkYTIwZDg1NmNlMTRmODU3MjE5OWRmNzE1ZTRkZGI2OTYzMGQ5MzAzZWZhNmI1MjdiOSJ9"
+        },
+        {
+          "resource": "repo://python/openevals/llm.py#L161-L170",
+          "version": "repo-lines-v1:sha256:02efd1e583420a569c91f0bae4e509f59782775ee7788048e0ac937012f0ea64:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiMGE0MzkwNDY4MTI5MmZlYjA1Nzc0NDRhZjRlYjE1ODBlYTQwNzA1NzhkNDM2ZTI3MDNmYjU2YWM1MDA2MWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzNDg3MDNlMTI5MzJhNzM0NzQ2ZTJjMWJkMTUxYWViMTQzOWVlNDJjYTdlZDBiYzExMzc5NmVlMDQzZmE1M2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1MTQyOWQyMjJhNGU0NDVkMDM5OTg1MjVmMGRiNmM3NWViODRkNzcwZmEwOGNjZjRjMzc2OTBhMmYzNzJmN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxNDI2NDBmYmQ5OTUzOThjYmYwNGJmNjFmMTJhZTI4OWEyZTYwOGM5ZmI3NGI3ZTE5MzIwZDUzNTM2YTUzMjMifQ"
+        },
+        {
+          "resource": "repo://python/tests/test_llm.py#L311-L366",
+          "version": "repo-lines-v1:sha256:3d27b522c9b86dedd90afb5be72b70d20c280457bdc66642eefda9196a79344c:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0YWY1M2RkYTgzMzZhZjg3ODBlMTFmNmIxNjYxYmQxZmZlOGM5ZDVhODdjYjhkMmMyYTBmYmRmYTVjNGU0YjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2NGUyN2Q1NzI0NWFmYTA1Y2M2MTAxMTgwY2JhMjZkMjhkYzViNzhlZjczNWJiZjBhYTQxNWU4NDc5NDYyMDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2MWNkODE0ZTdlYjI2ZDAzZTgxMWJiYzdlNWU4MzdlOWQzNmEyMTllY2ZjNDE2NTUyMDM0ZWRhOWFiMjc3NGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_24a7a5e2226b4b9fad51285857d173c3",
+      "statement": "On the LangChain chat-model backend the judge is wrapped with `withStructuredOutput(schema or default)` and invoked with normalized messages, and `model` is not required because the model instance already identifies itself.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/llm.ts#L391-L443",
+          "version": "repo-lines-v1:sha256:d73a481649a7159514384488f1b8f81219b895ae2e294795842dc031bf3d131a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0YWUyZGQwNzJlMTBlN2VmMjRhYzExYjYxNzFmMWZhY2U4ZDcwZTQ1MzE3YWQ2MGM3MjkwNWY4ZGM4MWE1MDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4MDllZDNjMWRlMTY0YTQxNjFmMzFlZGMxZDNkYmE1MDc1MDQ4ZjdjYTI4NzAzYjNjZDMxNWNmNDE3YjE5YzUifQ"
+        },
+        {
+          "resource": "repo://js/src/llm.ts#L79-L83",
+          "version": "repo-lines-v1:sha256:05dde7fddd40cdffe29bd2b02bc69c96f4204f5284a90dd2bde568a1c693417a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2JjMTlkNzgzOGUzNTg2ZGZlOTYwYWY4ZjMyZDdhM2ExMDVlZDIwNzdmYzhkZGE4YzE4N2E0M2MxNWE5ZDI5MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTEwYjQ1MzEyOWQzNjM1NjFlYjE1Yzg5NWIzNTZkOTJjOTM4Mzg1ZTM3YjRiMjBiOWVhZDZjMTczNzUwNmI5NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTEyMDM1ZGY4MWQ2YTdkYjEzNDNjMzE1NTdmNDVjMDE0MjhmMTczNTEwY2U4MjExOWNlNjJlMzY1ZDg3YmY0ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzIxMWE2NjFkZmQ3Yzc2YWE3OGQ4MjY1YWJmM2JmNTI1NzIyZGNjZTE1NDIwYzg5MTIxZjI4MGJmNmNlMjRkYSJ9"
+        },
+        {
+          "resource": "repo://python/openevals/llm.py#L277-L301",
+          "version": "repo-lines-v1:sha256:8c582ed7966a660d5b09a524e004f5db6d34698e56cedbc1e50cbce70e60c17b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlYzEzNTg0MWM2NjhhMzljZjg2YjQyN2M0MmI5ZTE5ZDI3OTg3NzkzMTllODQ3N2VmNDg2ODExZWJkMWEyNTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhNjVhYWZjNTYzN2RmZDYxMWQ4NzU4YThjOWVlZmNlN2QxYmVkMjZkMmQxMjJkNjFjMjg4NDAyZTNhNjllYzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0MWRjMjk0ZThkN2EyZWI2NWEwMDNkNjZlMDYyMGMzNzViZTIyY2M5ZjQ4NTRiMGVhZDFmNmZhNGViMTc5MDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkNmJkNDFjZWJmNDFkNDQ0ZjFhM2I1NGUwODlkZmUxYzA1NDExODdjMjBkZjlhYzliZTQ5N2IzZDJjNzU1NWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7df9d9fe79a544cba0a80264d91d58ed",
+      "statement": "Structured-output options are forwarded to `withStructuredOutput` as `structuredOutputOptions` / `structured_output_kwargs`, and TypeScript additionally injects `{strict: true}` when the resolved schema declares `strict: true` and the caller passed no options — caller options always winning — whereas Python performs no such propagation.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/llm.ts#L393-L404",
+          "version": "repo-lines-v1:sha256:9ed31df05bef6ddc07cd60d1e9dcf82266280ea20210efcd2f22ba8fec74fba4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjMjIxMjZlZTYyNDc2ZDk0NTc4YWI0MmI3NTNjZjU4YmIxMThjMTk2NTk1ZjdkOTYzN2RhMDU4NTk4MjY2NzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhNzU4MDRmODg1ODE0MGIzYzNlZGRmZTQ4NmM2YTYzODFjYjk5OWY0MTVkN2M4NzJlZDFjODU2MTZkM2RkMTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmYTcxNTI3NmQ2NTNhYWI0MTZhM2U1NTZmNGM3NTI1YWU2OWVkODRlZTlhZTczZTJmNTRjMzc1Mjk1Y2Y1OWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4ZTU5ZGIwMjQzOWM2Y2ZlZGU3M2Q1ZTkwZGM4YWFhMWZkNDkzZjc5YTkwOTY0NThkZTE2ZjY0MWRhNzgyNjQifQ"
+        },
+        {
+          "resource": "repo://js/src/tests/llm_structured_output_options.test.ts#L44-L89",
+          "version": "repo-lines-v1:sha256:9ac4868888815cd7deb6d800306ba0df05e8ae544ad9dc02120c1367f6797606:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkOGZhZTJjMTI4ZDQ3YmYxZjFmMGJjY2MwNjk3YjRiMTg2OTE3MDdlMWE3MGUyZTg5ZDQ3NzMyMmNlN2M5NTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
+        },
+        {
+          "resource": "repo://python/openevals/llm.py#L289-L291",
+          "version": "repo-lines-v1:sha256:e3be35c3ba556dec9ac8fdca3165a68a5efe5cd3eca0d81196520701cca2d51d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTcwMzY4MGM0YTAxNmZiZDcwZjE4MTc0OGFmYzliNzhhNzUwNDY3ZWViNDRlMzg5NzNjMzc3M2E2YmJmZjNiNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmVlMmU3ZTQ1ODY1NjcxMmU3ZDYxN2RkOTgyYzA4NTM5MjQ3NGFjZThhMzBmZDNiN2EyZWVkOWNjYTQ1NTg3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDI3NzI5NmE3NmQxYzE3ZDBkODE3YjZjZTM3NmMzY2U4MDVkODNjY2JiNTI2MDIzNTVmMjAwZDUyNjFmYzU5YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2U5ZDI0MjNhMTdiYzVkZjYzOGZlNmJhNWM2OTlkZDE5YWQ4MmE5ZTcxMmE2ZWMyODI1MzViNmM5YTU0ZDc2MyJ9"
+        },
+        {
+          "resource": "repo://python/tests/test_llm.py#L388-L411",
+          "version": "repo-lines-v1:sha256:4a8dc76c876e8b1377516ded4f11ddf48bdb5eb4212ab60c3c1bcf1d061c3f2e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlODk3ZmFiOWNhZDkxOWQyOGE0M2IyMjQxYjQzNDBkODdiNDg1NDYwN2M3NGVjMGI3MjhjZTQ1NDU3NDdkOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwYTY5YjYyZDM0MmFiOTk5MTdmODY4MTdiNTY5YmU4ZTk1YzZhYTI4MzdhYjQ0NjViYzI4MGM4MGU5MzE1YzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0MGJkM2NhMWEzZjE3MTBjNjI2M2U2ZTNlNWQwMGY1MjUwMDE5OTc2MWJmYjYzNzQxYmNjZTIwNDI1ZmZiOTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c20f02c3ad114888ba2e5926e50d6399",
+      "statement": "The raw OpenAI `ModelClient` backend requires `model`, strips a leading `openai:` prefix, wraps a schema lacking a top-level `name` as `{name: \"score\", strict: true, schema}`, injects `additionalProperties: false` when absent, and calls `chat.completions.create` through a traceable wrapper with OpenAI LLM metadata before parsing `choices[0].message.content` as JSON.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/llm.ts#L444-L505",
+          "version": "repo-lines-v1:sha256:b2c3bc3f6e6b0f7668d3699bc7a51f950351d5bed0ac646294cff3065081c6dc:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5M2M2N2NhNTY5YjBjYTcwMmI5YzgyMzkzYjE5ZTc4MzMwZWEwM2JlMzY3N2Q5MmM1MDlmOTAzODkxY2E4ZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxYTkxM2FhZDE5YmVlYTQzNzk5NTM0MjUzMTVmMjFhNzY2MDc0MGU2MzZlODIxYWZkZTg2NmM0NDgyNWExODMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwM2Q1M2Q0Njg0ZTBjZWEzYWI3YWI4ZGQwYmE2OTgyNzhlZjM2ZTQwMTE1MTM4Y2M1ZTI4YTQzOTA0ZDY0ZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjNGU5ZDY1YWRiZmQ0YjU0YTE4YjgyOWRhZWJjNmNjODBiMzcwMWNiZDMzZDFjYTRlYjk0NDI4YTg5NTZjY2YifQ"
+        },
+        {
+          "resource": "repo://python/openevals/llm.py#L302-L355",
+          "version": "repo-lines-v1:sha256:6c3920b936f0f7e72caae93a0d433ece637dd59144adad6ec01cdf9f6bdab85f:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmYzUwOWE3MDk0M2U1ZGQyYWE0NmY5M2Q1NDEzNDkyNjQxNTc3NGUxOTY1NTExODVkNDU1YWIzNTM3MGRkNTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwMDdkZjZhOGNmYjg3M2RmYzczODg2NmRkMjA5OGYzNjBlYTU5MDBjNDcyZDZlNTQ0YWFhZjRmZDkwYWI0MmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiYzA0NGVjODY3M2MxNjI1YWE5NWUwMDIxM2ZjYzViMDlmZDk2NWE0Y2QzYTliOGE5ZTE2OGM1OTExZDI4MTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmNzU5ZjkyMzY1YmMyNDUxNGU3MjM2OTM4ODY1Y2M4ODFjNzNhZjM0OGEyYmI4NmJlNDVkMjdiYmE5OTFhOWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0b183ebac8b749afa1448103ac7ba9e8",
+      "statement": "Python validates the judge type and raises `ValueError` when it is neither a `ModelClient` nor a `BaseChatModel`, while TypeScript has no equivalent guard and routes any non-chat-model judge into the raw OpenAI branch.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/llm.ts#L391-L444",
+          "version": "repo-lines-v1:sha256:8f3922d3fbdbe28e3f381d5c841785fbd51d0f2ec1c2fa2804b5bb104fd24886:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5M2M2N2NhNTY5YjBjYTcwMmI5YzgyMzkzYjE5ZTc4MzMwZWEwM2JlMzY3N2Q5MmM1MDlmOTAzODkxY2E4ZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0YWUyZGQwNzJlMTBlN2VmMjRhYzExYjYxNzFmMWZhY2U4ZDcwZTQ1MzE3YWQ2MGM3MjkwNWY4ZGM4MWE1MDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkN2RkYTgyMmIzNjhkZjhlZTk5ZDBkYjgxYzEzMTkwZWRkZTExNzI3MTI2ZGFiYTRlYWQyNmJmODc0OWJiNWEifQ"
+        },
+        {
+          "resource": "repo://python/openevals/llm.py#L354-L355",
+          "version": "repo-lines-v1:sha256:4e91883d97d0cae99de07e27215803de9ac5aa4dd6bcabe69e4ee44764b8c680:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTk3YjQ3YmI4MWNlOTNjYmE2N2FmYzA4Njk4YTgwY2ZhMDkzYTg2NjdlOWM5Zjk2NTMzNzgxOGQ2NTc4ZDE4NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjAwN2RmNmE4Y2ZiODczZGZjNzM4ODY2ZGQyMDk4ZjM2MGVhNTkwMGM0NzJkNmU1NDRhYWFmNGZkOTBhYjQyYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmVhMTk5MGJmNmM2YmFmZDIyMWEyZWQ2ZDczMzMwZGRkMjBjYTVhMjBjNWI4NDFlMjNkMjA4Yjg0MWZiNWFmMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGY3NTlmOTIzNjViYzI0NTE0ZTcyMzY5Mzg4NjVjYzg4MWM3M2FmMzQ4YTJiYjg2YmU0NWQyN2JiYTk5MWE5YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9b1d2f6fb6204bd4b87288cf3584dafd",
+      "statement": "When `judge` is omitted, `model` must be a LangChain model identifier; the factory instantiates it with `initChatModel` / `init_chat_model`, memoizing the assignment on the closure so it is created on first invocation, and a missing `model` throws.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/llm.ts#L381-L389",
+          "version": "repo-lines-v1:sha256:495acb1ece48a5ad5ce13b6056935cfe6517b9a8161938f949599f4ac78821cd:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTdhYzIwZmQ4NDhhYzBkZjBjM2ViYTZiODgzYjQyNzFmNjgyN2I1Y2QzZjIzMmM3N2JmNjk1Y2JkOWE5MzU0ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI2MmY2MGQ4NTkwYTU3OWNmNDZmOGQ2NzM3OGM0YzU3MmI5NjJjZWNjZGI5MGM3YTVmN2I0MmI5NjA3ODJhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjZjZTUyMWQ0YjQ2Y2VhMDNiYzQ4ZDk3M2QwMmE3OTk3NTZmZmIzODA4NGQ1YTljMjQwOWIxYTUyMDQzNGNkYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGZhNzE1Mjc2ZDY1M2FhYjQxNmEzZTU1NmY0Yzc1MjVhZTY5ZWQ4NGVlOWFlNzNlMmY1NGMzNzUyOTVjZjU5ZiJ9"
+        },
+        {
+          "resource": "repo://python/openevals/llm.py#L264-L273",
+          "version": "repo-lines-v1:sha256:16fccb5ad09e543eef2f8201bf4f35ab489020e72ba96964117cdf5d55b55fb0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMDM0ODFjNTdkMGYwZGMwZjc2Y2QyY2M4YjM2MDRjNGU4Mjk2ZGE0MTIyYWRkMTllODE3NDVkYzdlMzMxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjOWU1ZjdhMDJiOGRmM2Y5MTAwYTY1ZTU4NjI1YmRlMmJlNzU1YzdiMzJhOGU1ZTI4ZjJjMmUyZGI1NzQ0MWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0MWRjMjk0ZThkN2EyZWI2NWEwMDNkNjZlMDYyMGMzNzViZTIyY2M5ZjQ4NTRiMGVhZDFmNmZhNGViMTc5MDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bf6dc2b82bda4ef8a46d6c5fc5002da0",
+      "statement": "The scorer's return contract splits on schema resolution: with no resolved schema it returns a `[score, reasoning]` tuple when `useReasoning` is true and a bare score otherwise, and with a resolved schema (custom or structured prompt) it returns the parsed object verbatim — with `useReasoning` ignored in the latter case.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/llm.ts#L437-L443",
+          "version": "repo-lines-v1:sha256:4f02db40ea0d7350f133b386f4723fadafc46572b01600bd3a3c2ee2b98bb2c4:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzVjZGVmODA4NWFlNzRhYjYzNmQ2NDU5ZjVjNmQ1ZmJmYjBkYjI2NGYxYjBkNzViYWM1MTljOWIzZjY3MTdhYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDg1ZjIzNjJkMjE0N2IyYjhkZWU4OWFlNWFkYzJjYzkyZGU0ODUwZDQzODE2YThhNjhjYmRiYWUzOWZiMjBhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzgwOWVkM2MxZGUxNjRhNDE2MWYzMWVkYzFkM2RiYTUwNzUwNDhmN2NhMjg3MDNiM2NkMzE1Y2Y0MTdiMTljNSJ9"
+        },
+        {
+          "resource": "repo://js/src/llm.ts#L494-L505",
+          "version": "repo-lines-v1:sha256:a5c7d9c7c8d42133267d9e10e4e2be7c3101b3089d631dc5d5657aa881ba9c42:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxMWUxZWQ4MGQyYTI1NDZkMDg5YTY2YjI2NDE1ZDBhMmM1ZTljYmI5MDg2NmZlZWZhMzJkNWNmZTljNjU3OTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxYTkxM2FhZDE5YmVlYTQzNzk5NTM0MjUzMTVmMjFhNzY2MDc0MGU2MzZlODIxYWZkZTg2NmM0NDgyNWExODMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2YThhNWMwNDk5YmMyZTY0M2E2N2UwZThlOGQ0MDNkNThlMzQ1NDg0ZTE2NTZjMmNiN2E4MmM3NWEzZjk2N2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjNGU5ZDY1YWRiZmQ0YjU0YTE4YjgyOWRhZWJjNmNjODBiMzcwMWNiZDMzZDFjYTRlYjk0NDI4YTg5NTZjY2YifQ"
+        },
+        {
+          "resource": "repo://python/openevals/llm.py#L295-L301",
+          "version": "repo-lines-v1:sha256:71ad8db1fb8d536ff64f864a6825b19cbc0d095d2cd114b37cb3830c88bab17c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGM4M2U0NzIwODg0NGVlNGU3ODExMmU1NDgzZGQzZDliYzA4MmQwNmNiZTBmZWJjOTliNzJhNzI3NDNkYzA1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWE2NWFhZmM1NjM3ZGZkNjExZDg3NThhOGM5ZWVmY2U3ZDFiZWQyNmQyZDEyMmQ2MWMyODg0MDJlM2E2OWVjMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2U5ZDI0MjNhMTdiYzVkZjYzOGZlNmJhNWM2OTlkZDE5YWQ4MmE5ZTcxMmE2ZWMyODI1MzViNmM5YTU0ZDc2MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWQ2YmQ0MWNlYmY0MWQ0NDRmMWEzYjU0ZTA4OWRmZTFjMDU0MTE4N2MyMGRmOWFjOWJlNDk3YjNkMmM3NTU1YyJ9"
+        },
+        {
+          "resource": "repo://python/openevals/llm.py#L345-L352",
+          "version": "repo-lines-v1:sha256:9340e00701f01a40f1f7af0e7c3cefa5fc224499eb1f90d0e2290ef6e2373fab:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTU3ZDJiZmRhYjVmMjVlNzllMjNlYjQyOWEyODU3YTBhNzE5Nzc1Mzc0MDQ3ZmI2NWJkYzUwNTQ4OTMzNDIwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDBmMDRkZmM4ZWExN2EwMWFmYzc3ZjVhZDYyZmZlOTEyNGM1OWQwYjVkZDYzMTEzNDViZWM2ZDcxZWY0MWM1ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTcyMjhkMDJjOTQ5ZDFkZmYzMjkxMWM0NzFjODcwYzljY2JkZDJhMGVlMGQxZWIzODI5NjU1ZDdkZTZhZTI3YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_673f33c753f348fcb3629e22d17d5c59",
+      "statement": "The factory switches the evaluator runtime into raw-output mode by passing `outputSchema !== undefined || _isStructuredPrompt(prompt)` / the Python equivalent, so a custom-schema or structured-prompt evaluator bypasses `EvaluatorResult` mapping and returns the scorer output unwrapped.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/llm.ts#L653-L664",
+          "version": "repo-lines-v1:sha256:171a01f6892ba92ace8aa48fe4e6d18e9922c63699f7823eabc2cc05cd277022:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwMjcxODUwNjcwNWQ4YjM0MWNjNGQ0YjE0ZWQyNGVhYmU1NDUwNGMwNGEyMzYyNDM4ZWYzZmY2ZWVmODM4OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxMzE2ZmE2ZDZmN2JmZmMxMTkyMDQ1YmU4MjUzYjVkZGI4Y2JmOGFmNTZjZDg1MDA5YjVhNWZhNmFlMjkwMGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxNjNmM2RkMDdhNmY0OTRlNGQxODIyZDJiYjQ5Y2VmOWRmZjU1ZGEzZTY0NzA2NzRiYTQ5MmE4Njk0ODhkNGYifQ"
+        },
+        {
+          "resource": "repo://python/openevals/llm.py#L645-L662",
+          "version": "repo-lines-v1:sha256:2988ec8b6b42b4a5d10535f3a2b332204637e40a529a073467476e607c3d318b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZjUyOGNmODIxNGUwNDVkMGFhNGNiNDJmMzI5NTBiNzRjYjEyNDMzYmIzYjMwYTdkMjA1YTZhNjE2Yzc3M2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhZThhMzk2ZGYyZDgyNTQ1Yjg5MDViM2IwNDcyOWQxMWEzZWJiYmVjNzIwY2E0ZTAwZjQ2MzlkYTM4NDA1NDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmZTE1ZDI3NDdmOWM3ZjRhMjBkODYyNjc1ZTQ0Y2QxNjljYzE1M2M4YTZlZjdiNTBjZTk1NGE4MzdmZTk0YjIifQ"
+        },
+        {
+          "resource": "repo://python/openevals/utils.py#L197-L261",
+          "version": "repo-lines-v1:sha256:6def8be5905685a49a43d47d68d57a0e9109a5b351826cd734fb928735822825:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlY2Q3N2Q0YWYxMDYzYTI5NDU3NjU4MmMxY2IwN2RjOTA4YzU1ZWNhNTU0ZDczMWQzMTM0ZDU3NDNjZTMwZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlNjM1MGJiMTA3NjMyNGVmNWY5NGQwMTg2M2E1M2E1MGE0OTVmN2Q4M2ZjYWUyOTliZDdhZTkwN2M3YTE4ZWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzNDZhNzIyMjdiZGZhY2M0ODcyZGZmYTM2ZmZkZTA2YTBlNDJhZWM0NGQyOGI5YzZiOGQ1MmUxMzdjNzc5NDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_99edfbc95b164951bb40cc8db50b7419",
+      "statement": "When raw outputs are not requested and the scorer returns an object, the runtime converts each top-level key into its own `EvaluatorResult` via `processScore` / `_process_score`, which is how object-returning judge configurations can still produce feedback-shaped results.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/utils.ts#L211-L240",
+          "version": "repo-lines-v1:sha256:5c91ee3e8b3106658903ea383f3214712b469a0fb43f957564b4115224d74f93:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1ZjY1YzVlMDY3MzA0ODlmMzdlMGZhNjBlNDA2NWNjYjQ2MmE3NzE0ZjQ0NTE0YTNiNDE1Y2E3NzUzNTIxYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZjY5MDA3YTdlNzVjY2RiMmMxOWVmYTlkOTVjNDNiZjc4N2YzM2EyYjljODI2NWM0YTVjZTY0MmZlNmRiZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2YjYyODUxY2RhMzZmZDc0M2FjYjAwOGQxODM5Y2YxY2YxN2YzMmNiMGVlZGEwMjBiODU5MjhmNGJmYTc1YTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkNWYwNmY3N2IwNjIzOGJkOTAwY2RjM2U0ODc1MzJlZTU1MTJiZmVlNGNhMzFhY2ZiYjI4YWVhYzkzMjM5ZWMifQ"
+        },
+        {
+          "resource": "repo://js/src/utils.ts#L333-L374",
+          "version": "repo-lines-v1:sha256:96f758952e258b5905ec74763d19451b772440559062077632bcb3aa1a41a892:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlODk1YzVjMDhiM2FjM2Y3ZWRkNTJmZDk5NDAwZTE2ODU3YWJhNzc0ODEwMjRiNWIxNmEzODMxYzRhYTU1ZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjYjgzZDBmYTk3ZWVmMGY3NjJlNjYzY2M0ZDEzMGZjMDkzNTUzZDk0ZGFiNjVjM2RkNjMwZGUyODdlNTZhOGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViNTI2NTNlZDEzYjJiNjRiNWQwZDcyMGZjN2ZlZGIzMjMyMjM5YWIyNzdkMjAzMzg0NWY3NTQ4MTQ5MWY5YmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxZTM3MjVkYTAwMmI0NmVkOGI0ZGU4ODAwM2FkOTcxMGRjYWYxOGQ1N2M0NzAxZGMzYmVmZjBiMmM1Y2IxM2YifQ"
+        },
+        {
+          "resource": "repo://python/openevals/utils.py#L136-L150",
+          "version": "repo-lines-v1:sha256:6001cf5ac7810805eec4ec5ef91e5a27e1178b1acae37d2c731aff59c3d954f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkNjc0OGU4M2RlMWNkZmFmMTVkYzJhZjlmNmZjZmRhZjVkN2Q5MGU2YzNjMzE4NGE4MGNiYTgwMzU4NzBkNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0MGNhNzQ5ZWQzNjkxY2E2NzM1ZjZhNWY1OGM4OTQ3N2Q0OTVhMDg1NTYyNWVkZTFjNDgxMDdiNGFkNmZkOGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0NDc5YTA5MWQzZDY1MzgxNDFkNzNiN2NmZGFkZGM1NzUyOTlmNmNiNjA4MmQ1OWI0NzgyY2UzZDdhZjI2NWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyY2U5ODg5MTgwZDhkNTYzMTMwYjE4ZjhjZDVkNmViY2UyMDU4OGEwMDI4NWE0YWU4Y2ZkOTM5NTg2NmI2NjYifQ"
+        },
+        {
+          "resource": "repo://python/openevals/utils.py#L211-L261",
+          "version": "repo-lines-v1:sha256:0036216fe66ea2fed52d49d9324353dd4d17dc03f17853c32db757e2580f607b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzZGQzNmFkMjhmOTI4MDk0YWQ3NTdhZWZiNzg0ZDFkNmE5YTdjZWQ2ZWU4ZjE5Y2ZhYTVkNzAyYWE1MmIyNjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlNjM1MGJiMTA3NjMyNGVmNWY5NGQwMTg2M2E1M2E1MGE0OTVmN2Q4M2ZjYWUyOTliZDdhZTkwN2M3YTE4ZWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxOGM3ZTcyNTE0OGJiNTI0ZDUyNTFjOWEyZmI1MjMwYzhmZmY4MzNiMzJlMjc4ZjE0MjFmYjdlNGFhYmEwOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzNDZhNzIyMjdiZGZhY2M0ODcyZGZmYTM2ZmZkZTA2YTBlNDJhZWM0NGQyOGI5YzZiOGQ1MmUxMzdjNzc5NDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d026f63556614932b9553c7af4b8084c",
+      "statement": "The trace run name derived from the feedback key is inverted between languages: TypeScript yields `llm_as_score_judge` for the default `score` key and `llm_as_judge` for any other key, while Python yields `llm_as_judge` for `score` and `llm_as_<key>_judge` otherwise.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/llm.ts#L654-L656",
+          "version": "repo-lines-v1:sha256:1b7bd2c9f0dd84f5872399ef0acaa8e63fd30da7f4df7a32596c976c8d3bf7b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2U4ZDY3ZGI0MWMwODUzMmUxNzVhYTM1MTNiYmFlMzI3MTM4YmIwOWVhN2Q3ZTM5MDcxNTE1YTM2ODAxZjg4NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWM3ZmEzOGNhMTUyZmY3MjBlMzllOWRiODhjYThlNzJkMGQyZDE3N2U0ZTQ3YzU4ODA0Nzk3YzMyN2Y2ZWEzMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTg2MmJmNjlhMGJlMzcwZmRhN2RhMTM0YWZiYjM5OTg2MDk5ZmYwODM0ZDdiYzU2YWI0YTQyMzRiODNiYWU3YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTA5OTRiODVhN2UyODYzY2U5MzU0ODYwNThkNTIwYjcyYmZkYTJjOTFmYThlNjI4Mjk3MDE3NmU3ZGY4MzI1NSJ9"
+        },
+        {
+          "resource": "repo://python/openevals/llm.py#L645-L650",
+          "version": "repo-lines-v1:sha256:fe013b199399cd0118dad58edcb7f526b96ef327aaf5fc0d1c933c7b5a73d5c7:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDZmNTI4Y2Y4MjE0ZTA0NWQwYWE0Y2I0MmYzMjk1MGI3NGNiMTI0MzNiYjNiMzBhN2QyMDVhNmE2MTZjNzczZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzc5YTFiOTljYzJmZmJmYzY1MmQ0MTQwMzVlZThmMzM5NWFlNDI3NWRiYjVjZWM2NTE3N2QzZThhYzA1MTg5YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWFlOGEzOTZkZjJkODI1NDViODkwNWIzYjA0NzI5ZDExYTNlYmJiZWM3MjBjYTRlMDBmNDYzOWRhMzg0MDU0NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzFjOGYyMTA4OWNhMzg5NmYwNDJmNDU4NzVmYzFiOWY2NzQ5ZTBiNzAwYjAyZDljMzRjNTEzNWZkNTY4MTU4ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_14e8fe2746f041e5a1e203b75b45456e",
+      "statement": "`feedbackKey` / `feedback_key` defaults to `score` and becomes the `key` of the returned `EvaluatorResult`, so it is what downstream LangSmith feedback is logged under.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/llm.ts#L597-L616",
+          "version": "repo-lines-v1:sha256:1b9672f77bfc8e56b8842765f1d0f1382f34f42e9a645058e9d712c88bfd183f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiNThjOThiNGQ2MWUxNDFhOGYxZjRhZDVmMDNhOTk0ZjE3ZjI5ZWQyOWQ1YzRhNzczZTJlNTBmY2FhMjI1NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5MjNiNWQ0ZDIzMDc5MDQ5Y2ZjYzFhYzg4M2IyMzY0MzIxYzg4YjhiYjdjZWQzNmMxYWIxNmY4ODY3NDFiNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlYjgyOTQ2NTJhNzRjMzJiYTZjYzZhNzAwYjBlMzM4NDVkNjRhMzhkYWE5MTEyMjYxZWI3MjkwN2I1ZGQ5YTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiYWZhZTg0NDg4NzMwZTE2NDIwODk5ODg4YTBjYzU3NTRjYjlhZWQ3M2MyYjgyZTYzZGMxZTAzY2Y4ZmQ3NjEifQ"
+        },
+        {
+          "resource": "repo://js/src/utils.ts#L368-L373",
+          "version": "repo-lines-v1:sha256:be46a32a442c727c2e5ce226e96614a72a26f74674951ce411cef2620c23fa69:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI2MmY2MGQ4NTkwYTU3OWNmNDZmOGQ2NzM3OGM0YzU3MmI5NjJjZWNjZGI5MGM3YTVmN2I0MmI5NjA3ODJhNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmJlNjcxMzIzMDA4MTVhMzAxYjhjNmQwZTgxNGNhNDE0ODVhNWY2ZmRhZTQ0OWZlZDgzYTRiZWNlMjQzYzYzMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTNjOWJiM2UyN2ExMTU0Njg3MGE3Y2Q5YjUyYWM2MmVlOWRlYzI2OTdiNTExOGVmMWZmOGY4NDQ4M2IwZDMyNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWVjNTYwMTE2M2ZlMTczMTQzODU5NDgzYzI2YmU3YzQ2MTcwM2RiODdmZDU4ZjM3MjhhYmE1ZmNlNjg5YTgzOSJ9"
+        },
+        {
+          "resource": "repo://python/openevals/llm.py#L564-L580",
+          "version": "repo-lines-v1:sha256:ba68c734f0ec52055ab09350b79cb648b501a8226ddeaaf579aea5a3c26f8d6a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwZTA4NDE0ZDIyYzc5NGYzYWRhOGE4YTlkZDllOGFiOWUxZDMxOGIzMjc1ZTZmMmFmZmE5ODViNDFjMzgxNTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkZmY1NjQ1ODFjMjlkMDQ5MTVmZjI1MWYyYzM2MmFlYTJiMDFjYjE4NWZlN2YwMGE1YTIyYzk1ZmRiNDg3ZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmMTRlNWM1OGQwM2M2YTVmMzVkZWRlMjk1YTljMjc5ZTdjY2M5ZmU4NTIwMTY3MGNiYTYwODBhODk1NzJjZTYifQ"
+        },
+        {
+          "resource": "repo://python/openevals/utils.py#L258-L261",
+          "version": "repo-lines-v1:sha256:c26600fef5e4a69f63d6fd69f32fde560e6183dc064671af7c5d3eb32ea39ce9:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDE5NjNjMDBiNGNiMjQ4ZWYwNjhhZWVlOGJmODA2NDFhZjFhYmY1YTNiNDQ2MDJlYjkwMjU3NzZiYWMyNTM0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU2MzUwYmIxMDc2MzI0ZWY1Zjk0ZDAxODYzYTUzYTUwYTQ5NWY3ZDgzZmNhZTI5OWJkN2FlOTA3YzdhMThlZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjAzNDA0NWFmMWI2ODJlZjM0NGEzYTU3MmI0YjliMTYwOTNlZmU2YTZlZTYxMmQ1MWMwNGNiZDBiMzU3YWQ5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTM0NmE3MjIyN2JkZmFjYzQ4NzJkZmZhMzZmZmRlMDZhMGU0MmFlYzQ0ZDI4YjljNmI4ZDUyZTEzN2M3Nzk0NCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-22T06:35:55.214Z"
+  }
+}

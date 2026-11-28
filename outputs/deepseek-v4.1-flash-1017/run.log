@@ -1,0 +1,61 @@
+
+─── OpenWiki telemetry ─────────────────────────────────────────
+
+OpenWiki collects anonymous, aggregate usage data: which command
+you run (init or update), the brain mode and model provider you
+set up, whether runs succeed or fail (and a general error
+category), and which connectors you configured. No file
+contents, repository data, credentials, prompts, model output,
+IP address, or personal information are ever collected.
+
+Opt out anytime: set OPENWIKI_TELEMETRY_DISABLED=1 (or
+DO_NOT_TRACK=1). Add it to
+/tmp/openwiki-cfg-deepseek-v4.1-flash-1017-ccy1dxmx/.env to make
+it permanent.
+
+To see what data we capture, add the --telemetry-file=<path> to
+any run.
+────────────────────────────────────────────────────────────────
+
+Ingesting from LangSmith…
+LangSmith is not configured for this repository.
+Planning repository wiki
+Documenting page 1 of 19 · /openwiki/architecture/code-evaluation.md
+Documenting 0 of 19 · 2 in flight: /openwiki/architecture/code-evaluation.md, /openwiki/architecture/evaluator-runtime.md
+Documenting 0 of 19 · 3 in flight: /openwiki/architecture/code-evaluation.md, /openwiki/architecture/evaluator-runtime.md, /openwiki/architecture/graph-evaluators.md
+Documenting 0 of 19 · 4 in flight: /openwiki/architecture/code-evaluation.md, /openwiki/architecture/evaluator-runtime.md, /openwiki/architecture/graph-evaluators.md, /openwiki/architecture/llm-as-judge.md
+Documenting 1 of 19 · 3 in flight: /openwiki/architecture/code-evaluation.md, /openwiki/architecture/evaluator-runtime.md, /openwiki/architecture/llm-as-judge.md
+Documenting 1 of 19 · 4 in flight: /openwiki/architecture/code-evaluation.md, /openwiki/architecture/evaluator-runtime.md, /openwiki/architecture/llm-as-judge.md, /openwiki/architecture/multiturn-simulation.md
+Documenting 2 of 19 · 3 in flight: /openwiki/architecture/evaluator-runtime.md, /openwiki/architecture/llm-as-judge.md, /openwiki/architecture/multiturn-simulation.md
+Documenting 2 of 19 · 4 in flight: /openwiki/architecture/evaluator-runtime.md, /openwiki/architecture/llm-as-judge.md, /openwiki/architecture/multiturn-simulation.md, /openwiki/architecture/overview.md
+Documenting 3 of 19 · 3 in flight: /openwiki/architecture/llm-as-judge.md, /openwiki/architecture/multiturn-simulation.md, /openwiki/architecture/overview.md
+Documenting 3 of 19 · 4 in flight: /openwiki/architecture/llm-as-judge.md, /openwiki/architecture/multiturn-simulation.md, /openwiki/architecture/overview.md, /openwiki/architecture/parity-between-languages.md
+Documenting 5 of 19 · 3 in flight: /openwiki/architecture/llm-as-judge.md, /openwiki/architecture/overview.md, /openwiki/architecture/parity-between-languages.md
+Documenting 5 of 19 · 4 in flight: /openwiki/architecture/llm-as-judge.md, /openwiki/architecture/overview.md, /openwiki/architecture/parity-between-languages.md, /openwiki/architecture/prompt-library.md
+Documenting 5 of 19 · 3 in flight: /openwiki/architecture/overview.md, /openwiki/architecture/parity-between-languages.md, /openwiki/architecture/prompt-library.md
+Documenting 5 of 19 · 4 in flight: /openwiki/architecture/overview.md, /openwiki/architecture/parity-between-languages.md, /openwiki/architecture/prompt-library.md, /openwiki/architecture/structured-output-matching.md
+Documenting 6 of 19 · 3 in flight: /openwiki/architecture/parity-between-languages.md, /openwiki/architecture/prompt-library.md, /openwiki/architecture/structured-output-matching.md
+Documenting 6 of 19 · 4 in flight: /openwiki/architecture/parity-between-languages.md, /openwiki/architecture/prompt-library.md, /openwiki/architecture/structured-output-matching.md, /openwiki/architecture/trajectory-evaluation.md
+Documenting 7 of 19 · 3 in flight: /openwiki/architecture/parity-between-languages.md, /openwiki/architecture/prompt-library.md, /openwiki/architecture/structured-output-matching.md
+Documenting 7 of 19 · 4 in flight: /openwiki/architecture/parity-between-languages.md, /openwiki/architecture/prompt-library.md, /openwiki/architecture/structured-output-matching.md, /openwiki/integrations/e2b-sandboxes.md
+Documenting 8 of 19 · 3 in flight: /openwiki/architecture/prompt-library.md, /openwiki/architecture/structured-output-matching.md, /openwiki/integrations/e2b-sandboxes.md
+Documenting 8 of 19 · 4 in flight: /openwiki/architecture/prompt-library.md, /openwiki/architecture/structured-output-matching.md, /openwiki/integrations/e2b-sandboxes.md, /openwiki/integrations/langsmith-tracing.md
+Documenting 9 of 19 · 3 in flight: /openwiki/architecture/prompt-library.md, /openwiki/integrations/e2b-sandboxes.md, /openwiki/integrations/langsmith-tracing.md
+Documenting 9 of 19 · 4 in flight: /openwiki/architecture/prompt-library.md, /openwiki/integrations/e2b-sandboxes.md, /openwiki/integrations/langsmith-tracing.md, /openwiki/integrations/model-providers.md
+Documenting 10 of 19 · 3 in flight: /openwiki/integrations/e2b-sandboxes.md, /openwiki/integrations/langsmith-tracing.md, /openwiki/integrations/model-providers.md
+Documenting 10 of 19 · 4 in flight: /openwiki/integrations/e2b-sandboxes.md, /openwiki/integrations/langsmith-tracing.md, /openwiki/integrations/model-providers.md, /openwiki/operations/build-and-release.md
+Documenting 11 of 19 · 3 in flight: /openwiki/integrations/e2b-sandboxes.md, /openwiki/integrations/langsmith-tracing.md, /openwiki/operations/build-and-release.md
+Documenting 11 of 19 · 4 in flight: /openwiki/integrations/e2b-sandboxes.md, /openwiki/integrations/langsmith-tracing.md, /openwiki/operations/build-and-release.md, /openwiki/operations/ci-and-docs-automation.md
+Documenting 12 of 19 · 3 in flight: /openwiki/integrations/e2b-sandboxes.md, /openwiki/operations/build-and-release.md, /openwiki/operations/ci-and-docs-automation.md
+Documenting 12 of 19 · 4 in flight: /openwiki/integrations/e2b-sandboxes.md, /openwiki/operations/build-and-release.md, /openwiki/operations/ci-and-docs-automation.md, /openwiki/testing/test-strategy.md
+Documenting 13 of 19 · 3 in flight: /openwiki/integrations/e2b-sandboxes.md, /openwiki/operations/ci-and-docs-automation.md, /openwiki/testing/test-strategy.md
+Documenting 13 of 19 · 4 in flight: /openwiki/integrations/e2b-sandboxes.md, /openwiki/operations/ci-and-docs-automation.md, /openwiki/testing/test-strategy.md, /openwiki/workflows/adding-an-evaluator.md
+Documenting 14 of 19 · 3 in flight: /openwiki/operations/ci-and-docs-automation.md, /openwiki/testing/test-strategy.md, /openwiki/workflows/adding-an-evaluator.md
+Documenting 14 of 19 · 4 in flight: /openwiki/operations/ci-and-docs-automation.md, /openwiki/testing/test-strategy.md, /openwiki/workflows/adding-an-evaluator.md, /openwiki/workflows/evaluating-in-langsmith.md
+Documenting 15 of 19 · 3 in flight: /openwiki/testing/test-strategy.md, /openwiki/workflows/adding-an-evaluator.md, /openwiki/workflows/evaluating-in-langsmith.md
+Documenting 16 of 19 · 2 in flight: /openwiki/testing/test-strategy.md, /openwiki/workflows/evaluating-in-langsmith.md
+Documenting page 18 of 19 · /openwiki/workflows/evaluating-in-langsmith.md
+Documenting page 19 of 19 · /openwiki/quickstart.md
+Finalizing repository wiki
+6 OpenWiki page(s) still carry code-derived frontmatter (openwiki_generated: true) and await enrichment on a later run: architecture/code-evaluation.md, architecture/evaluator-runtime.md, architecture/overview.md, integrations/langsmith-tracing.md, workflows/adding-an-evaluator.md, workflows/evaluating-in-langsmith.md
+6 OpenWiki page(s) have no description yet, so their index link shows none: architecture/code-evaluation.md, architecture/evaluator-runtime.md, architecture/overview.md, integrations/langsmith-tracing.md, workflows/adding-an-evaluator.md, workflows/evaluating-in-langsmith.md

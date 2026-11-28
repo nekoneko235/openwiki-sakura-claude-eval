@@ -1,0 +1,5 @@
+# Files
+
+- [Workflow: Adding or Changing an Evaluator in Both Languages](adding-an-evaluator.md) - Step-by-step guide for adding or modifying an openevals evaluator or prompt in the Python and TypeScript packages, covering the scorer plus async variant, the JS port, exports and subpath entrypoints, README language blocks, README regeneration, and tests.
+- [Workflow: Evaluating LLM-Generated Code](code-evaluation.md) - End-to-end flow of the Python code evaluators, from LLM output text through code extraction, then either a local Pyright or mypy check or E2B sandbox execution (file write, import extraction, uv or pip install, run), to a pass/fail EvaluatorResult with error feedback.
+- [Workflow: Simulating a Conversation and Evaluating the Trajectory](multiturn-simulation.md) - End-to-end flow of a multi-turn simulation in openevals. An app and a static or LLM-backed simulated user exchange messages, a reducer builds one trajectory, and trajectory matchers, LLM judges or conversation prompts score it. The flow also covers thread_id propagation and LangSmith traces.

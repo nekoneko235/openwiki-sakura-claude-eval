@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c598e8f66e4b47f61b44e4d0ad034a14b880a18ee210a3e2e6a1e2e269ee110d",
+  "claims": [
+    {
+      "id": "claim_b8edc2d6714c4056ad82a2166dd2a437",
+      "statement": "The shared judge scorer selects a provider path from `judge`/`model`: with no `judge`, a `model` string is resolved via LangChain `init_chat_model`/`initChatModel` lazily on the first scoring call and cached in the closure; a `BaseChatModel` judge is used as-is; any other object is treated as an OpenAI-style `ModelClient`. Missing `model` (or an unsupported judge in Python) raises at call time.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/llm.ts#L342-L355",
+          "version": "repo-lines-v1:sha256:b371cf198c2638b0331f5c3b3bfa78e5c7b6e556363901f3ee9b749cbe0f4bc6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1MzIwZjIyODgwZThmMjQwZjQ0ZDU0ZWQ3ZDcyN2NjNjNmZWVhN2Y2N2QyYWExY2Y0OWI4NzZjNTRlOTZhMzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzYjVjNDE2YTk1MWMxY2M5MTI3ODQ2ODkxMzllMWU1ZjQ3MWRmOWQ3OGI1YWJlMTQ5NThjMzIxZjBmNjk0NDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkMDBiMDhmMzgyNzQ1NDZkMDY3MWVmYjdmYjVkZTU1Y2IwMjhmNGFkMTc1YmJjYzJjY2U3MTZhZGY5MzI3M2QifQ"
+        },
+        {
+          "resource": "repo://python/openevals/llm.py#L196-L215",
+          "version": "repo-lines-v1:sha256:6e95b4f74354568bbc6b941d2c36091e7f302e07f96a6f975e78db3f730b22aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2NTBkZWRmYjYxM2M0MTNhYjE0ZTBjZWJjMjc0Mzk2NTM5OGYzYTI5N2VlNjUyM2FmOTc2ZGM2NmY4ZGI2NGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmMGNjOTY2YjY4MmE5NWZkNWQ0NjlhZTYwMGQxNTY1M2ZlMGU4MDZjNzY2ZjQ3MDJiMmU1ZWJkODM0MmFkZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3ZjBhZThlOWY3ZTBmYTJmZWIxOWYyNWU2NmNkNDhlZjViODc3MmJjNDViMGViYzI2MzRkYzlmOGFlZWI1M2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiYjk5ZGIwODc1Y2E2NzVjZjQwMDNhNzFjYTUxOWQwMGE5ZGRkNGE0NjNmYTVlMjkzM2YzNWM2NzNhOTcwY2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0783e289e52a4510adc97c1b819a4176",
+      "statement": "For BaseChatModel judges the scorer wraps the model with `with_structured_output`/`withStructuredOutput`, forwarding user options (`structured_output_kwargs` in Python, `structuredOutputOptions` in JS, minus `includeRaw`). JS additionally defaults to `{ strict: true }` when no options are given but the schema declares `strict: true`, so strict hub-prompt schemas are enforced; explicit options take precedence. Python has no such automatic step.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/llm.ts#L356-L376",
+          "version": "repo-lines-v1:sha256:cc99747f817d01f3275af62a924a8b10995bc25e8c4ceb2ee6286d3aefff77b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2YjQwOWMxYTE2YWY3ZDU0NWQzMzdmYzJkMmQ3ZmFmZThlZWY0MWIzMzIwNWVlNTVkOGVlODY5NGI4ZjY5ODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmNzE1Yzk5Mjg0OTZiMjgzOTQxNGFmMWMzNTY5YzMyMjY5NmNkZTFlOTdkYTBlZTM5MmI3ZWUzMzAwMDUwN2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxM2E5ZjI0ZDY0YzdlMTJmMWEyYTBkZjI5MWVjMjVkODBhYjAzNDc2NGE3ZDk0MjMyMjg1NWI1ZjAwZjZkZjIifQ"
+        },
+        {
+          "resource": "repo://python/openevals/llm.py#L216-L238",
+          "version": "repo-lines-v1:sha256:85cebd5775a96773e39cacd0cd94eb66e518be3413edc5916bf451888ad7367f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViY2ZhNjEzNDRhYzA1ZWM3NGJiNTVjMWRhNDA4ZmE1YTQ1ZmQyZGY4NjQ5ODllNzEwNThiOTFjYTA4ZmI0ZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2OTNiMTgwZGI2ZjAzYmQ2Zjg0YTBhZmMzMmU5YzkwNTg1MDI5MGQ2MGRlMzA1MmVhMTUwY2NjN2I3NGFmYzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0OTY3M2FiMzliODQ0NzMwOWViZTJhYTU1YzI4YzFhYTU2NTc0Y2Q5YzM0N2M2ZWFlYjA5YTJjNGFhZTM0MDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxMzkyYmJjM2JjMzE4MzZmM2NmZjFmMDYxNTZhN2YzM2FiYTk2ODYyNTNiMmQxZWMyZThjMjgzMDQ5ZTc4ZGUifQ"
+        },
+        {
+          "resource": "repo://python/tests/test_llm.py#L383-L411",
+          "version": "repo-lines-v1:sha256:db4f4de35835c9faa58bb5b99bde396a44716630ed39745852feaf82de23cadf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwMjBjZTljMGU1NDZmOWFmYTVjYTgxZWY1MjZmOGRkZjA2NTM1MDhlZWY2MTMyNmZlM2YzM2M3ODUwMGQ2NTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwYTY5YjYyZDM0MmFiOTk5MTdmODY4MTdiNTY5YmU4ZTk1YzZhYTI4MzdhYjQ0NjViYzI4MGM4MGU5MzE1YzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjOTFjMjUwNzAzYTM2NTA0NjdmNzc4ZWYyMDk5OTYwNWE1NTZjOTYwZTJiYzlhNjExNTI4MzI1NWI2ZDU4MjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_413808cc3ae64694b89fb52133dd1f0a",
+      "statement": "`ModelClient` is a structural protocol (a `chat.completions.create`-shaped client) rather than a concrete class. On this path a `model` name is required, a leading `openai:` is stripped, the schema is wrapped as `{name: 'score', strict: true, schema}` with `additionalProperties` defaulted to false, the call is sent with a `json_schema` `response_format` through a LangSmith `traceable` LLM run tagged with `ls_provider: openai`, and the JSON content is parsed. Custom schemas must be dicts/JSON schema, and structured-output options are ignored.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/llm.ts#L430-L508",
+          "version": "repo-lines-v1:sha256:74cac454d8e9bd01ea530ded2ea254f7c9a2895e6010f4fb98096feba6cd850d:eyJzZWxlY3RlZExpbmVDb3VudCI6NzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExY2IxZDc4ZTFmYjY4ZGNiNTAzZGFjYTFmMjZhMTlkMzFkYTdiNjY0NjFkYjFiNDE3ZTQyYTIwYjdlZWU5OWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyZTkwYjAxM2IxZDQ2NDJmZWI4NjAzZWY5YWQ1MjBhYTcwMmVhMTM1NzA1NGI1OGE2NTAyY2Q1ZjRmNjY2ODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhMmY4OGZlNjRlYmI0NTIyNGMxMWZmMTI1MWJkMGNmODg3N2M3YTgwYmY0ODkxMjE1MGIwYjdjNGQ3OGQxMGQifQ"
+        },
+        {
+          "resource": "repo://js/src/types.ts#L71-L83",
+          "version": "repo-lines-v1:sha256:f64987be62eabb3a780d6268657aade8967854018cf05838d26b5916c6aa6470:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5YWM1ZmUwYzllMmE0YjUzODJjODkzZjg1NzU4NTExMWMxNWM5ZTJkM2VjNGIzYjIwMWYxZjg3MzE3NDA3NWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3ZTliZjM3Y2M1OWM2MjBiM2E3Y2QxOTViZmE3Mzc5NTI5ZWM0YmY3Y2U2M2UxYjhkZTVhOTAyZmM0NWJlZDEifQ"
+        },
+        {
+          "resource": "repo://python/openevals/llm.py#L239-L284",
+          "version": "repo-lines-v1:sha256:47b7319609ea72dcc460d4867df30c7e86aac71a2f10ac2a07835b91aabd359c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5N2I0N2JiODFjZTkzY2JhNjdhZmMwODY5OGE4MGNmYTA5M2E4NjY3ZTljOWY5NjUzMzc4MThkNjU3OGQxODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNjQ3OWNjMjMwNDQwZmQ0MWU4MjI0MjE4Njc5Njk4NTU5ZDI4OTNiZDY3YjQzODBhZmFiODExYjM4YTU1YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyMjRiY2Y5ODhmZjIyNjZmMWI3NDYwMDY5YjQ5MzMxYjQ0NzUyOWM3ZWJmYTNiMmI1YWNlNWU0YzkyZWM5NDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1NWQ3YmVmYjhhMjQ3NzliN2VmNjNmYzQ4Nzk4YmEzYmIxOTFlMWEzNTFmYzI1NTAyOTVjZDljYTFjZmNhMGMifQ"
+        },
+        {
+          "resource": "repo://python/openevals/types.py#L74-L79",
+          "version": "repo-lines-v1:sha256:8970b03d4edf32249a8a07a114d19703ab8d45b7cd2aa480cda70f7f1f27f7fd:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmQ5YTI2YTFlZmY5OWJiMTFjM2MwNzE5YTQ4YWM1MWE4ODc1ZTY5NDM4ODI2YjU5MmFhYzg3YzRkMDM0MTM1YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDVmMGNhYWRkNDc5MDc0OTJkZGFmZDllMzkwYWM0YmY0ODQ5NmM3N2JjMTgwODQ0MjQ5ZDk0MmExMDU3MWYwZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0fcbbb95630647f2add22f8d6b6f102e",
+      "statement": "The default judge output schema is built from `choices` (numeric enum), `continuous` (unbounded number described as 0-1) or otherwise a boolean `score`, plus a required `reasoning` string when use_reasoning is on (default). Without a custom schema the scorer returns (score, reasoning) or score; a custom `output_schema` makes the evaluator return the raw structured response, and combining it with a LangChain StructuredPrompt raises while a StructuredPrompt alone supplies its own schema.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/llm.ts#L121-L190",
+          "version": "repo-lines-v1:sha256:0f3fa3cae3e40ef7f87dc55d45cdf33d786a80c029e39e0e1c5615dfeaabd290:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMTJlNzZhNzA3MmZiNzI0ODZiZDBiNTE0ZDM4NjA3YTY3Y2E1MmI5NDEzYmIzNTViZjdlM2MxMmVlZjg2NDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NzhlMjUwM2I4Y2YzN2EwNmY3ZDZmMGEzYTZiNmZlMzU2OTFmYmNhYjUwYjg3NzVjYWI2ZmFiYzcxYzU5MmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiOWZlMjhlMDVmMjBmYjhiNGRhMzcyMWQwZDUxMjhmMDlmMzhiM2JkOWM4YzY4Y2ExN2JkMjY2OGMxNmNlODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlZGU4YmNhODAzNjVmOTdiMjQ3MTg1ZDMyM2FiMWQ5YTg0NDA1ZmE2M2RmZGVhMjNmZmRlNDdhOTNjZjcwNDcifQ"
+        },
+        {
+          "resource": "repo://js/src/llm.ts#L626-L650",
+          "version": "repo-lines-v1:sha256:65afe9c86c5b129686139d209cd722118e42435d2ed10c4c37cca235c93d4842:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5YTZkZjM1ZWQ5MDFkYWZlYzNiNTdhNjYwY2NjM2EwYjJiODFlNWNlMTQ1MDA2Y2U2YzgxMDFiMjE2YTg1M2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4MWY4NmQ5YzMwZGFjMjk1YmY3YjkyZWExZGE0YjJhNmRmNTc2MzAwODQ2ODNiZWI5OTcwNWQzMjFjZjBmNjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlZTMyNDFlNWFmNzRmYzk2OGUyOGViNjc1ZjNiODlkZDdkYjI0ZWQ2ODI2ZjgyMTc5OGQwNDY1MmFiYTA0ZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4NjJiZjY5YTBiZTM3MGZkYTdkYTEzNGFmYmIzOTk4NjA5OWZmMDgzNGQ3YmM1NmFiNGE0MjM0YjgzYmFlN2IifQ"
+        },
+        {
+          "resource": "repo://python/openevals/llm.py#L530-L560",
+          "version": "repo-lines-v1:sha256:2504f181e1eaae97a9b448053b352220c1e84977748f0f173cc597366ff7eb58:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NzgwYzRmYTJiNTNmNDJkOTNiZTViNDQxNDQ0NGRkYjQyZjhhNzRiY2U5MzE4YWI3OTQxNzI3MWQ2OWFiNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxZDFhZDllMTBkOGQ1MDRhNDdjMzk3MDcwMzZkODg4NzllZjQ0NTFlYTMxZjBkN2YzZWRjOTA0MzNhYzZlZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkZmY1NjQ1ODFjMjlkMDQ5MTVmZjI1MWYyYzM2MmFlYTJiMDFjYjE4NWZlN2YwMGE1YTIyYzk1ZmRiNDg3ZmEifQ"
+        },
+        {
+          "resource": "repo://python/openevals/llm.py#L77-L118",
+          "version": "repo-lines-v1:sha256:c4a9a3fe06929c37355d71440fbe2114ca5a66c5f981a1ff408b7397cef84a65:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwOTNkY2UwMmZhM2U1YzBiOGMxYzg2YWM2N2U4NzYzZTNhMjQ5YWFhZDAxZjlhOGVkZTJkNjcyNzE1MGJkNzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkYjBlNTgzMWEzMjc0NjUxNTc4YWExMjNjNzMxMzgzYzYxNThiMzNjMmIxOTMzYjk2NjBkMWNlZjM4YjZiZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyZDJhMzgwMmQyM2ZjNzMyYmI2MDU4NzgxOWJiNGYwZjllZmI5MDJlMDA1NmMwYmRmOWE1ZTRiMTQ3ZmFiZDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_59ab95fd984b40cb819ad6df441ab551",
+      "statement": "Multimodal message content is adapted per provider path: Python normalizes list content through LangChain canonical `content_blocks` for BaseChatModel judges (falling back to the original blocks on failure); JS rewrites `input_audio` blocks to LangChain's standard base64 audio block for BaseChatModel judges and leaves `image_url` blocks as-is; raw OpenAI clients receive OpenAI-format messages unchanged.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/llm.ts#L377-L408",
+          "version": "repo-lines-v1:sha256:b5fcae966f373a67d4b084402ecc89c985b3ad6ece01ae472dd0b6bd7e3e12f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMWQ3ZjE5YjdlMDdiMTJmNmFiMDFjNDkzMjM4NjQwNDFmNGVlNGM4MTg3OWI2MGE2NDI3NTgxZTYyYmY2NDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2ZmYwNGNlMzAzMGYxYWNlYzI0MmJkNmMyYmM5MzZkNDg1NWQ0NzE2YzEyNWNjMzQ4ZjlmYzAyNTUwZTk4MWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1ZDBjZWRkNzJmZTgyMmI2MWYxYWEwY2Y5ZTI2OTE0YjYwMWU5N2NlODJmMjg2ZjNiOTFiOTcxNjFkZjkyOGYifQ"
+        },
+        {
+          "resource": "repo://python/openevals/llm.py#L228-L237",
+          "version": "repo-lines-v1:sha256:15ec0a10f60a2d7c8b3024a76607a70ec5f5837aedbd82825fb815fe2add67e1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0ZmMwM2RmODViMTU3MjdkODRkZDRiYWY2OTViYzYxNjllODE5MTQ3Y2Y5NDc3YzRiNGFlNjM2YjZmZmY3YjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhNTNjMDE2ZWMxYWQ5MDZiMGM5MmUwYWJlOWUwMjJjYzJkNDFkZjMyYTMyMzdmYmFjMmQxMjBjYmJiYTU2ZGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExNTZjMmRkMzlkNjM3Y2Q4NmJhNGJjMmZhN2I1M2QwZGNlZDIxMGIyNzVlZTJmOGMwODRhZDc4ZGE2ZjE3MjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzODM4MmQ3ZDZmOGI2NmNkZWU3MzU1N2UzMmU5NjMzOWYyZGEzYzZkZjEwNzAzNTgyNWJhNzQ1OWVkNmQ0NGMifQ"
+        },
+        {
+          "resource": "repo://python/openevals/utils.py#L70-L77",
+          "version": "repo-lines-v1:sha256:d3d429668e7bf07b2c7f79e51449b6a88aff95a350c8efcdf16f0e08b12f364d:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWYzZTYzZmE2ZDkwNGQzN2Q1Mjk4M2E3Yzc0YjM0ZGU4OTMyMDRmZDE0ZDIzNjI2MDRjOTUwNGQxY2NiZTc1MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmRiMjhjOTVlNDQ4MTYyZjI3YjNhYzU2NjllOGYyNTQ1OWUyOTIzNWJlMjI5MWFkYzI3MTMzOTNjNDdjMDE0YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTU1YTQ2MWM4ZWVkNDNjZTg5MTA4MTEzM2QyODEzNTY1ZjQ2OThiMTQ2MjkzMGMwODk5YzVmNWM5OWU1OGU5NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_febaa6fada8b4bf9b93b60f59b699fea",
+      "statement": "Embedding similarity gets its provider differently per runtime: Python takes a model string (default `openai:text-embedding-3-small`) resolved with `init_embeddings` inside the scoring function at call time, while JS requires a LangChain `Embeddings` instance with no default. Both support `cosine` or `dot_product` (validated at creation), require both outputs and reference outputs, JSON-serialize non-strings, and round the score to two decimals under the `embedding_similarity` key.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/string/embedding_similarity.ts#L36-L93",
+          "version": "repo-lines-v1:sha256:914f055acfe99b481148cdb06737dd29fd4c96dfdd6f01b26dcefa7311a69fe7:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyMDMyOWU2OTk1ZjE2MTI4M2NmOTFjYzczY2EzYWYxM2M4YzI0ZWFjMTcxZjg3MzFlNzIyNDMxNGVmMTQ4YmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllNzk3OWJhZmRjNjVlMDU1NTFmMDIxN2Y0YzQxNTdkZDE0ODBkN2NkMDU4OTYwM2U2MWMyNmQ3N2FhMTEwODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://python/openevals/string/embedding_similarity.py#L33-L90",
+          "version": "repo-lines-v1:sha256:131455f90436a1ddaa861110f801b32ffc826de5e336bc033a8e34e20df8ef7a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlYmU5MDZiNjhmMDlkMjcwY2RlN2RjNjE1ZTQzYTBiMDIyZTA5MjU3OTdjMzI1NGNjNzY1NzI2NDNkZmQ2N2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0ZmVhNDNjNmNhMjM0MjhjN2FmNGEyNjg1MDYyMTE2ZGUwMTk0MGJlM2I5OWNjNGJkMDUwOGZhODJmMWU5ZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0Mjg4ODc2Y2VmMWY4NTMyMzQ1ODc5ZjY0MGRkYTJjNTg5ODQ3MjViZjQxNDFjN2Q5MjljNDIzODE5Mzc4MmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_14c401678b5443658fccd55b013d0c8f",
+      "statement": "The library does not read provider credentials itself; env vars evidenced in the CI integration workflow are OPENAI_API_KEY, OPENAI_BASE_URL, GOOGLE_API_KEY, LANGSMITH_* variables including LANGSMITH_GATEWAY and LANGSMITH_GATEWAY_API_KEY (which falls back to the OpenAI key), run for both the Python (`uv run pytest`) and JS (`yarn test`) jobs.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/integration_tests.yml#L92-L173",
+          "version": "repo-lines-v1:sha256:b3ff804b30ecc09ca34b82987fb0936994065ed49ea6433c35496a315c1b0852:eyJzZWxlY3RlZExpbmVDb3VudCI6ODIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2Nzk3ZTc4ODYwZjgxNDI2OTc3ZjJkNWU4MDY2YjlkMzgwNjY4NDZjYTllMTA1NTQ1ZmY5MTIwZTI3ZTM4YzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkYWE5YjlkMjliZGVmNDZmNjRjNTdiMDZiYjk2ZTZlOGJkMDgxNzBkZWZjMjFjZThiMTRlOWQ3MTYxODc1ZGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxYjllNjE4MjU2NjllMjkxNjMzNjYzZWY2NTBhMmRlMDYwYTUzMzc4NDA5YTIyZDZhMmJlMzU3YzI4MjNjNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_59323411f69540d2b0a58acc4bd90f7d",
+      "statement": "Python tests patch OpenAI and Anthropic client constructors in conftest so clients created without a timeout get a 90s request / 10s connect timeout (LangChain otherwise passes timeout=None meaning no timeout), keeping worst-case retried calls under the 300s pytest-timeout; the library itself sets no default timeout.",
+      "evidence": [
+        {
+          "resource": "repo://python/pyproject.toml#L48-L62",
+          "version": "repo-lines-v1:sha256:ac06c45bb9d86ca1f0708f67484acf94e25758b36b8cd654ffb6e9c6b87dc073:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMzFjNzBkZGYyZWQ3NGE4M2NjYjhmM2QxNjI0ZjNlN2EzOWEwMzg2NmQ2ZmMwYzRhYzk0MTkwMTIzZjhkNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2MDY1Yjc3YTNlNGY4OTAxNTFjMzE4MTE1MDE1Y2Y1OTE5YjVlMDY5ODVmYjVlMzA5Mzg3NTBjMDk2OWIyMDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2OGI1MjNhZGIwMTU5OGUxMzIyNTZmZmRlZjg3ZjMxZGIyZmI2NTYwNjJkY2YyZTQ4YzE2MzAxM2NiZmRkZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwZjM2ZDM1ZTFlNWY3YTE4OWRlZGRmZmQ5NDNhYmRkMzkyZDU5MGQxZTE2NTY5OWI3MmIxNjYwOGY2OWZiMDQifQ"
+        },
+        {
+          "resource": "repo://python/tests/conftest.py#L33-L70",
+          "version": "repo-lines-v1:sha256:d7b8bd5a5dcfb0d2e47fe49b09f37944ffd0827385aae2fa209d9c329933048e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkMjU3YTZkZDM0M2M5OTcxYWMyOWQ1Mjk0OTIzOWVmZjc0NmI4NjgwM2U1NmUwZTJhMGJhODE0YjE0YmE5Y2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1e2f33b02b8c440bbd684c733f732fcd",
+      "statement": "Runtime dependencies determine which providers work out of the box: Python depends on langchain and langchain-openai while langchain-anthropic and langchain-google-genai are dev-only; JS depends on @langchain/openai and langchain, with @langchain/google-genai dev-only and @langchain/core/zod as peer dependencies. Other providers require the user to install their LangChain integration.",
+      "evidence": [
+        {
+          "resource": "repo://js/package.json#L23-L40",
+          "version": "repo-lines-v1:sha256:a704096333b9dd3f640bc2dfb939d09522b6244bc5c2aa05414c721a6a468858:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzZDgzYWZiYWFiNWIxNDllOTU0OGYxY2NlYWNiNjk0NjYwOTMzYzQ2NzI0YjZhZGU0YTBjMGM3ZjVkZWI1N2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzNmE5YTJkNDM5ZmVlYTkwYmZjODUwYmM4ZDQ4NDRjNDViNGNmMzcwY2Q1YWJjMmVkZTM1Mzg1MzY5NmI5M2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhZDllZWZhOTI2YzI5ZjQxMmQ3YTcyZmRmNWIxYjk2ZDVjMDliMDE3ZTMyZmQyYTk5MWYwNTIzYjJlYWVlOGIifQ"
+        },
+        {
+          "resource": "repo://python/pyproject.toml#L8-L28",
+          "version": "repo-lines-v1:sha256:0fb046e2f8b9ba14a39bbe915dba608ff14fe39fb254ca6701896e48d06e85e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOTVmNWU5ZWRlMDE4MTYwNDNjMDc5N2FjZThkYTJhYzRlOTlhOGE2YTYxMGZhOTg1NzBlZjM0YjkzNTYxMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkZGQzMDFmNTE5NmQ2MjVkOTI0NDgxN2JmOGZkNGUxMzdmY2Q3ZDZmNjc2ZDdlOGY2ZThhZDI5NzdiZDEzOTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiMzhkNmIzMjA1OTU3MDg2YWVlZDYxNjgxM2EzMzVkMmYxYWY0NzFiZjBhOGNkOTI4Mzk4NmM3NmY1ZDMwZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2YjJjZWE5YzNkYjQwZTllY2I5ODRkMDk4MWFiYzhlYjUzYWVjMTI1ZDI0NTQ5Nzk4NmY1YjdiNGEyZTI1YTgifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-22T07:28:42.307Z"
+  }
+}

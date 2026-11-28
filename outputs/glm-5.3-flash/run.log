@@ -1,0 +1,53 @@
+
+─── OpenWiki telemetry ─────────────────────────────────────────
+
+OpenWiki collects anonymous, aggregate usage data: which command
+you run (init or update), the brain mode and model provider you
+set up, whether runs succeed or fail (and a general error
+category), and which connectors you configured. No file
+contents, repository data, credentials, prompts, model output,
+IP address, or personal information are ever collected.
+
+Opt out anytime: set OPENWIKI_TELEMETRY_DISABLED=1 (or
+DO_NOT_TRACK=1). Add it to
+/tmp/openwiki-cfg-glm-5.3-flash-0uy90hpr/.env to make it
+permanent.
+
+To see what data we capture, add the --telemetry-file=<path> to
+any run.
+────────────────────────────────────────────────────────────────
+
+Ingesting from LangSmith…
+LangSmith is not configured for this repository.
+Planning repository wiki
+Documenting page 1 of 16 · /openwiki/architecture/code-evaluators.md
+Documenting 0 of 16 · 2 in flight: /openwiki/architecture/code-evaluators.md, /openwiki/architecture/evaluator-pipeline.md
+Documenting 0 of 16 · 3 in flight: /openwiki/architecture/code-evaluators.md, /openwiki/architecture/evaluator-pipeline.md, /openwiki/architecture/graph-evaluators.md
+Documenting 0 of 16 · 4 in flight: /openwiki/architecture/code-evaluators.md, /openwiki/architecture/evaluator-pipeline.md, /openwiki/architecture/graph-evaluators.md, /openwiki/architecture/llm-as-judge.md
+Documenting 3 of 16 · 3 in flight: /openwiki/architecture/evaluator-pipeline.md, /openwiki/architecture/graph-evaluators.md, /openwiki/architecture/llm-as-judge.md
+Documenting 3 of 16 · 4 in flight: /openwiki/architecture/evaluator-pipeline.md, /openwiki/architecture/graph-evaluators.md, /openwiki/architecture/llm-as-judge.md, /openwiki/architecture/multiturn-simulation.md
+Documenting 3 of 16 · 3 in flight: /openwiki/architecture/evaluator-pipeline.md, /openwiki/architecture/llm-as-judge.md, /openwiki/architecture/multiturn-simulation.md
+Documenting 3 of 16 · 4 in flight: /openwiki/architecture/evaluator-pipeline.md, /openwiki/architecture/llm-as-judge.md, /openwiki/architecture/multiturn-simulation.md, /openwiki/architecture/overview.md
+Documenting 3 of 16 · 3 in flight: /openwiki/architecture/evaluator-pipeline.md, /openwiki/architecture/multiturn-simulation.md, /openwiki/architecture/overview.md
+Documenting 3 of 16 · 4 in flight: /openwiki/architecture/evaluator-pipeline.md, /openwiki/architecture/multiturn-simulation.md, /openwiki/architecture/overview.md, /openwiki/architecture/trajectory-evaluators.md
+Documenting 4 of 16 · 3 in flight: /openwiki/architecture/multiturn-simulation.md, /openwiki/architecture/overview.md, /openwiki/architecture/trajectory-evaluators.md
+Documenting 4 of 16 · 4 in flight: /openwiki/architecture/multiturn-simulation.md, /openwiki/architecture/overview.md, /openwiki/architecture/trajectory-evaluators.md, /openwiki/concepts/json-match-evaluator.md
+Documenting 5 of 16 · 3 in flight: /openwiki/architecture/multiturn-simulation.md, /openwiki/architecture/overview.md, /openwiki/concepts/json-match-evaluator.md
+Documenting 5 of 16 · 4 in flight: /openwiki/architecture/multiturn-simulation.md, /openwiki/architecture/overview.md, /openwiki/concepts/json-match-evaluator.md, /openwiki/concepts/prebuilt-prompts.md
+Documenting 6 of 16 · 3 in flight: /openwiki/architecture/overview.md, /openwiki/concepts/json-match-evaluator.md, /openwiki/concepts/prebuilt-prompts.md
+Documenting 6 of 16 · 4 in flight: /openwiki/architecture/overview.md, /openwiki/concepts/json-match-evaluator.md, /openwiki/concepts/prebuilt-prompts.md, /openwiki/concepts/string-and-exact-evaluators.md
+Documenting 7 of 16 · 3 in flight: /openwiki/concepts/json-match-evaluator.md, /openwiki/concepts/prebuilt-prompts.md, /openwiki/concepts/string-and-exact-evaluators.md
+Documenting 7 of 16 · 4 in flight: /openwiki/concepts/json-match-evaluator.md, /openwiki/concepts/prebuilt-prompts.md, /openwiki/concepts/string-and-exact-evaluators.md, /openwiki/integrations/e2b-sandbox.md
+Documenting 8 of 16 · 3 in flight: /openwiki/concepts/json-match-evaluator.md, /openwiki/concepts/prebuilt-prompts.md, /openwiki/integrations/e2b-sandbox.md
+Documenting 8 of 16 · 4 in flight: /openwiki/concepts/json-match-evaluator.md, /openwiki/concepts/prebuilt-prompts.md, /openwiki/integrations/e2b-sandbox.md, /openwiki/integrations/langsmith.md
+Documenting 9 of 16 · 3 in flight: /openwiki/concepts/prebuilt-prompts.md, /openwiki/integrations/e2b-sandbox.md, /openwiki/integrations/langsmith.md
+Documenting 9 of 16 · 4 in flight: /openwiki/concepts/prebuilt-prompts.md, /openwiki/integrations/e2b-sandbox.md, /openwiki/integrations/langsmith.md, /openwiki/operations/build-and-release.md
+Documenting 10 of 16 · 3 in flight: /openwiki/integrations/e2b-sandbox.md, /openwiki/integrations/langsmith.md, /openwiki/operations/build-and-release.md
+Documenting 10 of 16 · 4 in flight: /openwiki/integrations/e2b-sandbox.md, /openwiki/integrations/langsmith.md, /openwiki/operations/build-and-release.md, /openwiki/testing/test-suite.md
+Documenting 11 of 16 · 3 in flight: /openwiki/integrations/e2b-sandbox.md, /openwiki/integrations/langsmith.md, /openwiki/testing/test-suite.md
+Documenting 11 of 16 · 4 in flight: /openwiki/integrations/e2b-sandbox.md, /openwiki/integrations/langsmith.md, /openwiki/testing/test-suite.md, /openwiki/workflows/add-new-evaluator.md
+Documenting 12 of 16 · 3 in flight: /openwiki/integrations/e2b-sandbox.md, /openwiki/testing/test-suite.md, /openwiki/workflows/add-new-evaluator.md
+Documenting 13 of 16 · 2 in flight: /openwiki/testing/test-suite.md, /openwiki/workflows/add-new-evaluator.md
+Documenting page 15 of 16 · /openwiki/workflows/add-new-evaluator.md
+Documenting page 16 of 16 · /openwiki/quickstart.md
+Finalizing repository wiki

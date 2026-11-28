@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:1e4aebf6246726c1d98fbd89211f540256bb73283ad9fd5c542b05afd682f294",
+  "claims": [
+    {
+      "id": "claim_935ccc83c3fc43628dba0fdb3765c4c8",
+      "statement": "The trajectory match factories validate their configuration at construction time: an unrecognized trajectoryMatchMode or a toolArgsMatchMode outside exact/ignore/subset/superset throws before any row is scored, with an error message naming the legal values.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/trajectory/match.ts#L35-L70",
+          "version": "repo-lines-v1:sha256:d10642e62faa9592087ebdbf84107eeff5e63c3d7f637d530889016b05891aee:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyMWEzNDI2NjA2YzA5NzhiZWE5OGNkNGY5OGYzNWEwYTAzNGMyMjYxMjZmMzM2ZDI4ZjJlODQ3NTFkZTRkMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MWQ4YzBkM2MzMzU4MjBhZjVmNmM0ZmJiMGM0MTEwNTM2MDE1ZDI2ZjFkNDhiZDQxOTQ3NWUxYmVmNzFmYjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2NWRlMDViYmFlNzUzMGYxZjlkMjA1ZDUzZmVjYWExNDQ0ZWQ2MzI0NTkzYzUzMzc3MmU4MjZjNmJkMjk4ZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3Zjk1MjhhYzcxY2ZjNTQxYzdhZWY4MjlkM2U2ZmM2NGZjZDMyNjA4MDk4ODNjNWM2MzRkY2FlNTAzNWMzYWQifQ"
+        },
+        {
+          "resource": "repo://python/openevals/trajectory/match.py#L68-L83",
+          "version": "repo-lines-v1:sha256:1e6e40210b17b336cd6aa20c51a6ad89a2b0719ade4de0e41c5aa4bff00a466d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmY2I5ODVlNjE5OGE4YmM5Mjc2MjM5ODA1ZTJlNDAxYjE4OWI1MTAwZGFhNDNlMTA2MTIyNmEwY2FhOWIxNWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhZDlhYzc3ZTMzMmY0ZDQ2NTA3NTg3YzY4YmYxNDcxZTE1YWNhOWMyY2I0MDNlZjY0YTlhM2FlMTJlMDRmYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0MjQ0NGQ2NTQ2YmU4ZDZkNWQ4YmU4NjlmYzcxZDM4ZTlmMzg1NzcyZGFhZTkyMmQxYzM5MmEyOWViODY1ODIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b8b76517f1a24f7eadacb55aa75a6109",
+      "statement": "All four trajectory match modes funnel through a single directional tool-call helper: superset calls _isTrajectorySuperset(outputs, referenceOutputs), subset calls the same helper with the two trajectories swapped and swapped=true, and unordered ANDs both directions.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/trajectory/subset.ts#L12-L22",
+          "version": "repo-lines-v1:sha256:845b6c1c71d7e481a26bf848f06e199ccdeda38d64a2371a7c646b5f6efea13b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmMmY4ZDExZGQxODE5YzBlZWFhOGZkOTJkMDNhOTgyNjlmYjI0MDRmMmYxY2UxNWUwNTAxNzg4ZDVmYWVlMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhZDQxY2Q4ZDA5MmIwMDI5YjRkNDkwNzc1MTllNjRmNmIxMWZlZmM1MDExN2M5NmJhYTFlNzI1YTNmNzgzNWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5YzhlOTVkNjY2YWIxZTJjMmRiNDYwZTFlMWMzMzgwMzc5MjFiYjBlYWJmNjU1ZTc2MmU4OTA2ZGU3NzA4MDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExZTAzYzBjNTdmNDZlMzNhM2ZjM2JiMGQxNDA0ODFlODBmZDNlNDljOTUzMGI1MjA0MGQwMGYyMTMwOTBhYzYifQ"
+        },
+        {
+          "resource": "repo://js/src/trajectory/superset.ts#L12-L22",
+          "version": "repo-lines-v1:sha256:13728338158f06a71a95a3e67acf66d75f2e219f4ba80b529692a8810eed5a9b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmMmY4ZDExZGQxODE5YzBlZWFhOGZkOTJkMDNhOTgyNjlmYjI0MDRmMmYxY2UxNWUwNTAxNzg4ZDVmYWVlMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhZDQxY2Q4ZDA5MmIwMDI5YjRkNDkwNzc1MTllNjRmNmIxMWZlZmM1MDExN2M5NmJhYTFlNzI1YTNmNzgzNWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5YzhlOTVkNjY2YWIxZTJjMmRiNDYwZTFlMWMzMzgwMzc5MjFiYjBlYWJmNjU1ZTc2MmU4OTA2ZGU3NzA4MDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1YzUyYWM0NjI3OWEwY2I0NDFkZjJhMWFiMzcxYjZjYWY3MTRkZmUxOWQ1YzllNmQ0MGFjMmJhNTQ2NzQyYjMifQ"
+        },
+        {
+          "resource": "repo://js/src/trajectory/unordered.ts#L12-L36",
+          "version": "repo-lines-v1:sha256:0fe21c1626da13c7e5907eae374dcbf2ad2f43ae3da280590c589eca96426642:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmMmY4ZDExZGQxODE5YzBlZWFhOGZkOTJkMDNhOTgyNjlmYjI0MDRmMmYxY2UxNWUwNTAxNzg4ZDVmYWVlMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmNTI1MjVhZjJlODkzYmQwZTZhNjM5NjUzMWRiYWU4OTQyZTg0MDM2ZDFiN2Y1NWFlNjZjOGUzZGM3NTFkYTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5YzhlOTVkNjY2YWIxZTJjMmRiNDYwZTFlMWMzMzgwMzc5MjFiYjBlYWJmNjU1ZTc2MmU4OTA2ZGU3NzA4MDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlOGQ5Zjc1ODNkNmJlMGE2YWM4ODZiYjg4MWNmYTY1YjQxYzIyODEyOGZiMDM4M2U4OTEwMzA5Y2FlZWUxODQifQ"
+        },
+        {
+          "resource": "repo://python/openevals/trajectory/subset.py#L20-L38",
+          "version": "repo-lines-v1:sha256:082afffb9695a1a52e0b8fba9fe81f6e106b802eb96d3f1cb54051125415a4e5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0NTdhOWY2MWFlOTgxNjEyMmI1NjI4NzRjNTYxZWEzOTQyYmY5M2Y2ODFkODZhYzE0NTYyZDRjNzU0YjY0NGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhY2E1MjY3YmUzZjY0OTFjODMyOGQ4MGUyNzUwZjllMDVkZTgxNjhmYjg1ZmIxMWFmMGM4MWI2MzA4Yzc0MTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwYzBkNjQ4OTI1ZWNmZTg4MGJiMzJhZGRmYzVmYTM2NjM4MjM2NDc1ZmI0ZTkxODdiMDhiMzQzNDQ0YmU3NDAifQ"
+        },
+        {
+          "resource": "repo://python/openevals/trajectory/unordered.py#L20-L42",
+          "version": "repo-lines-v1:sha256:cfd99bad0513c657f031811b2a2f4e3acee079fe6ea2a2cf0de4f16f497f5ba0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2YjdhYTk2MWQ5NjhmZDMwNjcyYjAwNjBmNDcwNjEyMzdmMGU4MDY0MzYyMGY3YzVmNjU1YzI0YmEyMGFiNzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhY2E1MjY3YmUzZjY0OTFjODMyOGQ4MGUyNzUwZjllMDVkZTgxNjhmYjg1ZmIxMWFmMGM4MWI2MzA4Yzc0MTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2ODVmNmI3YzFmZDY1NzM0NzQwZDg2OTk1MDBkOTgyMmRiY2JhZGFmMzU0YTU3NjdhY2RjYWMyOWU0Yzc1ZTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_58ae73134f204bc588c5b7549b98e073",
+      "statement": "Strict mode is the only message-level mode: it requires equal message counts, matching role per index, matching presence and count of tool_calls, and a per-message bipartite match of tool calls by function name plus args — it never compares message text and never compares tool call ids or tool_call_id fields.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/trajectory/strict.ts#L12-L90",
+          "version": "repo-lines-v1:sha256:d713537b91669a62505e49d7c3acea0c2fea8a78186b17591bf10189ed2a7ece:eyJzZWxlY3RlZExpbmVDb3VudCI6NzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3MWZiNWQwZWQ3ODhjYzZjNzIyYzcyMjNkYWYwN2UzOGI3OWU0MmU4ZjZkYzkzYjJiM2UwZDkwYzk3NWU3OGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlMTBjN2E3OGI3NTZiMTAyYzdjM2QxZmNjM2E4NWYzYjNlMmQwNGViODA4NmJlYzVlOGJhZTgyY2FmYzk2MmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiM2UzYTkzNjI2ZDM5YzkxNzFmNTYyNDU4YWI5NjU0MmM0Njk5NmJiMDQxYzhhNzhiMWU4NjIwOTUwMzIzODkifQ"
+        },
+        {
+          "resource": "repo://python/openevals/trajectory/strict.py#L20-L76",
+          "version": "repo-lines-v1:sha256:91712323c4e14b1ab1f94c78748cdc5075ceb61111949b4cf4dd54afd0b54d77:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4MWU0MTQxZWU5NjBiMmU2YjU3ODc0OWU5MjVlOTA1NDQxMDgxYTU0ZWI0ZGYwYTNmMzc2ZTIzZDUyMGY5ZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwZTJhNDY1MDA5NWZhOTVkMGUyYmI0MWIyZGIyOTA5NGQzNDA0ZDI4Y2UxMjMzOWVjODhiYjRiNWM1YmU4ZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjNmVlMWJmZDMyNTIzYzc2MWI4NDkzYzRjYjFiZjc0NzJjM2VmMGYzMWZjYTVlMTUzNGZhODQ5Y2NlYTg4ZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyYTkxYzgxOGY3MWU4Y2JiNDkyNDA4MGYwNjZmNGRjZTdiYTE5NzViOGI1YmM4NjQyYWM3Mjk0OGVkNGI3MmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5aace0432fe743b580460018d779296e",
+      "statement": "The unordered, subset and superset modes reduce both trajectories to a flat list of {name, args} tool calls, discarding roles, message boundaries, tool-result content and assistant text, so they cannot detect a fabricated tool result or a missing final answer.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/trajectory/utils.ts#L28-L38",
+          "version": "repo-lines-v1:sha256:3e0958aaba1cad8e6c3e250600cd06f503eca2afc71b99f5ebbe65dc02fcb33e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhNjJmMGQ4NzgwYWQ3NWZkYjI2NmI2NGRmNmQ4ZTViZDExMGUxYWZjYTRjYTA2MGQwMGE1OGE5YzQwYjZjYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliZDA3MWEyNTVhMGQ1M2RjMWZhZmJjZDIxZjZhMDM2M2YwMWRiZGUwMjMyYTA4ZGVhMGI0NTZiZWVlOWNiNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxMmFkM2I2ZTVhNDIyYjFmMjMzNThmMzVkOTJlZWFlNjY5YTliMGVmMzQ5ZjczMTcyZjBjM2Q3NzA1MmJiZjcifQ"
+        },
+        {
+          "resource": "repo://python/openevals/trajectory/utils.py#L67-L87",
+          "version": "repo-lines-v1:sha256:8745d5e2abc20bfc7f4f58af86c0fa06e82525f580858cc779e0b811494718d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3NTc3MTUzYjU1MmViYzE5ZjE4MDk2MzIxZDdmYWRjZGVmYjc3MmJkYTBjZjU2MjcyMWUxYTEwNWE0OTE5ZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjMjIyNjc2YmZiMTdmYmExZDRlYjU0NTczYWI2NzNhMjk3ZDZhZTRlNzk2ZTJlY2M1YzI4NWE5MmU3NTRhOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxYjI1MDM3MzdiNWQ0ZjJkY2ZkZjQ0ZmQxNzdmYzQ4OTVhNjFjYTk4YzU2MTZkZGY4MzVjNTYwNjUyYzAzY2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_befe4dd1bb7f4927ba80488be5f98e1c",
+      "statement": "The directional helper matches greedily without backtracking: each source-side tool call must pair with a distinct, not-yet-consumed target call of the same name whose args the resolved matcher accepts, and one unmatched call short-circuits the whole comparison to false.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/trajectory/utils.ts#L40-L101",
+          "version": "repo-lines-v1:sha256:861f3c54dc3af60a87be2c8caa6af8d9b33e51dacf3449235cc0f7e5db78a3ea:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0ZTIwYjA0M2ZkMzFjZjNlYzQwMTgxMWRiMmNjY2NiN2I5M2NiY2Y1Mzk0NWJhMmI1NDNjMjdmMWY4M2MxYWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhNTI4MDhjODJmZDVkZTM3MDdlM2IxYzQ2N2JmYWM4OGNmM2FjYmZkNjliYmFmYzIxNDgyZTk5MjZjY2RlMmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3ZTcyZWEzOWE2NWU3YjcwOWQyZTJkNDkyNjU4NWI1MDNkNWQzZGMxYWEwNGNkMThiMzQwYThlYzQyZGI5ZjUifQ"
+        },
+        {
+          "resource": "repo://python/openevals/trajectory/utils.py#L89-L141",
+          "version": "repo-lines-v1:sha256:0ec9d5806d40b49e2149c44345ec4ab36c7d85fa544cc9ec1f783a6e230d6149:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5N2JkNjRlMjA1ZWI3YTU1NmRhZTZmYjQ5ODcyZmU5ZGE3ZGQwMzJkMGU2MGJhMGQyMmY2ZDM2ZTliNjY3N2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwZTJhNDY1MDA5NWZhOTVkMGUyYmI0MWIyZGIyOTA5NGQzNDA0ZDI4Y2UxMjMzOWVjODhiYjRiNWM1YmU4ZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjZTYxYjQ2ZjFjZThiMmU5NDNiNmMyYmI4MTc3OTBjMjgyNTg1OThmZDYyNzljMWNlOTljNjU0OTUyNzE5OTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0MWFjYjBiMzg4YTU2ZjFiYTJmNGIxOGUzNTRlNTlkMjAwZGM1NjJhOThlMmFjOTc0NmE0ODA1MTdmMzkzZTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ff55b2e074d640fa83a5e54938a0d25d",
+      "statement": "Every tool-arg matcher receives the model's arguments first and the reference's arguments second in all four trajectory modes; the call sites that intentionally exchange the trajectories (subset and the reverse half of unordered) must pass swapped=true so the helper inverts its invocation to matcher(referenceArgs, modelArgs).",
+      "evidence": [
+        {
+          "resource": "repo://js/src/trajectory/tests/matcher_arg_order.test.ts#L20-L63",
+          "version": "repo-lines-v1:sha256:33dc2eb284f771c9f4d5370028e22631b589e00927e1ed4e0a156ddb531cdf8e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkOTgxMzZjNTY4OWQ5NGY3NDU1MjdjOTlmN2MwMDRmOTE3NWU0YjYzNWM4NmRmYTkyNmI5MDYwYWFhZTljOTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://js/src/trajectory/utils.ts#L76-L82",
+          "version": "repo-lines-v1:sha256:4c22565e7b4b4086df5e1d8b4b83e1696257d076037228caa7ccccd29c25d7b5:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTUzZTgwYjk4ZmE1MWI1MDY1NjYwMzRkZjY4MTMyNzk3ZDkzMzIyMzY0MjA1NjY3NDAxZDQ3YjI4ZTRhYWE3ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzUwZDJjNzAwNzI1YzZhY2VmNWFiNWFjOGY3ZjNkNmIzMzBmNWJiMjM1NTkwMWU5NzkxYzNiNzY3YzYxYTc4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWM0NGZjZmJhMDQxMjAwNmI2Y2MzNWFkZDNhNmY1MDFiNjMyZTAzZTBkNDBhMjE1NjBhM2Q0NDM5NWU2YzcyNiJ9"
+        },
+        {
+          "resource": "repo://python/openevals/trajectory/utils.py#L126-L132",
+          "version": "repo-lines-v1:sha256:8caee0f250416df7eccee856c1eb3d9f4df1be9f76800004bbc56fadeb98f881:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjA2OWQzYjI4OTdkNGM4OWVjNjUzNzNmZTViY2I3NzdmYjU1YjY3MzM3OGEyOWVlYjg4NjY3NzRiYTQwOTAxMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWFjOGIzNGI3NTYwYmVhM2I0NTU3NDlkNThjYjFkYWRlMmVhZmQ2MWU4ZTYzYTQ1MTU3YjFlMDc1YWMxOGFhZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjJkOTkyN2VlYjMwZGM0YjY1OTJkOThhMWVlNWMxMjdmM2NlYWFjNTkzYTFkMzUyY2Y4NGY3MzYzMWI2YTU0OCJ9"
+        },
+        {
+          "resource": "repo://python/tests/trajectory/test_trajectory_matcher_arg_order.py#L20-L70",
+          "version": "repo-lines-v1:sha256:c609380f66c35f7fc0e32be3fb0b68da5e4a190b5141bdafee04421d674f2573:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5NjYzYTI1NzNkNWQxMzJhYzVjNTM5Njk0NjEyZWZkZTNlMmQwNzBmMjNkOWQ4ODNhZWYyYjExODNhMjlhYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTRlNTkyNTQwMTQ2NDU3ZDMxMjEyZGUwNDUzY2IxNmQ2NWNiNTQwYWU4M2E2OWI3MGZiNTc5MWI1ZmYyMGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3YWY3OGQ0ZDVlMGZjZmM4OWQ2M2JkM2QzNDc1ZjRiYjVjZjk1ZTNlYTg1NGUxMjgwNjA0NzlmZDI1MmY0MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4ea195bdb34e48c395c1f2e1aeadd2af",
+      "statement": "Per-tool overrides replace (never combine with) the mode-derived matcher, resolved in a fixed order — mode string, then callable, then list of field paths — and a key-path override demands that each dot-separated path exist on both argument objects, so an override naming a key present on neither side scores false rather than being skipped.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/trajectory/tests/trajectory.test.ts#L421-L537",
+          "version": "repo-lines-v1:sha256:7157267f0472d84e523ba03ed6f59c3baf3a85b1bc806b1d43deb5314a54676c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmNmY1YjQwYjE1ODQ1N2QxNzg2NGYyMTc5MDc4NmRkNWEyZWNkYjY0YjY2YTY1MWY3ODhkNGUyNWNkMzMwM2QyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI3MTUxYjFkMWUyMTEyZjM1YzU1OGFjNTU4NDEyN2UxNzdlZGU0MjM0YTI4YTIwNWFhZjQyZjYyY2EzMGI1MjAxIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://js/src/trajectory/utils.ts#L138-L206",
+          "version": "repo-lines-v1:sha256:f0e119e79628772a09f2eb845ca8fb6e61f20955ea6e5dc992e5b36302158643:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2YzY0MjQ0YmM4NmFlZDgzOWIzMTk3YTJjMjU1ZDdiNzUxZjg2NzQyNDkzZjIwYmI3Y2NmZjdiZDBlNWM2NWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NGZjMGMxNzNkMWVjM2ZjNTAxZDdkZmE5Mjg1NTAxYzUyN2NmYjQ3MTI1ODNkYTNjYzM2MTgwNTY2YjRiZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmMjRhMzVjNjk1ZWY5YjNiYWFkM2NmZGIyMzI4Mzk5ZGZhYWE1N2JmODA5Mjg0ZjAyYTdmNzk3ZjdjYjI1OGUifQ"
+        },
+        {
+          "resource": "repo://python/openevals/trajectory/utils.py#L168-L225",
+          "version": "repo-lines-v1:sha256:4cbf8d373c8739aebcbc73bc68106d7db390415f748b97468be7ff49997b3df6:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkNmI0YzdlNjI4YTY0MWEyZTExOWZiY2JlZTNkNTA2MDE2OWJmOTA3YTViNDczZTcyNzE0MjMzOTZhZWM4ZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2NzcxNmJmZmViYTdhMzZkM2U2ODRlYWVhMmFmN2Q4NmE3OTA4OGZhMzYyNzUxYTRhNjRjM2IwMTY1ODI1YzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlNzU3NWMzYjc3NzZjZjJmOWMyYmZiY2E0NGYyMTQ4MTNhNzgyN2VhYTljMzg0NTRjNzAzYjY4OWE3NDQzODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://python/tests/trajectory/test_trajectory.py#L503-L541",
+          "version": "repo-lines-v1:sha256:5a6e8f49ee2fa79e0995bb744c86b9f54730da6aeb159a5919888bcc06a13243:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5Y2U0Yjc1YjgzYjVhNmVmMTJiNzMzNmNiNmE1YjdmZmM1MzEwY2E1NTRmYjVhMjQwM2FlODQyN2YxYTMxYzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzYjJhOWNiNWNlOWY0OTg2ODczOTE0NWZiNWUyNDZlMmRlM2YyZGUwZWNhMzhiMzcwZjc2YjllZmM1ZTQ2NWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2NGUyN2Q1NzI0NWFmYTA1Y2M2MTAxMTgwY2JhMjZkMjhkYzViNzhlZjczNWJiZjBhYTQxNWU4NDc5NDYyMDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_88be6061860044e6ba08349742de0bec",
+      "statement": "Override resolution diverges between the languages at its edges: Python only consults an override whose value is truthy (so an empty list is ignored and the mode matcher applies) and raises ValueError for an unsupported override type, whereas TypeScript keys off mapping membership (so an empty list installs a zero-path partial matcher that accepts any args) and silently keeps the mode matcher for unrecognized values.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/trajectory/utils.ts#L186-L206",
+          "version": "repo-lines-v1:sha256:f0b5f142e3c3dc283e59a6d0b36082c58f3076434ae73c78f65af2e532806741:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmYTFiZmNiZDA4MjRlNGM1NmY4Nzk0NTQ3ZGYzZGIyNWRiZTJkMjMxMWNiOWJiYzk3ZGQ5MTg5NzA5NjQ2NTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMDQwZTA5NWE5NGUyYWRhNzRlNDIxZjM3MTg3NTFhOTFhODEwYmZkNjZmNDhmNGU5MzljN2I3NDgwZWI2NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmMjRhMzVjNjk1ZWY5YjNiYWFkM2NmZGIyMzI4Mzk5ZGZhYWE1N2JmODA5Mjg0ZjAyYTdmNzk3ZjdjYjI1OGUifQ"
+        },
+        {
+          "resource": "repo://python/openevals/trajectory/utils.py#L207-L225",
+          "version": "repo-lines-v1:sha256:6cee843aa61c956dfdefb791d67911219941d064db9d181e9fbbca225c537ae6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhNWE0NDY3ZTYxNzYzMDk3ZWZmMjg1M2VjOTdjYjM5ZjcxZmI3OTFhMzljMjUzYzk2Y2YxNDMyZDI4MzgzMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2NzcxNmJmZmViYTdhMzZkM2U2ODRlYWVhMmFmN2Q4NmE3OTA4OGZhMzYyNzUxYTRhNjRjM2IwMTY1ODI1YzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNmU5ZDM1ZTBmNWUwZjcxNzMzZDhiMGY3ZTI5MDJkNzJlNmMyZGIwOWMxN2RhODc3MDRkODljMzhjZWQ4MjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_919fef5685684f67b0c3353bf7db7dfc",
+      "statement": "The four tool-arg modes mean: exact requires deep equality of the argument objects, ignore accepts anything, subset requires every model argument key/value to appear in the reference args, and superset requires every reference key/value to appear in the model args.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/trajectory/utils.ts#L103-L136",
+          "version": "repo-lines-v1:sha256:9212961d51d3f512a21162ef50cb96064032921ac90e2887e09e6cb19f02c26d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlNzk2YjI0ZWFjNDYzZjI2ODAwNTM4MjgyNTkwZTc3ZDFmYmFmYzE4YzUwOGI1ZWRhOGMxODIwNDk2YmQzOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmMGQxMzk5Mjg4YmY2ODVhZTgzOWJkNzhmYjhhNGMyYWVmZWRiM2U5MmVjMjRkNDQ1MjE3MGUyODFjODg1OWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4MWNmYjUyZDVjOGUwZjBjZjI2NjY0YmFkNDNmYmE3ZjY2MWI4ZjYwODIwZGIzNDNiNDE1OTc2YjUwYjQ4MjIifQ"
+        },
+        {
+          "resource": "repo://python/openevals/trajectory/utils.py#L144-L166",
+          "version": "repo-lines-v1:sha256:a958a9202d22337d5f9315af8b3383750f875ec05b5922d17347a9d6d81b7f62:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1ODFlMzA0ZDIxZjAzYzU2M2NjOGNkMzQzODNjNTA1NjU3MDg2ZDVmODE4NzMzNWI1YWIyMWQxNDI3YTA0MjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlNzU3NWMzYjc3NzZjZjJmOWMyYmZiY2E0NGYyMTQ4MTNhNzgyN2VhYTljMzg0NTRjNzAzYjY4OWE3NDQzODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3ZWZkZWI3OWQ4YjNjNDYyYzIwNDE0YzUxZTdjNzU3NmI3MjViZDMxZTZiOWQwZjE4MzA4NzNjNTgzZWQ3MmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d2170ddb7fdf41548a5aeceaa96fc6d3",
+      "statement": "Both match factories accept OpenAI chat dicts, LangChain BaseMessages, a wrapper object with a messages key, and (at runtime, though not in the declared TypeScript TrajectoryInput type) a single message; any other object shape throws an error telling the caller a messages key is required.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/trajectory/match.ts#L17-L25",
+          "version": "repo-lines-v1:sha256:a6ec41ae84954ac4f91bc44a1fb76ad08fc0de1e72588ee67a7c01b22a2ba5ba:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmQ5M2Y0MDdmZWE1NzJmOTk4NzU5ZjY3OWVjYmE3YWEyNjI0NmNjNDMwMTAxYzdkNzM3ZjVjMjNhMjAxYzA0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQ5ZTEyNTQ2NDI1NTc2ZDNkZWFlOGM5YjlkYmYxMjhkNWQ2ZGRhZjVkN2ZlODU3OTM0OTI3ZGVmZmEzYjlkZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDg1YThjYWNiNTI3ZTc4MjQ2YTM4MTRjYzljMGUxZDFlYWI4NmY1YzFhODk0ZGQ1MzU0NTEwYWQyNmEwMzQwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWNlMmM1MDBjMWM2NjQxMDVjY2RmN2ZhNjJlNTk5OGRmMDdkYjU3MzAxNDYxNTI2OTA3ZmJmZWE1ZWRmMmVlNyJ9"
+        },
+        {
+          "resource": "repo://js/src/utils.ts#L84-L112",
+          "version": "repo-lines-v1:sha256:596834b9bf06da0eac31d30365bd9d5627d29398dcddac80f7ab743780976452:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyMDVmZmYwNjViZmVhMTIyODg3NWRlNzI5MDY0ZTQxODlmMWM0ZmY1OWI4NGRmNjhjNTc1NDFmYzBiYmZiYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiY2Y3NzUzNWQ1MDZlNzlhMzlkNjJlYjBkYTFkYWI5ZjA4Zjk2MDM4OGQzMjc2MjVmMmE3OTViNWQ3M2E2NjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyMTI5YzI3MzUyYjQ5NTU0OGIwNzFhZTM0YWI5MDgxMTcyODczNDI4ZjZmODdmNTRiNTgwZTUxNTNjOWFhMDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliOTZhOTk4MTI5MmQ3OTU0MzA0NTMzNTQ4M2NjMTk1MTNlNDZiNmY2YjJkOTkwODk4YmM1MzFkZThiNzFlZmYifQ"
+        },
+        {
+          "resource": "repo://python/openevals/trajectory/utils.py#L22-L65",
+          "version": "repo-lines-v1:sha256:3049237993c1e5e0e5c8237fd5021e1b230c8867596525110f65d89c738f281f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0OTJlNTcxMGJlMjE1YTI0NjdmZTM5OWU4M2ZmNjliZDE5YTc3Yjk3YjdmNDQ4NDhkYTkyY2Y0NmZiOGNlYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhOThmMDk0MDYwZTE4NDEwYTA5YmJjZjRkYTg1MzViYTc4NjJjMmYzMjEwYzg1Mjk0OGYzOTA5ODcwZTE4NDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzMWUwMDIzNzQ5ZmM5OGJmNmZjMTRmZjA2MmFlODIzYTI1YmU5MjM3MTE3MDE5ODM5NTc3YTcxMWUxNDdhOTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ace3cdacbc534d17b79cf6abb9e5ccad",
+      "statement": "Python's trajectory-specific normalizer tolerates incomplete messages — filling null content with an empty string, missing tool-call ids with \"\", and missing tool_call_id with \"\" — and shallow-copies each incoming dict so caller-supplied message objects are never mutated, a property asserted for all four modes and both sync and async evaluators.",
+      "evidence": [
+        {
+          "resource": "repo://python/openevals/trajectory/utils.py#L22-L65",
+          "version": "repo-lines-v1:sha256:3049237993c1e5e0e5c8237fd5021e1b230c8867596525110f65d89c738f281f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0OTJlNTcxMGJlMjE1YTI0NjdmZTM5OWU4M2ZmNjliZDE5YTc3Yjk3YjdmNDQ4NDhkYTkyY2Y0NmZiOGNlYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhOThmMDk0MDYwZTE4NDEwYTA5YmJjZjRkYTg1MzViYTc4NjJjMmYzMjEwYzg1Mjk0OGYzOTA5ODcwZTE4NDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzMWUwMDIzNzQ5ZmM5OGJmNmZjMTRmZjA2MmFlODIzYTI1YmU5MjM3MTE3MDE5ODM5NTc3YTcxMWUxNDdhOTAifQ"
+        },
+        {
+          "resource": "repo://python/tests/trajectory/test_trajectory_input_mutation.py#L13-L80",
+          "version": "repo-lines-v1:sha256:f7467b0e147e1a1a23419e59f17fd116957b12ed36b7f9c7770c69ab9280ef9f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NjkwOTcyNmVlY2ExNjIxNTlhOTdjMzVkMjM4MGRhMGZlMzM2YWMwNjBkMzI2ZWVjMDI0Y2QzNDM2NjAzMWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZTIxYTdlNDJlMmJiMTFmZGU0N2MyNTI5MzE2ZjA0YzEyZmNiYzQ0NGM3YTBhMzhhMGU0NzY0MThiNzkwMTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkMWNlOTE4NmM3NWM4YzU2NDYxOWYwOTQ4NmE4YjdmZjUzYmFmMTNmMGZlZTUxNDQyNzNiYWFkZTNiYzdhYTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_06b3f93bb8854de1b6c42adebd8e4577",
+      "statement": "The match evaluators require a reference trajectory (required keyword in Python, required property in the TypeScript parameter type) while the trajectory LLM judge treats referenceOutputs as optional and normalizes an absent reference to an empty list, rendering it as an empty string in the prompt.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/trajectory/llm.ts#L41-L106",
+          "version": "repo-lines-v1:sha256:9bc2aed4fe07acce3b81a4c1e1e528fdbb9f93b8e340220185b2df7e09e96acc:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljYWYyMTNkYThmMjU1NWVkMTgyMWEwMTBlZWU5NmU2NjAxOWIwOTM1YzBlMDM5YzkzZjcyYmYxNGU4YjMwYTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2ZTA1YWFjOWMzMjJkYTczMzIyYTQ5YzczNGRlNDI3OGZlNzUyMzQ3YjEzYmU2MTcyNzZlZjRiMjcyNTUyMWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://js/src/trajectory/match.ts#L71-L96",
+          "version": "repo-lines-v1:sha256:110eb940a913c724e2f1cb0f73a38bc224e9ed2498fcdf9ebb3e0366e2441ddf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3N2JjMzI0YTcxMWQxNjgzOTJiNWM3NTdkMDU0YWMxOGU4NDAwNjZhYjcyMGI4NjczYzg2ODAwNDc3MTcwNmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlNTJhN2VkOTA5MmM0ZGVmM2VkZDczZmJjMTU1M2RkZDgwY2I0Y2JlY2IxNDJlZmU2ZDg5ZWM5Nzc2Njg4NDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://python/openevals/trajectory/llm.py#L41-L124",
+          "version": "repo-lines-v1:sha256:434fca55c7a4d8ee8b9301c93bd1fcbe78e7357c8f1e114875551c565de1e040:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4MTUyYjA1YjdjZjczNTUwOTExMjZhMjQ0YzRlMTJhODQyMDBiMTcyNWE2NjQyNDFmMzJhNmQwNTRhNTBmNDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3ODlmMDAxMGE2NTc1MDZhNTBmMWU4NjE2NTUxM2YwN2U2OGVmNDI0ZTQ3NTYyN2U5YWIxMWRhZDcwOWM3ZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzZDE3MWRlNzU0MzFhMDIxYTBkOTRmYTc2ZmFiZjBkNzEzOWM4OThjMWEwYjQ0YjQzY2E2MDkwM2ZhMWI4NDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxMjEyNDgwOGNhNDRhYWEyNDIxNmUxMmY3ODRhZDliM2MzMzFkNWVjYTgyMmY4NjgxNGJhNmQwYWMyMmM4YWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0349df0bf30b4beca503a6a28458b4b4",
+      "statement": "The trajectory judge renders each normalized message into tagged text — a <role> wrapper per message, <tool_call> blocks containing <name> and the raw JSON <arguments> string, and a <tool_result> block with <id> and <content> for messages carrying tool_call_id, messages joined by a blank line — and passes those strings, not message lists, to the shared LLM-as-judge scorer.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/trajectory/llm.ts#L41-L60",
+          "version": "repo-lines-v1:sha256:0dbc3801e77575044ff37601aa0b1ab2af7fd66a351f27ecd24ed5058346e2a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljYWYyMTNkYThmMjU1NWVkMTgyMWEwMTBlZWU5NmU2NjAxOWIwOTM1YzBlMDM5YzkzZjcyYmYxNGU4YjMwYTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2ZTA1YWFjOWMzMjJkYTczMzIyYTQ5YzczNGRlNDI3OGZlNzUyMzQ3YjEzYmU2MTcyNzZlZjRiMjcyNTUyMWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3YjAwMjU2NTc5NjJkZjRjOGQ2MWYwMzcyOTNlNDBjZWQ3N2YwYTY0MDQ5ZDA1MzdiNjFlZjQwNGQwY2Y3NjYifQ"
+        },
+        {
+          "resource": "repo://js/src/trajectory/utils.ts#L208-L235",
+          "version": "repo-lines-v1:sha256:1fdba3ee12ea76b017d72cf286c212cb6047e58a310d09954e3b6ad30c5becce:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczODJkNjRiNTNlMDFmNTAxNTY0ZDlkYmI4N2Y5ZDkzNTkyZDZlOWVkMjliMzhhZGVlNWU2NGRjNDczMDIwM2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyOTkwYzcyYmNiOTlmNGQzMmUwNGYxNzZjM2RlMmUwNjg1YTg3NTViNmRmNjI1ZTM1YTE2MDQxNjg4MmRkNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://python/openevals/trajectory/llm.py#L41-L60",
+          "version": "repo-lines-v1:sha256:7003d07a039f21f9d7b2461b0b807485d35cb31fc326dd6cd7ee4bcacaf85c24:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4MTUyYjA1YjdjZjczNTUwOTExMjZhMjQ0YzRlMTJhODQyMDBiMTcyNWE2NjQyNDFmMzJhNmQwNTRhNTBmNDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzZDE3MWRlNzU0MzFhMDIxYTBkOTRmYTc2ZmFiZjBkNzEzOWM4OThjMWEwYjQ0YjQzY2E2MDkwM2ZhMWI4NDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyMGM4YmRjYmFlYWNmZjA1OTE3MzJiYTk3YzA1MDYzOTE3YWQ4YzZjMDQ4ZTc2ZjI0ZTE5Y2ZjZDdjOGIxNzEifQ"
+        },
+        {
+          "resource": "repo://python/openevals/utils.py#L430-L456",
+          "version": "repo-lines-v1:sha256:3c1d6d6ecab834824143da9b8ef38a71465d732dad5ca2d3dfe81e7a4936fdc4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwZGM5ZGZmNzYzOGRkN2Y0NTkyNjg0ZWZhZTc2MTQ2ZWU0NzFhYjM4ZGQ5MDFmZGFjNGQ2YjNjYzM2NjkwYTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxYzE5YmUyNTRmMjMzNTUxN2FhODM2NGJhYTk3ZDM5ZjRjN2FhODYwMWQxYTg5MzJkNmYwMzdmZDY1MDExNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1NzhlNmM3Y2Y3ZDFjNjcxYmNmYjlhMTQxZDM0ZjhjYzRkMTIxNTFjNWMwNjlmZjU0YWE0MzUyZWUyMDU0YmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1b6ca316f531456db29d31575454cb60",
+      "statement": "The prebuilt trajectory prompts place {outputs} inside a <trajectory> block and {reference_outputs} inside a <reference_trajectory> block, so the tagged-text renderer is prompt-visible; TRAJECTORY_ACCURACY_PROMPT is the reference-free rubric and TRAJECTORY_ACCURACY_PROMPT_WITH_REFERENCE is the default for the judge factory.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/prompts/trajectory/accuracy.ts#L1-L45",
+          "version": "repo-lines-v1:sha256:1e7c774b105976b4bb2550871b84199f8cb70fcef3babe067b285310e46b4750:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhNmFmNGQwNjJjYTBmNzA5NDZmZGI3MTZkMGE4ZmI2NTUzMTBkYjA1Y2ZkY2ZjZjJkOTFjOTRlODZmZGIyZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhZDI5NTI1MzZmYzYwMDBhZDkxNTY2YmQ5NTNmMjViYzk1OTYxMGU4MTFhNTI5YTliZWY4YjRmMDdjMWM4Y2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://js/src/trajectory/llm.ts#L73-L80",
+          "version": "repo-lines-v1:sha256:3c83248da350a0153addfd36765767d9c839358f4f634a5c8489842aaedc4737:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGJlNzViZTBkOGQ1OTY3MGFlZGY5OTc3NmZmNjQwZGE2YTFhOTZlYmNlMDAyNjNkMTEwODY4Njk2ZmNjMDA0YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFhNWM3ZDA0MjAxNWMxZTAxZTI1OTdlNmRkMjgwZTAzYmI3YmM2MTBlZDMyOTAyNGZkMzEyZWJjMDA0MDUyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmNlZWM3NWM0ZTBiODQ0NjQyYmMyNGVlYzM4ZTcxOTQ3YjkwMTM4NDcwM2Y1NWE0NTRiNjM3MjZlYzc2YjVlNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTU2NjAzZjA0YTk5NDQ4N2RiZjU1NGM4YTJjZmIzMTU0Y2MzNjIzODVlNTgwNGE2NDYyZjM1YWQwNDcyYjFiZCJ9"
+        },
+        {
+          "resource": "repo://python/openevals/prompts/trajectory/accuracy.py#L1-L45",
+          "version": "repo-lines-v1:sha256:b16fdc3166d7d6146d2d158b351dd57b7bcac05e3eb78ceeed88bf26aa69dad1:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4YWI5ZGYwZDE4ZjliMjVjOWM3NzQ5NmFkODUxNzg1MTAwZWM4YjgwYmRmYmU1MDU3MTFjN2M1NDc2NjAwMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_75051f1013b741bb82f1afb51e954306",
+      "statement": "The trajectory judge adapter adds only a default feedback key of trajectory_accuracy — used both as the EvaluatorResult key and inside the run name llm_as_trajectory_accuracy_judge — while prompt, judge, model, continuous, choices, useReasoning, fewShotExamples and system are inherited from the shared judge factory, and extra call kwargs such as inputs pass through unmodified so custom prompts can use them.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/trajectory/llm.ts#L73-L106",
+          "version": "repo-lines-v1:sha256:351d73df3c2bb586dea7fabd78a65172145d4028b274a27d902349690b932407:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiZTc1YmUwZDhkNTk2NzBhZWRmOTk3NzZmZjY0MGRhNmExYTk2ZWJjZTAwMjYzZDExMDg2ODY5NmZjYzAwNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjZWVjNzVjNGUwYjg0NDY0MmJjMjRlZWMzOGU3MTk0N2I5MDEzODQ3MDNmNTVhNDU0YjYzNzI2ZWM3NmI1ZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://python/openevals/trajectory/llm.py#L100-L124",
+          "version": "repo-lines-v1:sha256:7f4ff74227744f616de8fae33e6efd0583f5be0749e639c855ede4271022291d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhNjdlZjFmMTdmYjUwNGQ4MDg2ZDE0MmQ3ZjgxZDE2MGMwY2FlOGJjODM0NjJiMzdhYzk4ODc3MDQ0MTVlMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3ODlmMDAxMGE2NTc1MDZhNTBmMWU4NjE2NTUxM2YwN2U2OGVmNDI0ZTQ3NTYyN2U5YWIxMWRhZDcwOWM3ZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViZTgzNGVlZTM5Zjk1YmFiOGI1MDMxNjBkY2JmZDZkM2RkNmRjOGUwODZiOGRmNmM2NzBkYzA1NzFmNDRmOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxMjEyNDgwOGNhNDRhYWEyNDIxNmUxMmY3ODRhZDliM2MzMzFkNWVjYTgyMmY4NjgxNGJhNmQwYWMyMmM4YWYifQ"
+        },
+        {
+          "resource": "repo://python/tests/trajectory/test_trajectory_llm.py#L133-L212",
+          "version": "repo-lines-v1:sha256:90b94d6b6d6f65f7f3f714e9d43370eb3f702c4aa54f9212d36475526d5044eb:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NzIwM2VmY2ZhZjIzZDE3NTNmOWRhZWZkZTk3MjA4YTJlYjc1OWVhNTg2ZGEyN2ZkMmU2YjQwMWRhODEzZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2YzM2OGRmMTgwMmYyODZkMDFlMmNhZWU1OTAwY2U3NDAwZDY2MTk0MmYyZmI1MjY2ZWM5NzIzYmJiZTczZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e947f1a2c5974eef892543964b4b50f6",
+      "statement": "Match evaluators report results under feedback keys of the form trajectory_{mode}_match (for example trajectory_superset_match), derived from the selected trajectoryMatchMode.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/trajectory/match.ts#L83-L96",
+          "version": "repo-lines-v1:sha256:6526700fbfe0453f2869df42e921faa74e1825d72e986d27245a27d33b43b36d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5YjUxZTBhNDhkNjkwNDZiM2Y5YzQzMTk3NGE4ZjVjMTNjMDc4MzBhN2UzYjQzYTAyNDU0YjRkNjMxZTRiY2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwYjE3OGIwYWM2YmNlYTRlOTFiZWZjYjc2OWU1MzFlNTJiMjk5NzVhMzU3MDNjMDcwNDRlOGE1NTk2NjA5N2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://python/openevals/trajectory/match.py#L93-L104",
+          "version": "repo-lines-v1:sha256:1f07c1b96472d304e22a9123103ff45acd7f0e2c2cb68200817a5a505730873d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzYTZjYTljYmU4ZDU4MTAyYWE5ZTlkZGUzNWIyNjY5ZWY3MGMwNDlkMzFjMzQzMTZkM2I3NDYwMTQ1NmJhNzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5YWJjYTA2YTllZWIzOWYxMTYyYjdmZDdhOWFjNTc2YjUzNWQxNzQ3MmUyYWRiN2IwZmI3NTkwNDJkZWVlMzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkMTQ1ZjVhNzgxZTZiNGZmODMwZDM4NjE5YmY0YmRiYmQ3YWUyY2JiZGEzYWFmYjYyOWUxMDQwMWEzZjBlNWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxY2Q0OWM0MTk5MDJjMTEyOWZmYTMxMzA4Nzk1NTk5MzA1MTIxMDFiOWZhNDc3MDkwZDU4NWUyMjNkYzI2MzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_57381d2175834c1a952e04dc9fe74a2c",
+      "statement": "Because the directional helper matches an empty source list vacuously, a model trajectory with no tool calls passes subset and a reference trajectory with no tool calls passes superset; only the ANDed unordered mode requires both sides to be empty together.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/trajectory/subset.ts#L12-L22",
+          "version": "repo-lines-v1:sha256:845b6c1c71d7e481a26bf848f06e199ccdeda38d64a2371a7c646b5f6efea13b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmMmY4ZDExZGQxODE5YzBlZWFhOGZkOTJkMDNhOTgyNjlmYjI0MDRmMmYxY2UxNWUwNTAxNzg4ZDVmYWVlMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhZDQxY2Q4ZDA5MmIwMDI5YjRkNDkwNzc1MTllNjRmNmIxMWZlZmM1MDExN2M5NmJhYTFlNzI1YTNmNzgzNWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5YzhlOTVkNjY2YWIxZTJjMmRiNDYwZTFlMWMzMzgwMzc5MjFiYjBlYWJmNjU1ZTc2MmU4OTA2ZGU3NzA4MDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExZTAzYzBjNTdmNDZlMzNhM2ZjM2JiMGQxNDA0ODFlODBmZDNlNDljOTUzMGI1MjA0MGQwMGYyMTMwOTBhYzYifQ"
+        },
+        {
+          "resource": "repo://js/src/trajectory/utils.ts#L40-L101",
+          "version": "repo-lines-v1:sha256:861f3c54dc3af60a87be2c8caa6af8d9b33e51dacf3449235cc0f7e5db78a3ea:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0ZTIwYjA0M2ZkMzFjZjNlYzQwMTgxMWRiMmNjY2NiN2I5M2NiY2Y1Mzk0NWJhMmI1NDNjMjdmMWY4M2MxYWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhNTI4MDhjODJmZDVkZTM3MDdlM2IxYzQ2N2JmYWM4OGNmM2FjYmZkNjliYmFmYzIxNDgyZTk5MjZjY2RlMmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3ZTcyZWEzOWE2NWU3YjcwOWQyZTJkNDkyNjU4NWI1MDNkNWQzZGMxYWEwNGNkMThiMzQwYThlYzQyZGI5ZjUifQ"
+        },
+        {
+          "resource": "repo://python/openevals/trajectory/utils.py#L89-L141",
+          "version": "repo-lines-v1:sha256:0ec9d5806d40b49e2149c44345ec4ab36c7d85fa544cc9ec1f783a6e230d6149:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5N2JkNjRlMjA1ZWI3YTU1NmRhZTZmYjQ5ODcyZmU5ZGE3ZGQwMzJkMGU2MGJhMGQyMmY2ZDM2ZTliNjY3N2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwZTJhNDY1MDA5NWZhOTVkMGUyYmI0MWIyZGIyOTA5NGQzNDA0ZDI4Y2UxMjMzOWVjODhiYjRiNWM1YmU4ZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjZTYxYjQ2ZjFjZThiMmU5NDNiNmMyYmI4MTc3OTBjMjgyNTg1OThmZDYyNzljMWNlOTljNjU0OTUyNzE5OTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0MWFjYjBiMzg4YTU2ZjFiYTJmNGIxOGUzNTRlNTlkMjAwZGM1NjJhOThlMmFjOTc0NmE0ODA1MTdmMzkzZTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e682539e27de4434be5c0e3ceb5cdc70",
+      "statement": "Each mode previously shipped as its own standalone function (trajectoryStrictMatch/trajectoryUnorderedMatch/trajectorySubset/trajectorySuperset in TypeScript, trajectory_strict_match/trajectory_unordered_match/trajectory_subset/trajectory_superset plus async variants in Python); these are deprecated in favour of the factories, the Python versions emit a DeprecationWarning, and the TypeScript public surface no longer exports them.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/trajectory/index.ts#L1-L9",
+          "version": "repo-lines-v1:sha256:4074e4c6fd87b1174826238f0b85b257ef5b2eb1ace5c77d995450e031aa069e:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTE3NDQyOTA5ODcwM2U2MzRjYzY2NGU0OTc1ZDE0YWM0OTEyNzQ5ZTUxNjI0YWIxYTM1M2JlMjQ3M2Y5YzEwYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzA2Y2YzOWQ3ZDBhYjE1ZTUzZGM1Y2MzZTgxYzhlYjljMjk2MDFhNzdlODg4YTdlMzVjZDYzZmQxMTZmZTZlOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://js/src/trajectory/strict.ts#L92-L131",
+          "version": "repo-lines-v1:sha256:6e5f6ff354dde22ec3095de5538801c58ad845c50b3508870d5d58d732fbfd42:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmMGQxMzk5Mjg4YmY2ODVhZTgzOWJkNzhmYjhhNGMyYWVmZWRiM2U5MmVjMjRkNDQ1MjE3MGUyODFjODg1OWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://python/openevals/trajectory/unordered.py#L45-L76",
+          "version": "repo-lines-v1:sha256:387af70c7e320605b4b0302a201f32423beac9da5a57cac5d944a1037dc08bdc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NDRkYzAwZGIxM2I1YWIxM2Y4YWMwM2MyYTU5NmI4NjQzMGViNjA1OWI4NWMxMDRiYzE0MjM0ZGMzNzBiMDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2ODc0NTJkYmVhNzY2ZWEwNmU1NjM1NWM1NWIzM2I3YzgwNDQzMGQwZTU4Y2RkZmRiNmYwNzE0Zjk2NTNmYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlYjE3ZjY3YTdjMzkzN2RjYzZhNGY4MmU2ZjRhMDJmZTc1ZmJkNThiOTRlODkwNWJiYjUxZTQ4NzViZjQ5ZWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_784ede02fc8e43fe990fde24bbc1e54c",
+      "statement": "The deprecated standalone unordered/subset/superset functions hard-code tool_args_match_mode=\"ignore\" and expose neither a tool-args mode nor overrides, so they cannot express the argument sensitivity the factory supports.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/trajectory/superset.ts#L47-L59",
+          "version": "repo-lines-v1:sha256:469e065eb5be0c351489f61d7305c3982f2b9e4e279b7e116db4caa4d2e7f081:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlMzNkYzczMWU3ZDA3YjFmMGMwNWNmZWJkN2UxOTIyMDIzZTYwNzdiYzBhZTdiYTMwMTQ4ZjUwODMzYTI1YTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyMWVlNWZmZGIzNDdiZDZkOWVkMDNlYmRlNDA2NWExZjMwOTM5MTVjYzgxYjIwNDhkNTBmODRjNjg4M2QzNDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://python/openevals/trajectory/superset.py#L56-L70",
+          "version": "repo-lines-v1:sha256:1a8fcc6ac8a2db8f5f0375deecd8e7d406cd01f671692e61bd321c6c2bd84cc9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllYWI3MGZlZjcwZDE0NmQxNjE2MzI5YmU1MGJmNjI1ZWFiZDU0ZDg1ZGQxMmFkMTdiYzNiMDFhODJmZjljMmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlYjI3MTA1MjgxMjBiNjM4MDliY2M1YjdjMTg0OTE4ZDE4MmQ3NjliNWY2MDNmMTZkM2I2NjAxMWVhNzA3NjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjN2U4ZjM5ZWRhY2I2Mjg2YzFkMGZjOWE1MjM2NTUzM2Q1M2VmYWJhNjEwZDlkZWQwYzJlYTY4YjkyMjI5ZjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_467f108c34c646f997e9f09c083c0bc4",
+      "statement": "The supported public surface of the trajectory package is exactly the factories: the TypeScript package index re-exports only createTrajectoryMatchEvaluator, TrajectoryMatchMode, createTrajectoryLLMAsJudge and the two prebuilt prompts, and the Python package indices re-export only the four factory functions.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/trajectory/index.ts#L1-L9",
+          "version": "repo-lines-v1:sha256:4074e4c6fd87b1174826238f0b85b257ef5b2eb1ace5c77d995450e031aa069e:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTE3NDQyOTA5ODcwM2U2MzRjYzY2NGU0OTc1ZDE0YWM0OTEyNzQ5ZTUxNjI0YWIxYTM1M2JlMjQ3M2Y5YzEwYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzA2Y2YzOWQ3ZDBhYjE1ZTUzZGM1Y2MzZTgxYzhlYjljMjk2MDFhNzdlODg4YTdlMzVjZDYzZmQxMTZmZTZlOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://python/openevals/__init__.py#L1-L19",
+          "version": "repo-lines-v1:sha256:a872831a0f493746a7b953a07a28370a7fb30eb3149c7865dbd9121fbaf239c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5YTU5ZWY0ZDNkZDJiZjA1NmU1ZmU2ZDNlYTVmZDk0ZDExM2U3MzhiMWVkY2NjNzU3OGI2N2FmMjgzNzA0YWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://python/openevals/trajectory/__init__.py#L1-L12",
+          "version": "repo-lines-v1:sha256:9b3542f7f38904099c991385a40578ac7567c6195339dfa91bcad51394fccf7a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlZTlmMTk0NTQyYTMwNTVkMzEwN2NkZDdkNDdiMDViNmM5OTEyNTI2ZWNlN2Q0NTFhM2IxMThjZGEwYzNkNDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-22T06:35:55.214Z"
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:16ca2754eac6947e99e757aa20bccdd87bd55f8e2f556b492a8fd3f586a7f23d",
+  "claims": [
+    {
+      "id": "claim_5e62430f133f4324872bc0af874aa50c",
+      "statement": "OpenEvals' test suites are integration-only: nearly every test drives evaluators against live model providers and LangSmith, and CI runs both suites with OPENAI_API_KEY, LANGSMITH_API_KEY, LANGSMITH_TRACING=\"true\", OPENAI_BASE_URL, GOOGLE_API_KEY, and LangSmith gateway variables injected; locally these variables (plus E2B_API_KEY for sandbox tests and CHAT_LANGCHAIN_API_KEY/ENDPOINT for one multiturn test) gate which tests can pass.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/integration_tests.yml#L160-L172",
+          "version": "repo-lines-v1:sha256:8ec49a0645aab215df76079ae43486418502724d5dd0641216983da7638b1060:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5Y2FiYTA2ZmIwYTZmYWE5ZWJkZjdjYTJjMjk1MTczN2YzNmMzZGFiMmQxMGNhNWNmN2YxZTJmYzIyZTBiZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1YjRmMTRkY2Y4OWYxNDcwYzUyYTI0YzQxZDAwZTc4MzRkZjBmMTg1ZjZiODI2ZjUyYmU0ZDg0NmJiNWU3ZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwZmFjM2NjMWQ4ZmY1YTk1MTUzNmU3ZDQ3Y2U2NDU3ZmYxMmMxYzhkNDkyODkyYTNhZmIxMmVjYmJhOTA5ZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkYWE5YjlkMjliZGVmNDZmNjRjNTdiMDZiYjk2ZTZlOGJkMDgxNzBkZWZjMjFjZThiMTRlOWQ3MTYxODc1ZGUifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/integration_tests.yml#L96-L113",
+          "version": "repo-lines-v1:sha256:58a035a41c9a29c9f47c32de6f6143070e0187b29effa83dcf31324859a698f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0Mzg1YjQxNjg3OWRmZTg1MDBjMjNiZTFmYjQxMGYyMTZhN2NlN2E0Y2UwZDI2MDYzODA0MzkzNjVhOTAzM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiZTJhZmZmMjY2ZGNhMWEyMThhYjZmNjIxNjJjNzEyODk1NGNlNWJlMjQ1YWY3NmQ3ZjQwNDhmYTU1YzYyYzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyY2Y3YzM3ZjE4MDg2ZGM5N2VhODcyYTA5YjYwOWRmMDc3OWFiZjI5OGMwYjYwOWM5YTVmMGE5YTViMWY4NjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0ZjFhMWRiNmVkZWUwYjY1M2I0ZTUxNWM4ZjQzMDAwNDlkMDc4NTRkYjNjZWFiMmEwZjYwYTBiZGFhZWM2OWUifQ"
+        },
+        {
+          "resource": "repo://python/tests/test_llm.py#L154-L165",
+          "version": "repo-lines-v1:sha256:0eba939a4073314cfced8f8fae74a14a46b10b479af306ee931e301d935b5815:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyNGIwOTAyNWRiOGQ4ZWFlMGY1YWRiNzRkMjBlYjBjZGE5NjZjNzA3OTExZmU0Mzc1MGMwZTIxNGUwMWQ2OTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0MDhhNjg2ODhkMWY4NTFiM2Y2NzllNjlhZDYwNGUyOWMxNGM5MTBiNWQ0NWM3NGYyOTMwMzRkNTM1MzkxMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2NGUyN2Q1NzI0NWFmYTA1Y2M2MTAxMTgwY2JhMjZkMjhkYzViNzhlZjczNWJiZjBhYTQxNWU4NDc5NDYyMDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2NGUyN2Q1NzI0NWFmYTA1Y2M2MTAxMTgwY2JhMjZkMjhkYzViNzhlZjczNWJiZjBhYTQxNWU4NDc5NDYyMDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3f703a0503544481af578ccf65248760",
+      "statement": "Python validation is `uv sync` + `uv sync --group dev` (dev group installs pytest, pytest-asyncio, pytest-timeout, pytest-dotenv, and the optional provider/sandbox packages) followed by `uv run pytest tests -v --durations=20`; `uv run ruff format --check .` is a hard gate run before the tests. The `-v` flag makes a timeout banner name its test, and `--durations=20` surfaces tests creeping toward the timeouts.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/integration_tests.yml#L62-L116",
+          "version": "repo-lines-v1:sha256:70533125952d2fda318f43a0bd89c33fe92b47ab38bf77796bacf94ecf82f014:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4OTk5MTEwM2Y2YmE4ODhlM2RlNzY1MWM1YTMwNWM3N2U1NTQ3Njc3M2FiYTgzOTU5MWVjYzViZDBmMmFiMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3OTJjOWI2NTYzZmNkMTU1OWM5Y2QyN2ZjMTNjZDM3OGE4Mzk5NTAxYTc0YzUyZWI4MzI3ZDEzMTEwNzNiOTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0ZjhmYjc5NmI3OTBiZWJhOGYzODM1ZGQyYmZhMzg4Nzc0ZmY4ZDAwYTlmOTRlZTFmYzZiODFjMWIzNWNhNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExNThhODZkMWM0Mzc2YzVmNWY4MjBjYmVjZDMyN2MyYzczZjE3NjQ5Njg0MWNlODdlOTllODUwM2M1ODYxNDEifQ"
+        },
+        {
+          "resource": "repo://python/pyproject.toml#L16-L33",
+          "version": "repo-lines-v1:sha256:ff445f45a25e826a8d7e4bf678ecc580c4fdfd64d5ed2f96901d75761df67d6f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiYjc0OTliMWNlMWM0ZjRiMjUyN2YzYTMyODRjYWM2YjZhMWUzYmY0OTg4YjU2Nzk4MmMzZGM4ZTlhMTdmMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5MTViYjA5YmZkMmI0MDRhZGMwNTFmNmZjZWE4NzM2NDNjMGE4YjRhODYxMGVmMTVkNjc5NjFlOGZiNDg1ZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkMTUwYjE3NDlkNjQ1YzE3YTM3NzQ4ZDBkOTRmNjBmNmIxNGZkZGQ3Mjg5ODM3YTQ0MTllMzIzOGJkYzIxYWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_19710ee8e61e4377a4e63b62babec11a",
+      "statement": "The Python harness contains hangs at three layers: pytest-asyncio runs all async tests and fixtures on one session-wide event loop (asyncio_default_fixture_loop_scope and asyncio_default_test_loop_scope are both \"session\") because provider SDKs cache async HTTP clients process-wide; pytest-timeout fails any single test over 300 seconds using the signal method (failing only the hung test, dumping all thread stacks, and continuing the run); and the CI job carries a 20-minute timeout for hangs outside tests, such as LangSmith uploading results at interpreter exit.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/integration_tests.yml#L44-L49",
+          "version": "repo-lines-v1:sha256:49cbb53f397568e2b84dfbcdd56d6b7a967b8b877ffd6de5f82dd781d4e0d9c2:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWI5NzFlMjEwNDY2MjE5YTJkNmZlY2U2Njg0NTZmYTJhYjA5MDY4NjEwMjNjYjA0ZWI2MjdkMTBjNDEwZmRhNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjk5YTBjYTFmNGVlODkzNzg4ZWRiZTc0NzFkNTcwNjU4MzJmMTM4YjljMGM5MjU4NTQ5YjQ2OGJiMWQzOTU2ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjg0YmY2YWY0YzYxZTVmYjM3MmVjNjk5YjgyZmY2ZDkxZGFkMGQwOTdjZWQ2NjE0YzZjNDk0ZTNkZDA2N2E0YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDhjZmNjMmFhNzdlYTM4YTFkODkwNjM2N2RkMDI3NjA3MTY2ODkwMzQ5OWIxMmI5YWYzYWVlMjk4YzE2MjA4ZSJ9"
+        },
+        {
+          "resource": "repo://python/pyproject.toml#L51-L66",
+          "version": "repo-lines-v1:sha256:35918aa2529473f264d36b7635b1c113336a73fc334d33d147109013d5b1aa67:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5NWI3MTU3YjkxNDE5YjBkYmNkZmI4MDBjNGY5YmZhYTA4ZjE5M2VhYTA0NmI5MzlkMDJlYmMyMzkxODE1N2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OTY0YmM4MjBmZWZlY2M0YWY4ODA2ZjBlNmJiMzQ2MzI4YzYxZDE5Nzg0YjljMWU0NmFlNTE1NDNjZGY0ZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjYmZlM2QwOTE4NDE3NDIyMDhjZWQ1NzZjMDk0MzE0MGE5MTliNGEwNjAzYmIzODFlODFkM2VlMDIyMWE2MjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7e562e1ac2d640d1a41af72fd6fdaea0",
+      "statement": "python/tests/conftest.py patches langsmith's AsyncExperimentResults._process_data to always notify waiters in a finally block, fixing a lost-wakeup bug where a failed background task (e.g. after a transient LangSmith API error) left `async for r in res` waiting forever without raising — previously seen in CI as the Python job stalling at ~24% on test_embedding_similarity_aevaluate with the real error lost.",
+      "evidence": [
+        {
+          "resource": "repo://python/tests/conftest.py#L5-L31",
+          "version": "repo-lines-v1:sha256:f9c2998b3333c72d61f26d406f0524730da8c4ed21b8cddc5c7ecfc5dbb7d2d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliODg0YWRjMDc4N2M1ZWZhYTVkM2E2ZTMxNjIzYjU0NjkwNzhiN2JhOTI4MDZkYjEwMGZiMTA1ODhmMzJmNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzMTdmN2QwMzNlZjAyZjk2YjA1YmZkNDc3MjcyZTM0YTg1MWRkYWZkMzBjNzczNGIyOGNmZmM5MDY4ZjJmNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmZTExMzU4Y2NlOWZiODllZGFiMDgwMmFmYzRhZTQ0YjFkOTA2Y2RkM2FhNzdlY2RkZWViNGJhMzZmZDcyMzIifQ"
+        },
+        {
+          "resource": "repo://python/tests/test_embedding_similarity.py#L84-L100",
+          "version": "repo-lines-v1:sha256:a41744825ab226723cdf6f140410cb1a6f5da659a4c6559b7fd5e28bd35e1966:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3NGIwOWE2OTkxYzI4YmNlNmMyYzcyY2IyNTIyOTk3ODkxMWIwMjliZWY0NGI2ZDlhOWUzMGYxOTA2YzJjN2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3ZjhlNDliOTg1YjExNDU3NTc2NTA5YTQxMTQwYzRlMGU4OWYxYjIwYzYyNzExYTMxN2EzMGQyYmUwMTdkMTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzOTI5MWIxZGEwYjFiYzI1ZTljZWM5MjBjNTA1NzU2NjI4NjIyMmVjNTVhMDhmNDM0ODMyYTczYTYyYmNmMzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d54d8e7fb3634d2eaeb42c5cb947d082",
+      "statement": "tests/conftest.py wraps the constructors of openai.OpenAI/AsyncOpenAI and anthropic.Anthropic/AsyncAnthropic to inject a Timeout(90s read, 10s connect) when the caller passes no timeout, because langchain builds clients with timeout=None which the SDKs treat as no timeout at all (not their 10-minute default); with the SDKs' default 2 retries the worst case ~3×90s stays under the 300s pytest-timeout limit, and clients created with an explicit timeout keep it.",
+      "evidence": [
+        {
+          "resource": "repo://python/tests/conftest.py#L35-L70",
+          "version": "repo-lines-v1:sha256:929af1d1f22b75ada7587a795427dfcfe5d289f84b3c1e6f5433b80630609fb3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhOGZiZTc1ZDE4ZDU3YTE4ODFhZjRiZGFiZGU5YmQzNTQ5ZjMxZTdkNmM2NWVhOTgxNmIzYWZkZjRiNjcyNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmZTExMzU4Y2NlOWZiODllZGFiMDgwMmFmYzRhZTQ0YjFkOTA2Y2RkM2FhNzdlY2RkZWViNGJhMzZmZDcyMzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b87b9e3509f14c7bac414e6ce47bb191",
+      "statement": "The JS harness runs `yarn test` → `vitest run` with setupFiles [\"dotenv/config\"] (loading js/.env) and a global 120-second testTimeout; no test file overrides it (the only per-test override is a 60s timeout on a skipped client.evaluate test in json.test.ts), and the job-level 15-minute CI timeout covers hangs outside tests.",
+      "evidence": [
+        {
+          "resource": "repo://js/package.json#L20-L23",
+          "version": "repo-lines-v1:sha256:c37fa141a99feccded6de6b09dc1542c9b692dadc9cbb05d7045203d09b3b108:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjhhYTExM2NmZjNmNTA3YTY5MWVlYzlhNGYzZDZmMzFlNGJkYTcyOWI2ZTU5ZDliNjQ4ZTg1YTIwOWI1MWIyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWYyYTJlY2MzNWNiOTdkNjU5YzNiMmIwODNkOWIxYzliODk3OTNjNDk1OWQyYzMwMzExYjIwM2FjZDkwYmE5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWM0MjkwZDliZTNjNTlmN2RkOTZkYTVkMWMwMTk3YzQ1YzQ3ZTgzYTViYTAyNzM4ZTRiMzg5MWExOGZjYjMwZiJ9"
+        },
+        {
+          "resource": "repo://js/src/tests/json.test.ts#L1077-L1095",
+          "version": "repo-lines-v1:sha256:08f0621cf57e318291b87a896ef51e4472d395d08ca6d399f827f829d408b44a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0MzY1ZmVkMGQyMGQ4ZGQ3OGMxZTNlZTEyNzI4ZTkxODI0OTVkMTE2MTlmZDY1YmQzMGM1NTNkNWJiNGJjYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2YzE5ZWMxMzAyZTI5NmI0NjJhNjA3MGE5Zjk2MDQ5ZGQ3N2JiNzAwMTgxMjVmMjFkMDFhNTVlNzlhNDE2MDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4MGQyZGQ0ZjI4OWQyNmRjNzU3YzJiNjVhMDZjMzkyMjdhNjcxN2M0YjQ4YjVhMzk3OTJjOWYxMWU0MWFlYTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://js/vitest.config.ts#L1-L8",
+          "version": "repo-lines-v1:sha256:9bf2d7a48074a3db296e7a1763a14db1a9e68785880b94903293d0be1ffe930a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODE3NGU5ZTkwMDM4ZWIzYTBkZDM0ZDMxMzNmODg4ZmEyZWU1MTNkMjI3Y2Y5OTNlMzZlM2M1NzVkNWU5OGRjMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3286f29c81d349c7a402a3c56c98a312",
+      "statement": "JS tests are colocated with source in src/**/tests (src/tests, src/trajectory/tests, src/simulators/tests, src/code/tests, src/code/e2b/tests, src/string/tests); integration tests use langsmith/vitest ls.describe/ls.test wrappers with a fixtures object whose entries become logged test data, while plain vitest describe/test imports run with no LangSmith logging at all.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/code/tests/extraction.test.ts#L1-L1",
+          "version": "repo-lines-v1:sha256:d8afe0e1a1fe7d105969c3f46e3a59e0a56d6a52c8dbd14806936d2225a8f7c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDhhZmUwZTFhMWZlN2QxMDU5NjljM2Y0NmUzYTU5ZTBhNTZkNmE1MmM4ZGJkMTQ4MDY5MzZkMjIyNWE4ZjdjNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDhhZmUwZTFhMWZlN2QxMDU5NjljM2Y0NmUzYTU5ZTBhNTZkNmE1MmM4ZGJkMTQ4MDY5MzZkMjIyNWE4ZjdjNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDA2MTZlNDY4ZWQ1ZDYzMzUxOGYyODAyNThjZGIzOTI3NjVlOWJmNzJkZmFjOTcyNmZiMWM4Zjk0YzRhM2JhZiJ9"
+        },
+        {
+          "resource": "repo://js/src/tests/exact.test.ts#L1-L3",
+          "version": "repo-lines-v1:sha256:1f556155277ee769ed27917fbdd9284eaf5890348b383333fe2e6ccffd9128fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRjMzFjNjEwZjAwZDAwMzE1Mjc3YmM4NDNhZGJjMTIzZTlmMGU1NDExYTY1ODQ3YmU2MDg0ZDY4MGQwNjVmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzk1ZTVhN2UxOWFmNTUwNjQwMTAzNGRkMjJiMjEwNzI1NjM3YWVkMTFhYTg1N2U4MWY0ZjI5M2NhMDc0YmI0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmJkMjdjODBhYWVjNzI4OTM4ZjQyYzZmY2E1Yjg5YzU2ZDIxYjE0MTA2ZjI5ZGUyOGNkNjVhYTE4ODk2MDZiYiJ9"
+        },
+        {
+          "resource": "repo://js/src/tests/llm.test.ts#L1-L19",
+          "version": "repo-lines-v1:sha256:a1caec289d5e834a712ad4e744463913d7f5da25de477b02ab6a776d8ef16e4c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkYzMxYzYxMGYwMGQwMDMxNTI3N2JjODQzYWRiYzEyM2U5ZjBlNTQxMWE2NTg0N2JlNjA4NGQ2ODBkMDY1ZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjNGNkNjRkZDkwZjg5ZTcwMjVkZGJkYjY4YjE2MTFjODBiZWU5NWZlODA5MmEyNTE2YTVjYjBjN2RlMmUzODYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkMTk0MDUxNmVlZDI2NWI2NmVjYTA3NThiM2NjNzY3YzM5NjBmYWY1MzMxZTJmMjQ3NmE0MzliNmE5NzBiYmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_18204963b51043039276f5e3a4defcfc",
+      "statement": "The LLM-as-judge tests in both languages push shared Hub fixtures before running: Python's test_llm.py and test_llm_async.py each define a session-scoped autouse setup_prompts fixture, and JS's llm.test.ts pushes in beforeAll — all three push test-equality, equality-1-message, and the structured simple-equality-structured prompts to LangChain Hub, tolerating 'may already exist' errors, and later tests pull them back.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/tests/llm.test.ts#L19-L100",
+          "version": "repo-lines-v1:sha256:a1f45c84b154f721a17005d549b84f4d1c0a8181b2d5764f212ef1da1aa0f1c5:eyJzZWxlY3RlZExpbmVDb3VudCI6ODIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjNGNkNjRkZDkwZjg5ZTcwMjVkZGJkYjY4YjE2MTFjODBiZWU5NWZlODA5MmEyNTE2YTVjYjBjN2RlMmUzODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5Y2E4OTFiZmY3YWMxZjdjZWFhZTQwZWYwNTEwNjZiZTllZmU0N2I0ZTQyODFlODZjMzE5YmUyYzU1ZWJjZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0MmU2MGUwZGU3MjE2Y2FkMzcyMDQ3OGJmMzRhMDZmOWQxMDI5YThhMWNmMWEwYzA5ZDNkNGRmZjAzODBkOTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmNmFkNDU4YmI2YTdmNjFkM2VkMWI3NzM5OTg1MDdlOWI1ZTgwOTZhZDJhNDYxNjMyMzQ2Yzg3OWRmZDhmNjkifQ"
+        },
+        {
+          "resource": "repo://python/tests/test_llm.py#L18-L118",
+          "version": "repo-lines-v1:sha256:a361f58003593c73b12e331578f44e72702b6273d258d45032ce4c40b1bf6589:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0Njg4MjQ0NzA2OGMzM2IyZjMyZTQ1ZmFjNGNlMWFmYWM0OTgzZGMwNzMwZTZmYTlhMDM3ZWFjOWNmYTIzNzcwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI2ZDBiNzY4ZGQwMzJjYTg1MWQ4NWZiM2FhZjc4YzNiMmM1ZGI3NDRmNjVhMjEwYmQ2YzY5ZTY1ODU0OTVmOGMwIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2MDA2MjRlYWVmZjg2ZWFlNmU1NmUzZGExYTcwZDhhODNhODRmMmE2ZWE5Y2Y3ZTQzOWMwYWU1ZTFkY2RhMzVhIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIyMDhkMTE2NjViOGQ5Mjc4Njk2ZWQxYzkxN2ZhNzUxMDQyOTFjMTE2ZGQ1ZTUyNDIyMmZkOTQ1ODc4MWM4ODE0In0"
+        },
+        {
+          "resource": "repo://python/tests/test_llm_async.py#L18-L19",
+          "version": "repo-lines-v1:sha256:b90ec3148e62cc8c0c4839d1e47111f060f24c75e149bd3ac2d2bfd03f1db8d2:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDY4ODI0NDcwNjhjMzNiMmYzMmU0NWZhYzRjZTFhZmFjNDk4M2RjMDczMGU2ZmE5YTAzN2VhYzljZmEyMzc3MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDlmZDQzOTBiZDk1YjQ0ZDIzNTlhNzhiOTJhYWZmMmM3ZWNlODIzM2YyYTYzNWRhNGYyNzdiMmJlYzg3YzcwNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDc0NDI5N2FlMTNhMWY4ZWQ4MDIwOGE3ZDVlMjQ0N2FlYjA1ZTAzYmVjNWZiOTgxNTk5OTU0YzBlNjNhM2E0ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTA5NTUwYWJiMDg1ZjZhOTAzYmM3YzczYWJmMjg5MjNkMTRmNDJkZTJjOTc3ZTlmZjAxODBlNDllNWY3ZTQ4ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_10755b06e82f4a31999130b23e62061b",
+      "statement": "E2B sandbox test conventions differ by language: Python tests use @pytest.mark.skipif on a missing E2B_API_KEY and build Sandbox(\"OpenEvalsPython\") fixtures (function-scoped for execution tests, module-scoped for typecheck tests); JS tests create one Sandbox per file in beforeAll guarded on process.env.E2B_API_KEY and early-return from each test body when the key is absent, and call Sandbox.create() with no template argument rather than the pinned template.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/code/e2b/tests/execution.test.ts#L8-L15",
+          "version": "repo-lines-v1:sha256:70b185233ce9264e32a814d99f1e55e8f83dd4f7fabb8094f32edb3426e50733:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjVkNGIxNGRiOTdiNjdkYmU4N2RiZGMyZGUyZTVkMTRkZmYwZmQ3NmUzN2FhN2ZhZDdiN2QyN2Y4YjAyOTliNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTkzYTJhYjI0MzE1ZTVkNTJiNzdjMGMzYWI1YWQwMTgxZmU3NjczOWRmODAzMmI1ZDAxMTUyODdiOTViZWU0NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTQ0ZjBmODFkMmZkNDA3MmRhZjk1MjZjNjM3M2QzOTE5YTg2NzQxMzEzNjdlMjJkNjU3MzgwNTY5MWEwNTQyNiJ9"
+        },
+        {
+          "resource": "repo://js/src/code/e2b/tests/typescript.test.ts#L8-L15",
+          "version": "repo-lines-v1:sha256:69f4dfff1ae7c0e3c1f772acdc8d8b1b9f6225484990879d13dab5d85118e89b:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODI0YTI2NzE5YjNlMzgyZDUzOGUwZTdjZGRhZDk4MzZiZWJkZTZiZDA1MjI4MTQ5NjZmZjlmNDUyMzQzNjNkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTUyMGNmNjY4ZmNlNmNhMzQxMmUyYzcyNWI1YTA5MThkZjJhNGM4MGYxZDZlMjE0OWU3M2UxMzU1MDZiZGViOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTQ0ZjBmODFkMmZkNDA3MmRhZjk1MjZjNjM3M2QzOTE5YTg2NzQxMzEzNjdlMjJkNjU3MzgwNTY5MWEwNTQyNiJ9"
+        },
+        {
+          "resource": "repo://python/tests/code/e2b/test_execution.py#L10-L22",
+          "version": "repo-lines-v1:sha256:b75be46c502c37fe56b17ef1b0e3a1cfc7ad6c17c903e6b542f6b5d05467e6f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5MTNjODBkYTViNjQzYzllNjMzYzE2ZmJmNDA4ODBhNmFmOWM0Mjk2YzA1N2Q3ZGI5NTc3MDFmM2FlYjU2NmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyYmYzZjZkYzY0ZTAyMzg0OGJhYTIyNDRjYTFlZTc5YjI2OWMxYzYwNjM1ODQxNDQ2MmFkMDViMTdlNDA3NDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxYzE0MjZiZWE3ZmFiYTA1YTEyYzFlMWM4NjBkYTY3YzYxNzM4ZmZjY2NjYTRmNjc2ZTRiOTI2ZGVhNjZlMDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxZGU1Y2ExOWM0MjA3OWY5MGM2NDNjMTVlYTAwYjUzZTI4NjI1YmI0MDgwYjBhZjdiMmJhZjI2MTgzNTJmYjIifQ"
+        },
+        {
+          "resource": "repo://python/tests/code/e2b/test_typecheck.py#L8-L17",
+          "version": "repo-lines-v1:sha256:69bc6cebe9ddab8a93bde447b86b6bf881681634d3d3775e6117921b3114bfe6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiN2QxMDBlYmMxNmQwYTE3ZTRmMzhlYzI2ZDUxMWEwZDk4MTg5NjJlNDQxNzhiZjEyOTEzNzU5MTk0NTlhYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzMmMyNWY1YWE5OTViMzY4MGYxNjA4NTZiNmJiMTNjNDZjNzQxYjViM2ZjOWNjYzRhMzg3NmI3NjA0NjNkZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwYzhhNTM3NzU2ZWZlMDU4MjUzN2FmMmJmOTk2NTY1ZTRiYjViMzMyYWE0ZDk5MTNmN2U4NmYyMjUxNzUzYWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8188296869174f9690546966bb7b64b8",
+      "statement": "The OpenEvalsPython sandbox template used by Python e2b tests is maintained under sandbox/e2b/python (template name OpenEvalsPython, id v71x59lhtunu3h64sook) and built from the e2bdev/code-interpreter base image with uv and pyright installed — the latter so the in-sandbox pyright typecheck evaluator has its tool.",
+      "evidence": [
+        {
+          "resource": "repo://sandbox/e2b/python/e2b.Dockerfile#L1-L6",
+          "version": "repo-lines-v1:sha256:8e2c96d93229615e8dfba235a16afa9d910cd54cd573ee20bc8dd3780cf1e27d:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjljOWM4NTEyZjhiMjhmODg3YTM1NTdmZjcwYjBmNjExOWZkMjBkMWZhYmFiYmIyODIyMGNmYjhjM2Y2YTQ5ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2UxOGM3N2VjYjNiMzZmMzU1ODkyMjNjMjM5MmIyZmU5NjdjZjY3YmM1NWM5YzFhZmQzMTY2NWEyZTA1Njk4NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://sandbox/e2b/python/e2b.toml#L1-L17",
+          "version": "repo-lines-v1:sha256:eb463bd018f1162ff0c7aba4eaacd41c0d99d9f1d5028d21931a58600b0a040d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0ZmI0NDQyNTJlNTZmMTdjOTBjNDRhMGVlZmQ4M2IyMDNhZTNmYzA4YTVjNDQxYzI2OWNhM2Q5MmNjNTRjM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1YjYyOTYyOWVkMzQ5ZDhlNjBhZGQxODJkNWNkMmRiMjA0ZjBjYjY5NDM1Njg1OTkwYjQxNzY5YmFlYTMxYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_153cfa335d2945d2922a8bf32f1a90bc",
+      "statement": "Several behaviors are pinned by deliberately network-free quiet tests, which are the narrowest validation available: markdown code-block extraction (code/test_extraction.py, code/tests/extraction.test.ts), JSON-match edge cases (unmatched empty records, reordered same_elements records), trajectory matcher invariants (custom tool-args matchers receive output args first in all four match modes, tool_args_match_mode applies consistently across modes, and normalization/evaluation never mutate caller messages), multiturn reasoning-block stripping (reasoning/function_call blocks dropped, tool calls kept, stopping condition sees the cleaned trajectory), and mocked-judge message construction for attachments.",
+      "evidence": [
+        {
+          "resource": "repo://python/tests/code/test_extraction.py#L1-L4",
+          "version": "repo-lines-v1:sha256:1feaccd2916e4b1f7f58881c8b3e7e8238faf549bd35dd2defb1922698575ef0:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzI1YTI5YmIzNDYxZDZiMDMzYTI4ZDJiOWIyMTIzMmE0ODI4NGJmMjdhNGRmMmM3MDFkYzU2NzA3NDdhYWE2MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzM4ZTA5MWQwODMzMGI5NWJkYTFiNDM1NmMyOTk3YTQ4MjVmZWRiZGNkYjBkZWU4ZWUzNWM4YmIwNzU0ZTIzMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjI4MzM5OGFlZTNjNmJkYjFkYTdkNjQxNjIzYjFiNmVlODQwMzNiNGVkNzc1NjZjZGMwOTRlYjE3MjFjMzliMSJ9"
+        },
+        {
+          "resource": "repo://python/tests/simulators/test_reasoning_blocks.py#L1-L68",
+          "version": "repo-lines-v1:sha256:15fcaf33677bf1ff7151e1ce497446f7f616d060aa0a7d472eb90ed94a3dcf0a:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxODVlZDhjNjVlYjY1YjVkMTRiNWZkODM2NzhhOTcyYWRkOWE4YzhjNDAwNGQxMDMzNTg2YmEwMGZmMzcyMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxNTQxYmY5ZTU5NjhmM2JmM2JjNjljZGMxZDQ5ZmQ3YjRjYmIyM2FjMjQ2YzI1NDVmZThiNzJhMjQ2ZDkyNmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://python/tests/test_multimodal.py#L162-L262",
+          "version": "repo-lines-v1:sha256:dfa1bc6dc350ddc9dd7812bdb684841fdde954bd35c2baaaf8ea7b2c6bd81b9b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyYWQ3N2QwYmI0ZGYwMjIxZWU3YjAzYmU0N2JhYmJiYWQ2ZjVlNzUxMWJkMjA4Yzc2Zjc5YzZiNDY4Y2YzMjA0IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJjZDI3NmU5MzdjZTBlNmMwMjI3OGQ5YzI1YTljNTRkZDM2ZWJhZjQ0MzgyNDcyNThhNzM1Y2EyMzcxY2MzZGRkIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI2OWUxYWVmNTZhMDk3YWE3YjhkMjgwNjE4MDc0NWZlMTFlNDE2NDE1ZWEyMzgwNGMwODgyZjhiYTMxMzEwNmVlIn0"
+        },
+        {
+          "resource": "repo://python/tests/trajectory/test_trajectory_input_mutation.py#L1-L79",
+          "version": "repo-lines-v1:sha256:551c1189cec5f977729db587cf5dcae67752ddb15eee75c29eedee5c3c748f5a:eyJzZWxlY3RlZExpbmVDb3VudCI6NzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2MWE5MTEyYTI5MThlMmFiYTAzZTE5YTJmMjIxYTAyN2FiNGI2ZjllOTQ2YTZjMzk4MTRmNTRlMThlMDdkZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4ZmU5MzQwZjdmM2U5YTVhNTM5Y2RjYzdiMGE1NjAxYTRkMjQ2NTYxNDM3YzE5OTY3ODQxZjg5Njc1MmY2ODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1ZTIxYTdlNDJlMmJiMTFmZGU0N2MyNTI5MzE2ZjA0YzEyZmNiYzQ0NGM3YTBhMzhhMGU0NzY0MThiNzkwMTAifQ"
+        },
+        {
+          "resource": "repo://python/tests/trajectory/test_trajectory_matcher_arg_order.py#L26-L70",
+          "version": "repo-lines-v1:sha256:d55ac135c176991e7e9bf5a09934f2c6fdc8efcf0bb20056538a8393c23047f4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTRlNTkyNTQwMTQ2NDU3ZDMxMjEyZGUwNDUzY2IxNmQ2NWNiNTQwYWU4M2E2OWI3MGZiNTc5MWI1ZmYyMGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkZTllMTI0OWU0NGRjNDU1ZTE1M2YyYzQxMGI5OGI5NjIyMzYyMmY0ODhlNTczMDdjNjgxYzk0ODI5YjY0MzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a4d7c7c7d5c347249735583fccbc0b0a",
+      "statement": "Tests skip gracefully when external resources are unavailable: the multimodal fixture pytest.skip()s when the public test image cannot be fetched, E2B tests skip without E2B_API_KEY, one multiturn test skipif's without CHAT_LANGCHAIN_API_KEY/ENDPOINT, the Google voice-judge tests are @pytest.mark.skip (\"temporarily disabled\") with a JS describe.skip mirror, and json.test.ts skips its LangSmith evaluate test — so current live coverage exercises OpenAI models almost exclusively, making GOOGLE_API_KEY and the Anthropic client patching prophylactic.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/tests/multimodal.test.ts#L331-L336",
+          "version": "repo-lines-v1:sha256:3878315ff73f8bc228226b0de9bba222fa917d6bfa1c94c6a763b9ea6bf3dab8:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDhmMjEyZjY1NmZiMWE5NzZmNjc4ZDc3ZjkwZGIxMTdjMTgxOTk3ZTFjOWIxNmU5ZjFiNDQ5Y2EzOTQ1NDQ0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzU5MGE5NDBhZTgwMmU3NDEzNjk0ZDE3Zjg5MTlmOGIwMTk2N2E0ZGQ1ZWI0ZDA0MDM2Y2ZjYzI5MGRiYmNlNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDk3NmE0OWNlMDZjODk4ODY2ZjUwYjk0MTNhZTAxZGNkZWVhOGVlMmY5MDE2Y2FiMTY5YTIzMDQxZDE2YTViOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzA1NzkwNGI4YTkzMTJhNTNkOGVjMzZjZjFlZTFlMDQ3NjliMzVjMzk2YmMwNGI4ZTYxMGIwZjk2YzQzMTQwYiJ9"
+        },
+        {
+          "resource": "repo://python/tests/simulators/test_multiturn.py#L347-L351",
+          "version": "repo-lines-v1:sha256:d4517b64ada42ef1eb37c20309a5ba49f06239c79a19a9ef36d5c0167e96050a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDhjM2UyZjBlMmVkMzg4MDMwMTc4YmE0ZGJiMmNjNjYyZTI2ODFmZTcyNTc2NGJiYzQ4ZDk5ZjQ3NWZjZDUyYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2NiZDU2ZjJmMWFjNzkwYTBiNzFhYjU1ZmZiOGI5MWE3ZTMzMzUxZThlZmUzZWE3YjkxOGZiY2YxYjU5MzZjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmY2NjI4MWU3MDVkNjc5OWVkM2RhOGI2OTIyZmFmYzY0MjIzYzM1NmNkYzkzOTJhMmYxZjI3M2UwMTUzMzFiZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWM1NzY3ODYzZjhlYzc1MWRmZDI4ODk1ZGZiYWE3ZjJkNzM2ZGYzZTI4M2VkM2E1MjM3NWM1OTQ2NjRjZDUwMSJ9"
+        },
+        {
+          "resource": "repo://python/tests/test_multimodal.py#L33-L41",
+          "version": "repo-lines-v1:sha256:747967bd2dffe8af8871d2bbb4add47ba2fa421b123f702005092daf2659ae27:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzZlYWI0Nzc2NDZlZjlkYTUxZmZjM2NlOTI0MDA5NzY1ZTIzZmFkZTc5Y2NmMzkzYTBkNjJlODQ5NmRlNmIyMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGFjNjk3Y2QxYjZhYTM4NjE5NDY2MTAwMjlmMDllNmU4YTA4YWFiN2ViMmFiOTVjZTViMTEzMGQxMDJhMzJmMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTAyNmNlNzI2YzVhYWUzOWU0NTAxNDAzNGMzMDI0MGY1NjJhODA0YWM3OTlkNjVhYzA5ZWNiYzBlYTFlY2QyMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2QxNDY2ZmVkZmZhMTk2MmI4NzgxMzMyM2FiY2Y3NTQ1ODVhZmEwODlhODRmMDRiMDdhODM4MDcwMmRlNjBmZSJ9"
+        },
+        {
+          "resource": "repo://python/tests/test_multimodal.py#L334-L341",
+          "version": "repo-lines-v1:sha256:e4f0d2024aceeb659c908692840444d4a9b66ce2686bdcddfcd466167c57d8f3:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWY0MWUyZTBlOGNmYzY4YzM4ZjgzYWUzNzQ4NjQ5ODE1YTQ5ZWE5MWRmODE3ZTJjNDZiNzZhODRlM2JiODgzOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBjMWYxODhmMTQyZWQ3YTgyNDY4MGIyMDcxNzJjNTUxOWJjNjE0YTQ4ZmRhN2NmMTY3ZWRiOGRkZjc5OTU2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzM0YjY4ZjE1YjJiZGZlMGZiZTg2ZmI0Y2E3ZWJlMjljM2I2MTdhYmY1MTZlOWY0NDdhYzRjMzE3YTAwNmZmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjc1MDA3MDE2ZDlhZTlkMDk1OTYwZWY0MGYzZjc3MTg3OWZlOTUyYmE4MDY1NjI2MjE2NjM2MTkzNTM5N2QxYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c85916ea73d54a7e9f8a5c1e3d095722",
+      "statement": "Validation strategy: behavioral changes must be verified in both language suites (mirrored test trees make the equivalent test findable), prefer the narrowest quiet test that proves the changed behavior, and preserve complete failure output; in CI the test steps run on pushes to main, manual dispatches, and PRs that either touch the language's files or carry the release label (dependabot PRs never run tests), while install and format-check steps always run.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/integration_tests.yml#L12-L39",
+          "version": "repo-lines-v1:sha256:79e50753a8f17f2c524e2a600967ba1a2c67bb3c0860cb7dd0cbad07c244e875:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MjYyNDdlZGUwMDZlOWJkYWI5YzY4NTA3Mjg0MjVkMWI0MTY2Y2FmNWNhYzUwY2YwOTU1YzQ0ZDI0YzFhOGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlYWUyYWRkOTRkNmQ1NDA3YmRmNTMyMjQ1YWYwZGE4OTYxNzgxZGY0MGY5NTNhYzZiNDljM2JmNjM2NjkxYzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1NGNlYzIxMDg0MDk4ODllZTc3ODg5YTJhY2VjYjgzODRhOGMzNDEyMGNiYzE4NmRkNzdmYzI5YTRhYjM5MDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY3N2E2ZTVlZWQ0NmNhZDk1N2YwMjkzMDYxMzdkZDA5MDA1MTgxOWUwMjE3ZjVmZGU5NjRhMGM0NDhlNWUxYmQifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/integration_tests.yml#L84-L95",
+          "version": "repo-lines-v1:sha256:4d24870160c18ba9f3623625bbb323a87a864ddffd5e6a108b203d15dc2d225d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2OWU0ZjJmNGYwYmMyMTk3YzJmNDY5NTllNWI0Mzc0MGIxYWU0YWE1Nzc4NWUwYWY5ZWQ1ZDI2MjdiNjJkNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiODNhNGIyZjQxNzQ2ZGUzNGIyOWNiZWUzZGJhNjE1Yzc3N2U5MjIzNzc5Zjk5NzE1MmM4NmFkNmJiMGVlMjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExNThhODZkMWM0Mzc2YzVmNWY4MjBjYmVjZDMyN2MyYzczZjE3NjQ5Njg0MWNlODdlOTllODUwM2M1ODYxNDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkZTE2NDdjMGQxZjIxN2Q4Y2ZmNzZlODRlMDlkODQyMmQ2MzNjMDQ1ZTc3MjRjOWRjM2E3NTI3NmU4MTNhMWEifQ"
+        },
+        {
+          "resource": "repo://AGENTS.md#L10-L11",
+          "version": "repo-lines-v1:sha256:31c9d0b435430c5e9eef6f46f7fdba2f09e4678b6f12ac481a0ddae1b104ff30:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDc1NTNiMGQ1MmViODI0ZWY0MWU3NmJmNDViNTYyZjFjZTQ4M2ExMjYzZjRmZmI0M2IxMWIwOWEwNzI4NThiYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmNiM2Q0YTQ2NjliZGM3YTQwZDk4MDc3MzVkZjYwOGJmZTMxZDM4NjA2N2M5OTliNzUwYWFjNjMyYzFiNmQzMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTAyZDFlNjcyNTU4MTg3NTZjYjYyYmUxNGViZDVjMWI1M2FlYmQxOGZhZTVkNWMyMGVkYWNiYWZiYjdjZTMzZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjA3OTQ1NGEwZWE3NWRmOTMzMjU1MzRjYzVlNmNlYTlhYjc5MThmMjJmYmY5MmFkMDcxNTBlYmZmYjM4NzZiYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_721e8308dc494b41a4606686a67945ae",
+      "statement": "The test trees map subsystem-for-subsystem across languages so agents can pick the narrowest validation: test_llm(.py/.test.ts) for the judge engine, test_json(.py)/json*.test.ts for JSON match, tests/trajectory vs src/trajectory/tests for match modes and invariants, tests/code + tests/code/e2b vs src/code/tests + src/code/e2b/tests for extraction and sandboxes, tests/simulators vs src/simulators/tests for multiturn, test_multimodal(.py/.test.ts) for attachments, and the prompts test files for prebuilt prompt behavior.",
+      "evidence": [
+        {
+          "resource": "repo://js/src/tests/llm.test.ts#L1-L13",
+          "version": "repo-lines-v1:sha256:65cd3dc5666168b3b76f87f0d6c048c6c699f7d86cb6d962039bdf743741fe5f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkYzMxYzYxMGYwMGQwMDMxNTI3N2JjODQzYWRiYzEyM2U5ZjBlNTQxMWE2NTg0N2JlNjA4NGQ2ODBkMDY1ZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlMDQ5YWQzYmZhODRiOWFkMjJkNGQ1OTIxNzY0YzUyYTE2MTRlYzU3NjNiZjM3MTgzZmQwZGRhMzVlNDA1YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjOWFmZDkxMmY0OTgzNjFmYjI3ZDdmNmZmMmRlNDE2NTU1NTcwNzlkYzU5NDFkN2VmMmI5YzA5MWI1N2U5NzYifQ"
+        },
+        {
+          "resource": "repo://js/src/trajectory/tests/trajectory.test.ts#L1-L6",
+          "version": "repo-lines-v1:sha256:292d7bdbdb66a44e3da5990ca7cf1f7571565efa46f8650a304a9a9f17c5587f:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODNlZTVjNWIwZjE0Y2M5YWM5Njk5NTFlMzRjZDJiNzYwODFjMmQ3OTM5YWIwOGJhNmNkODI2NmY4ODU0ZTJkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmI5OWI1YmJjNTk2OTA0NGU1NTFmYjY0ZWM5NDk0MDJlMzQxMmI0OTJiYjljZjE1MTQxZTczMWQ2ZTgzNWQwZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTljNGExMjI2NGVmMDAzYjIzZTUzOTFjOTRhMTk5NjQzYWQzNDFjNmJlMmRmMjZmMTdhYWYwNDVhMmFmNjZmNSJ9"
+        },
+        {
+          "resource": "repo://python/tests/test_llm.py#L1-L14",
+          "version": "repo-lines-v1:sha256:3c573384bccccdacfd9ac90330d56056e186e821839026908e0b4ff0b4ef8087:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2MWE5MTEyYTI5MThlMmFiYTAzZTE5YTJmMjIxYTAyN2FiNGI2ZjllOTQ2YTZjMzk4MTRmNTRlMThlMDdkZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkZDA1MmExZGRhOTVjOWE4Y2M2MWJhMWM5NDU4NTA4MjBiYzcxNmRmNzMxMzdiMzlkZGZjMjNjMWExM2E5YjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwMDYyNGVhZWZmODZlYWU2ZTU2ZTNkYTFhNzBkOGE4M2E4NGYyYTZlYTljZjdlNDM5YzBhZTVlMWRjZGEzNWEifQ"
+        },
+        {
+          "resource": "repo://python/tests/trajectory/test_trajectory.py#L1-L12",
+          "version": "repo-lines-v1:sha256:e818f0175a7173f26f00a9641601adae49474df1d0163235d98e2d29aadd94a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiOWVhZjZiYjZjYzM5ZTcwNjY5ZmIyMzBkNzQxZGQ3M2MxYzA1ZjNhODhhZmMyMmU3ZTk2ZWJlNTU2MGQ1M2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmMzQ1ODNhNTk4NzY3YmY1NmFlZmViNjVlMjAzM2ExNjUxY2M0YzhkN2U2ZjBhZjNlNWNmZDMyOTNmOTMzYjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwMjA5YzZhYjI2M2IxYWU4YTU1YTAzMjA1NDYyZmZmYzZmZDA2MGRmNGMyZTZlNDNkMDI5N2EyMTUwZjMyMTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b6996c349b4d4193a25d5e5a11cdc356",
+      "statement": "The Python CI job runs a 3.13 matrix and exports UV_PYTHON=$matrix.python-version because python/.python-version pins 3.11 for local development and uv would otherwise prefer it over the setup-python interpreter.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/integration_tests.yml#L44-L56",
+          "version": "repo-lines-v1:sha256:85ce5f181fefe4613ed920950ef45d0a6ddfa6f3b1fee8efb46802f451abb539:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiOTcxZTIxMDQ2NjIxOWEyZDZmZWNlNjY4NDU2ZmEyYWIwOTA2ODYxMDIzY2IwNGViNjI3ZDEwYzQxMGZkYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3YmRlMzYwMTI3OGI0NDFhOGMyMmMyYWExODI5NTRmYjc3OGZkMjRhZWQ4NDQ5NGQ4NWQ1ZTMyZDc2YTgwZGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4NGJmNmFmNGM2MWU1ZmIzNzJlYzY5OWI4MmZmNmQ5MWRhZDBkMDk3Y2VkNjYxNGM2YzQ5NGUzZGQwNjdhNGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY3NjQwNDA3MDdhMTUxM2UzYTEyZjAwNmYxOGNkZmMyYjhjMTVhMWEwMWVjMDY3MjA1ZmFiNDlkOWFmOTcxYWQifQ"
+        },
+        {
+          "resource": "repo://python/.python-version#L1-L1",
+          "version": "repo-lines-v1:sha256:49a506dd32096b010d75205acf3430c9ae6c40351888129499e5a5e487126c93:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDlhNTA2ZGQzMjA5NmIwMTBkNzUyMDVhY2YzNDMwYzlhZTZjNDAzNTE4ODgxMjk0OTllNWE1ZTQ4NzEyNmM5MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDlhNTA2ZGQzMjA5NmIwMTBkNzUyMDVhY2YzNDMwYzlhZTZjNDAzNTE4ODgxMjk0OTllNWE1ZTQ4NzEyNmM5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-22T09:30:22.580Z"
+  }
+}

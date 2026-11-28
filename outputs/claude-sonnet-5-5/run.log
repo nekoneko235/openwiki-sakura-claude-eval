@@ -1,0 +1,43 @@
+
+─── OpenWiki telemetry ─────────────────────────────────────────
+
+OpenWiki collects anonymous, aggregate usage data: which command
+you run (init or update), the brain mode and model provider you
+set up, whether runs succeed or fail (and a general error
+category), and which connectors you configured. No file
+contents, repository data, credentials, prompts, model output,
+IP address, or personal information are ever collected.
+
+Opt out anytime: set OPENWIKI_TELEMETRY_DISABLED=1 (or
+DO_NOT_TRACK=1). Add it to
+/tmp/openwiki-cfg-claude-sonnet-5-5-frxa2cau/.env to make it
+permanent.
+
+To see what data we capture, add the --telemetry-file=<path> to
+any run.
+────────────────────────────────────────────────────────────────
+
+Ingesting from LangSmith…
+LangSmith is not configured for this repository.
+Planning repository wiki
+Documenting page 1 of 20 · /openwiki/architecture/code-evaluators.md
+Documenting page 2 of 20 · /openwiki/architecture/evaluator-core.md
+Documenting page 3 of 20 · /openwiki/architecture/graph-evaluators.md
+Documenting page 4 of 20 · /openwiki/architecture/llm-as-judge.md
+Documenting page 5 of 20 · /openwiki/architecture/multiturn-simulators.md
+Documenting page 6 of 20 · /openwiki/architecture/repository-layout.md
+Documenting page 7 of 20 · /openwiki/architecture/structured-data-and-string-evaluators.md
+Documenting page 8 of 20 · /openwiki/architecture/trajectory-evaluators.md
+Documenting page 9 of 20 · /openwiki/concepts/messages-and-attachments.md
+Documenting page 10 of 20 · /openwiki/concepts/prompt-library.md
+Documenting page 11 of 20 · /openwiki/integrations/e2b-sandbox.md
+Documenting page 12 of 20 · /openwiki/integrations/langsmith.md
+Documenting page 13 of 20 · /openwiki/integrations/model-providers.md
+Documenting page 14 of 20 · /openwiki/operations/ci-and-release.md
+Documenting page 15 of 20 · /openwiki/operations/readme-generation.md
+Documenting page 16 of 20 · /openwiki/testing/test-strategy.md
+Documenting page 17 of 20 · /openwiki/workflows/adding-an-evaluator.md
+Documenting page 18 of 20 · /openwiki/workflows/code-evaluation.md
+Documenting page 19 of 20 · /openwiki/workflows/multiturn-simulation.md
+Documenting page 20 of 20 · /openwiki/quickstart.md
+Finalizing repository wiki
