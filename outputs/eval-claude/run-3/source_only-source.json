@@ -1,0 +1,919 @@
+{
+  "condition": "source_only",
+  "model_slug": "source",
+  "claude_model": "global.anthropic.claude-sonnet-5-5",
+  "judge_model": "global.openai.gpt-6.2-sol",
+  "openwiki_mcp": false,
+  "explicit_wiki_prompt": false,
+  "summary": {
+    "question_count": 18,
+    "error_count": 0,
+    "fact_recall_mean": 0.927315,
+    "groundedness_mean": 0.65873,
+    "abstention_mean": 1.0,
+    "tool_call_count_sum": 56,
+    "input_tokens_sum": 140,
+    "cache_creation_input_tokens_sum": 101652,
+    "cache_read_input_tokens_sum": 1413687,
+    "output_tokens_sum": 32854,
+    "total_tokens_sum": 1548333,
+    "num_turns_sum": 74,
+    "wiki_read_count_sum": 0,
+    "source_read_count_sum": 33,
+    "total_cost_usd_sum": 0.724319,
+    "duration_sec_sum": 273.098
+  },
+  "questions": [
+    {
+      "question_id": "cov-01",
+      "condition": "source_only",
+      "model_slug": "source",
+      "claude_model": "global.anthropic.claude-sonnet-5-5",
+      "answer": "LLM-as-a-Judge 評価器は、Python と TypeScript の両方で同じ構成になっています。\n\n## コア実装\n\n| | Python | TypeScript |\n|---|---|---|\n| 評価器の本体 | `python/openevals/llm.py` | `js/src/llm.ts` |\n| 公開エントリポイント | `create_llm_as_judge` (564行目)、`create_async_llm_as_judge` (672行目) | `createLLMAsJudge` (556行目からオーバーロード、実装は596行目) |\n| 内部スコアラー | `_create_llm_as_judge_scorer` (156行目)、`_create_async_llm_as_judge_scorer` (360行目) | `_createLLMAsJudgeScorer` (230行目) |\n| 補助関数 | `_append_few_shot_examples`、`_construct_default_output_json_schema`、`_stringify_prompt_param` | `isZodSchema`、型 `LLMAsJudgeStructuredOutputOptions` と `LLMAsJudgeScorer` |\n\nPython は同期版と非同期版を別々の関数として実装しています。TypeScript は1つの実装です。\n\n### 派生・特化版の実装\n\n- Python: `python/openevals/code/llm.py`、`python/openevals/trajectory/llm.py`\n- TypeScript: `js/src/code/llm.ts`、`js/src/trajectory/llm.ts`\n- 再エクスポート: `python/openevals/__init__.py`、`js/src/index.ts`\n\n## 組み込み評価プロンプトの集約先\n\n- Python: `python/openevals/prompts/`。`__init__.py` が各サブパッケージから再エクスポートします。\n- TypeScript: `js/src/prompts/`。`index.ts` が各ファイルから再エクスポートします。\n\nサブディレクトリは両言語で共通です。`quality`、`rag`、`safety`、`security`、`trajectory`、`conversation`、`image`、`voice` があります。\n\n- プロンプトを追加または改名する場合は、各ファイルに加えて、この集約ファイル(`__init__.py` と `index.ts`)も更新してください。\n- 両言語の対応は手作業で保つ構成に見えます。片方だけ直すと食い違うので、変更は必ず両方に反映してください。\n\n## 主要テストファイル\n\n**コアの振る舞い**\n- Python: `python/tests/test_llm.py`、`python/tests/test_llm_async.py`、`python/tests/test_multimodal.py`\n- TypeScript: `js/src/tests/llm.test.ts`、`js/src/tests/llm_structured_output_options.test.ts`、`js/src/tests/multimodal.test.ts`\n\n**プロンプト別**\n- Python:\n  - `python/tests/test_correctness.py`\n  - `python/tests/test_conciseness.py`\n  - `python/tests/test_hallucination.py`\n  - `python/tests/test_answer_relevance.py`\n  - `python/tests/test_plan_adherence.py`\n  - `python/tests/test_toxicity.py`\n  - `python/tests/test_rag.py`\n  - `python/tests/test_security_prompts.py`\n  - `python/tests/test_trajectory_prompts.py`\n- TypeScript:\n  - `js/src/tests/quality_prompts.test.ts`\n  - `js/src/tests/rag.test.ts`\n  - `js/src/tests/security_prompts.test.ts`\n  - `js/src/tests/trajectory_prompts.test.ts`\n\n**派生版**\n- Python: `python/tests/code/`、`python/tests/trajectory/`\n- TypeScript: `js/src/code/tests/llm.test.ts`、`js/src/trajectory/tests/trajectory_llm.test.ts`\n\nPython の共通フィクスチャは `python/tests/conftest.py` にあります。これらのテストの多くは実際の LLM を呼び出すので、API キーが必要になる可能性があります。テストの実行はまだ試していません。",
+      "fact_recall": 1.0,
+      "groundedness": 1.0,
+      "abstention": null,
+      "tool_call_count": 3,
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 5241,
+      "cache_read_input_tokens": 80186,
+      "output_tokens": 1797,
+      "total_tokens": 87232,
+      "total_tokens_k": 87.232,
+      "total_cost_usd": 0.0391071,
+      "num_turns": 4,
+      "wiki_read_count": 0,
+      "source_read_count": 2,
+      "duration_sec": 14.484,
+      "session_id": "87e70c0c-1966-45b1-b574-f2effc79243c",
+      "tool_traces": [
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "ls && grep -rIl -i -E \"llm.?as.?a.?judge|llm_judge|LLMJudge|llmasajudge\" --exclude-dir=node_modules --exclude-dir=.git . | head -50"
+          },
+          "output_chars": 117
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "cd /workspace; head -40 README.md; ls js js/src python python/src/* 2>/dev/null | head -80; grep -rIl -i -E \"llm.?classifier|LLMClassifier|judge\" --exclude-dir=node_modules --exclude-dir=.git . | head -40"
+          },
+          "output_chars": 2769
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "cd /workspace; ls js/src/prompts python/openevals/prompts; cat js/src/prompts/index.ts | head -30; head -20 python/openevals/prompts/__init__.py; ls python/tests js/src/tests; grep -n \"^def \\|^async def \\|^export \" python/openevals/llm.py js/src/llm.ts"
+          },
+          "output_chars": 3920
+        }
+      ],
+      "stage1_reasoning": "",
+      "stage2_reasoning": ""
+    },
+    {
+      "question_id": "cov-02",
+      "condition": "source_only",
+      "model_slug": "source",
+      "claude_model": "global.anthropic.claude-sonnet-5-5",
+      "answer": "すべて `/workspace` 以下にあります。\n\n## Python 版 (`python/`)\n- **実行評価器**: `python/openevals/code/e2b/execution.py`\n- **型チェック評価器 (pyright)**: `python/openevals/code/e2b/pyright.py`\n- **パッケージ初期化**: `python/openevals/code/e2b/__init__.py`\n- **サンドボックス内ヘルパー定義**: `python/openevals/code/e2b/sandbox/files.py`\n- **テスト** (`python/tests/code/e2b/`):\n  - `test_execution.py`、`test_execution_async.py`\n  - `test_typecheck.py`、`test_typecheck_async.py`\n\n## TypeScript 版 (`js/`)\n- **実行評価器**: `js/src/code/e2b/execution.ts`\n- **型チェック評価器**: `js/src/code/e2b/typescript.ts`\n- **エクスポート**: `js/src/code/e2b/index.ts`\n- **サンドボックス内ヘルパー定義**: `js/src/code/e2b/sandbox/files.ts`\n- **テスト** (`js/src/code/e2b/tests/`):\n  - `execution.test.ts`\n  - `typescript.test.ts`\n\n## サンドボックスイメージ (`sandbox/e2b/`)\n- `sandbox/e2b/python/e2b.Dockerfile`: イメージ定義\n- `sandbox/e2b/python/e2b.toml`: E2B テンプレート設定\n- `sandbox/e2b/package.json`、`yarn.lock`: 依存関係\n\n## 関連する設定・ドキュメント\n- 依存・ビルド設定: `python/pyproject.toml`、`js/package.json`、`js/langchain.config.js`\n- ドキュメント: ルートの `README.md`、`python/README.md`、`js/README.md`\n- `.github/dependabot.yml` にも E2B への言及があります。\n\n`sandbox/e2b/` に置かれているのは Python 用のイメージ (`python/`) だけです。TypeScript 版用のイメージ定義は見当たりませんでした。TypeScript 側は `files.ts` でサンドボックスに書き込む内容を管理しているようです。変更するときは、Python 版と TypeScript 版の `files.py` と `files.ts` を揃えて直す必要があるかもしれません。",
+      "fact_recall": 1.0,
+      "groundedness": 0.3333333333333333,
+      "abstention": null,
+      "tool_call_count": 2,
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 2604,
+      "cache_read_input_tokens": 59225,
+      "output_tokens": 1163,
+      "total_tokens": 62998,
+      "total_tokens_k": 62.998,
+      "total_cost_usd": 0.024074500000000006,
+      "num_turns": 3,
+      "wiki_read_count": 0,
+      "source_read_count": 1,
+      "duration_sec": 11.234,
+      "session_id": "de76d0ae-4337-435c-ad84-a867f916573f",
+      "tool_traces": [
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "grep -rIl -i \"e2b\" --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=.venv --exclude-dir=dist . 2>/dev/null | head -50; echo ---; find . \\( -path ./node_modules -o -path ./.git -o -name node_modules \\) -prune -o \\( -iname \"*e2b*\" -o -iname \"*sandbox*\" \\) -print 2>/dev/null | head -50"
+          },
+          "output_chars": 921
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "cd /workspace; ls -R python/openevals/code/e2b js/src/code/e2b python/tests/code/e2b sandbox -I node_modules -I __pycache__ | head -60"
+          },
+          "output_chars": 490
+        }
+      ],
+      "stage1_reasoning": "",
+      "stage2_reasoning": "一覧によって確認できるファイルの存在と、ソース本文を読まないと確認できない実装上の役割を区別した。"
+    },
+    {
+      "question_id": "cov-03",
+      "condition": "source_only",
+      "model_slug": "source",
+      "claude_model": "global.anthropic.claude-sonnet-5-5",
+      "answer": "リポジトリは Python 版（`python/openevals`）と JS 版（`js/src`）の2実装です。Trajectory 評価を変更するなら、両方を揃える必要があります。\n\n## 1. Python (`python/openevals/`)\n\n**ルールベース比較（`trajectory/`）**\n- `match.py`: 統合エントリポイント。モード（strict、unordered、subset、superset）を切り替えます。\n- `strict.py`: 完全一致で、順序も見ます。\n- `unordered.py`: 順序を無視して一致を見ます。\n- `subset.py`: 出力が参照のサブセットかを見ます。\n- `superset.py`: 出力が参照のスーパーセットかを見ます。\n- `__init__.py`: 公開 API の export です。\n\n**LLM 判定**\n- `trajectory/llm.py`: `create_trajectory_llm_as_judge` と `create_async_trajectory_llm_as_judge` を定義します。`_format_inputs` もここにあります。\n- `prompts/trajectory/accuracy.py`: 精度評価のプロンプトです。\n- `prompts/trajectory/tool_selection.py`: ツール選択評価のプロンプトです。\n- `prompts/trajectory/__init__.py` と `prompts/__init__.py`: プロンプトの export です。\n\n## 2. JS (`js/src/`)\n\n- ルールベース比較: `trajectory/{match,strict,unordered,subset,superset}.ts` と `trajectory/index.ts`\n- LLM 判定: `trajectory/llm.ts`。`createTrajectoryLLMAsJudge` を定義し、プロンプトを再 export しています。\n- プロンプト: `prompts/trajectory/{accuracy,tool_selection}.ts` と `prompts/index.ts`\n- 公開面: `index.ts` と `types.ts`\n\n## 3. 共通ユーティリティ\n\n**Python**\n- `trajectory/utils.py`: 中核のユーティリティです。\n  - メッセージ正規化: `_convert_to_openai_message`、`_normalize_to_openai_messages_list`、`_normalize_tool_call`、`_extract_tool_calls`\n  - 比較ロジック: `_is_trajectory_superset`、`_exact_match`、`_subset_match`、`_superset_match`、`_ignore_match`\n  - マッチャ生成: `_get_matcher_for_comparison_mode`、`_get_partial_matcher_on_keys`、`_get_matcher_for_tool_name`\n- `types.py`: `ChatCompletionMessage` などの型です。\n- `utils.py`: `_run_evaluator` などの評価実行の共通処理です。\n- `llm.py`: LLM-as-judge の共通基盤です。\n\n**JS**\n- `trajectory/utils.ts`: `_isTrajectorySuperset`、`_getMatcherForToolName`、`_chatCompletionMessagesToString` を持ちます。\n- `utils.ts`: `_runEvaluator`、`_normalizeToOpenAIMessagesList`、`_deepEqual` を持ちます。\n- `llm.ts`: LLM-as-judge の共通基盤です。\n\n**影響が広がる点**\n`trajectory/utils.py` は次のファイルから参照されています。\n- `llm.py`\n- `utils.py`\n- `simulators/multiturn.py`\n- `trajectory/` 配下の各ファイル\n\nメッセージの正規化を変えると、simulators にも影響します。\n\n## 4. 確認すべきテスト\n\n**Python (`python/tests/`)**\n- `trajectory/test_trajectory.py`: ルールベース比較（同期）\n- `trajectory/test_trajectory_async.py`: ルールベース比較（非同期）\n- `trajectory/test_trajectory_llm.py`: LLM 判定（同期）\n- `trajectory/test_trajectory_llm_async.py`: LLM 判定（非同期）\n- `trajectory/test_trajectory_matcher_arg_order.py`: マッチャの引数順\n- `trajectory/test_trajectory_input_mutation.py`: 入力が破壊されないこと。`utils` を直接参照しています。\n- `test_trajectory_prompts.py`: プロンプト\n- `test_plan_adherence.py`: 関連の可能性があるので、念のため確認してください。\n- `simulators/test_multiturn.py` と `simulators/test_reasoning_blocks.py`: 共通ユーティリティの変更時に確認します。\n- `conftest.py`: フィクスチャ\n\n**JS (`js/src/`)**\n- `trajectory/tests/trajectory.test.ts`: ルールベース比較\n- `trajectory/tests/trajectory_llm.test.ts`: LLM 判定\n- `trajectory/tests/matcher_arg_order.test.ts`: マッチャの引数順\n- `tests/trajectory_prompts.test.ts`: プロンプト\n- `simulators/tests/multiturn.test.ts` と `simulators/tests/reasoning_blocks.test.ts`: 共通ユーティリティの変更時に確認します。\n\n## 5. 補足\n\n- `README.md`、`python/README.md`、`js/README.md` に Trajectory の説明があります。API や挙動を変えたら更新してください。\n- `python/openevals/graph/__init__.py` も \"trajectory\" を含みます。内容は未確認です。\n- 私が実際に読んだのは、grep の結果と `utils` および `llm` のシグネチャだけです。`match.py` などの内部実装は読んでいないので、変更前に確認してください。\n\n変更の具体的な内容を教えてもらえれば、影響範囲をさらに絞り込めます。",
+      "fact_recall": 0.875,
+      "groundedness": 0.8571428571428571,
+      "abstention": null,
+      "tool_call_count": 2,
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 4959,
+      "cache_read_input_tokens": 59429,
+      "output_tokens": 2375,
+      "total_tokens": 66769,
+      "total_tokens_k": 66.769,
+      "total_cost_usd": 0.0421024,
+      "num_turns": 3,
+      "wiki_read_count": 0,
+      "source_read_count": 1,
+      "duration_sec": 16.57,
+      "session_id": "1e675494-bce3-44c5-b6dd-5076dcf6710c",
+      "tool_traces": [
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "ls && grep -rIl -i \"trajectory\" --exclude-dir=node_modules --exclude-dir=.git . | head -100"
+          },
+          "output_chars": 1859
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "cd /workspace; grep -n \"^def \\|^async def \\|^from \\|^import \" python/openevals/trajectory/utils.py python/openevals/trajectory/llm.py | head -60; echo ---; grep -n \"^export\\|^import\" js/src/trajectory/utils.ts js/src/trajectory/llm.ts | head -40; echo ---; grep -rn \"trajectory.utils\\|trajectory/utils\\|_normalize_to_openai\\|_is_trajectory\" --include=*.py --include=*.ts -l . | grep -v node_modules; ls python/tests js/src/tests"
+          },
+          "output_chars": 4767
+        }
+      ],
+      "stage1_reasoning": "",
+      "stage2_reasoning": ""
+    },
+    {
+      "question_id": "cov-04",
+      "condition": "source_only",
+      "model_slug": "source",
+      "claude_model": "global.anthropic.claude-sonnet-5-5",
+      "answer": "`json_match` は Python と TypeScript にそれぞれ実装があります。どちらも LLM スコアラーを内部で呼び出しています。\n\n## 実装ファイル\n**Python:** `python/openevals/json/match.py`\n- 同期版は `create_json_match_evaluator`(455 行目付近)、非同期版は `create_async_json_match_evaluator`(791 行目付近)です。\n- 補助関数は `_validate_parameters`(44 行目)、`_prepare_parameters`(68 行目)、`_aggregate_results`(326 行目)です。\n- `python/openevals/json/__init__.py` が再エクスポートしています。\n\n**TypeScript:** `js/src/json/match.ts`\n- `createJsonMatchEvaluator`(551 行目付近)が本体です。\n- 型は `JsonMatchEvaluatorOptions`、`JsonMatchEvaluatorParams`、`JsonMatchEvaluator` です。\n- `js/src/index.ts` からエクスポートされています。\n\n## 依存している LLM スコアラー\nLLM スコアラーは、どちらも `llm_keys` に該当するキーだけを LLM で採点するときに使われます。\n\n| 言語 | スコアラー | 定義元 | 使用箇所 |\n|---|---|---|---|\n| Python(同期) | `_create_llm_as_judge_scorer` | `python/openevals/llm.py` | `match.py` の 541 行目と 633 行目 |\n| Python(非同期) | `_create_async_llm_as_judge_scorer` | `python/openevals/llm.py` | `match.py` の 877 行目と 968 行目付近 |\n| TypeScript | `_createLLMAsJudgeScorer` | `js/src/llm.ts`(`../llm.js` として import) | `match.ts` の 610 行目と 689 行目 |\n\n各言語とも、全キーをまとめて採点する集約モードと、キーごとに採点するモードの 2 箇所で呼び出しています。修正がスコアラーの呼び出し方に及ぶ場合は、この 2 箇所を両方確認してください。\n\n## 確認すべきテストファイル\n- **Python:** `python/tests/test_json.py`(同期)と `python/tests/test_json_async.py`(非同期)\n- **TypeScript:**\n  - `js/src/tests/json.test.ts`\n  - `js/src/tests/json_empty_records.test.ts`(空レコードの扱い)\n  - `js/src/tests/json_same_elements_reorder.test.ts`(同一要素の並び替え)\n\n`python/README.md`、`js/README.md`、ルートの `README.md` にも `json_match` の記述があります。挙動やオプションを変えるなら、ドキュメントも更新が必要です。\n\n今回は `grep` で参照箇所を調べただけで、`llm.py` と `llm.ts` の中身はまだ読んでいません。スコアラー自体を直す場合は、先にそれらを読みます。",
+      "fact_recall": 1.0,
+      "groundedness": 0.6666666666666666,
+      "abstention": null,
+      "tool_call_count": 2,
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 4454,
+      "cache_read_input_tokens": 58718,
+      "output_tokens": 1322,
+      "total_tokens": 64500,
+      "total_tokens_k": 64.5,
+      "total_cost_usd": 0.0302388,
+      "num_turns": 3,
+      "wiki_read_count": 0,
+      "source_read_count": 1,
+      "duration_sec": 10.589,
+      "session_id": "1d5372bd-ec71-4298-a115-73e9368d2361",
+      "tool_traces": [
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "grep -rIl --exclude-dir=node_modules --exclude-dir=.git -i \"json_match\\|jsonMatch\\|JsonMatch\" . | head -50",
+            "description": "Search for json_match references"
+          },
+          "output_chars": 313
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "cd /workspace; grep -n \"import\\|^def \\|^async def \\|^export\\|scorer\\|llm\\|createLLM\\|create_.*judge\" python/openevals/json/match.py js/src/json/match.ts | head -80; ls python/tests js/src/tests | grep -i json",
+            "description": "Inspect imports and LLM usage"
+          },
+          "output_chars": 6346
+        }
+      ],
+      "stage1_reasoning": "",
+      "stage2_reasoning": ""
+    },
+    {
+      "question_id": "cov-05",
+      "condition": "source_only",
+      "model_slug": "source",
+      "claude_model": "global.anthropic.claude-sonnet-5-5",
+      "answer": "Python と TypeScript の両方で、シミュレーターは `simulators/` ディレクトリにまとまっています。\n\n## Python (`python/`)\n| 役割 | パス |\n|---|---|\n| シミュレーション本体 | `python/openevals/simulators/multiturn.py` |\n| ビルトイン simulated user | `python/openevals/simulators/prebuilts.py` |\n| 公開エクスポート | `python/openevals/simulators/__init__.py` |\n| 型定義（関連） | `python/openevals/types.py` |\n| テスト | `python/tests/simulators/test_multiturn.py` |\n| テスト（reasoning blocks） | `python/tests/simulators/test_reasoning_blocks.py` |\n\n## TypeScript (`js/`)\n| 役割 | パス |\n|---|---|\n| シミュレーション本体 | `js/src/simulators/multiturn.ts` |\n| ビルトイン simulated user | `js/src/simulators/prebuilts.ts` |\n| 公開エクスポート | `js/src/index.ts` |\n| 型定義（関連） | `js/src/types.ts` |\n| テスト | `js/src/simulators/tests/multiturn.test.ts` |\n| テスト（reasoning blocks） | `js/src/simulators/tests/reasoning_blocks.test.ts` |\n\n## 補足\n- ファイル名は検索結果から判断しました。各ファイルの中身はまだ読んでいません。`prebuilts` にビルトイン simulated user が入っているかは、実際に開いて確認してください。\n- 言語間で挙動を揃えるなら、`multiturn` と `prebuilts` は両言語を対にして変更してください。\n- テストの置き場所は Python が `python/tests/simulators/`、JS がソースと同じ階層の `src/simulators/tests/` です。\n\n変更内容が決まっていれば、該当ファイルを読んで影響範囲を詳しく調べます。",
+      "fact_recall": 1.0,
+      "groundedness": 0.3333333333333333,
+      "abstention": null,
+      "tool_call_count": 1,
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 1828,
+      "cache_read_input_tokens": 38470,
+      "output_tokens": 815,
+      "total_tokens": 41117,
+      "total_tokens_k": 41.117,
+      "total_cost_usd": 0.016575,
+      "num_turns": 2,
+      "wiki_read_count": 0,
+      "source_read_count": 0,
+      "duration_sec": 6.649,
+      "session_id": "b9e9bb17-5ced-4672-94a7-461fe0009366",
+      "tool_traces": [
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "ls; grep -rliE \"simulat\" --include=*.py --include=*.ts --include=*.tsx --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=dist . | head -60",
+            "description": "Find simulator-related files"
+          },
+          "output_chars": 482
+        }
+      ],
+      "stage1_reasoning": "",
+      "stage2_reasoning": "検索結果はテストファイルの所在を裏付けるが、実装ファイルの中身や役割までは裏付けない。"
+    },
+    {
+      "question_id": "cov-06",
+      "condition": "source_only",
+      "model_slug": "source",
+      "claude_model": "global.anthropic.claude-sonnet-5-5",
+      "answer": "コード抽出戦略を変更すると、Python と TypeScript の両方で、共通基盤を使うすべてのコード評価器とそのテストに影響します。ローカル実行型の静的型チェック評価器も含まれます。以下はファイルの import と定義を grep で調べた結果です。テストは実行していません。\n\n## Python\n\n**共通基盤:** `python/openevals/code/base.py`\n- 抽出戦略の本体は `_extract_code_from_markdown_code_blocks`（62行目付近）です。\n- 同期版の `_create_base_code_evaluator`（109行目）と非同期版の `_create_async_base_code_evaluator`（186行目）が、`code_extraction_strategy` と `code_extractor` を処理します。\n- `ExtractCode` と `NoCode` の型定義もここにあります。この2つは `base.py` の中だけで使われています。\n\n**依存先評価器:**\n- 直接 `base` を import しているもの:\n  - `code/llm.py`: コード向け LLM-as-judge。\n  - `code/e2b/execution.py`: E2B サンドボックスでの実行。\n  - `code/e2b/pyright.py`: E2B 上の Pyright。\n- `code/llm.py` 経由で間接的に影響を受けるもの:\n  - `code/pyright.py`: ローカル実行型の Pyright。\n  - `code/mypy.py`: ローカル実行型の mypy。\n  - この2つは `openevals.code.llm` から `_create_base_code_evaluator` と `_create_async_base_code_evaluator` を import しています。つまり `base.py` を直接 import していないため、`llm.py` の re-export を変えると、これらも壊れます。\n- `code/e2b/sandbox/files.py` と `trajectory/utils.py` にも \"extract\" の記述がありますが、`base` は import していません。今回の変更とは別系統とみられます。\n\n**関連テスト:**\n- `python/tests/code/test_extraction.py`: `_extract_code_from_markdown_code_blocks` を直接テストします。\n- `python/tests/code/test_code_typecheck.py` と `test_code_typecheck_async.py`: ローカルの Pyright と mypy が対象です。\n- `python/tests/code/test_code_llm_as_judge.py` と `test_code_llm_as_judge_async.py`\n- `python/tests/code/e2b/test_execution.py`、`test_execution_async.py`、`test_typecheck.py`、`test_typecheck_async.py`\n\n## TypeScript\n\n**共通基盤:** `js/src/code/base.ts`\n- `_extractCodeFromMarkdownCodeBlocks`（80行目）、`_createBaseCodeEvaluator`（116行目）、`LLM_EXTRACTION_SYSTEM_PROMPT` と `LLM_EXTRACTION_USER_PROMPT` が対象です。\n- Python と違い、TypeScript は全評価器が `base` を直接 import しています。\n\n**依存先評価器:**\n- `js/src/code/llm.ts`: LLM-as-judge。\n- `js/src/code/typescript.ts`: ローカル実行型の TypeScript 静的型チェック（`typescript` パッケージを使用）。\n- `js/src/code/e2b/typescript.ts`: E2B 上の型チェック。\n- `js/src/code/e2b/execution.ts`: E2B 上の実行。\n\n**関連テスト:**\n- `js/src/code/tests/extraction.test.ts`: 抽出関数を直接テストします。\n- `js/src/code/tests/typescript.test.ts`: 抽出失敗時の `code_extraction_failed` メタデータを検証します（121行目と140行目）。\n- `js/src/code/tests/llm.test.ts`\n- `js/src/code/e2b/tests/` 配下のテスト。中身は確認していません。\n\n## 注意点\n- `_create_*_base_code_evaluator` のシグネチャや戻り値の形式（`code_extraction_failed` メタデータなど）を変えると、上記すべてに波及します。抽出ロジックだけを変える場合でも、評価器ごとの結果が変わる可能性があります。\n- Python の mypy と pyright は `llm.py` 経由のため、`llm.py` の import 構造を整理するときは見落としやすい依存です。",
+      "fact_recall": 1.0,
+      "groundedness": 1.0,
+      "abstention": null,
+      "tool_call_count": 4,
+      "input_tokens": 10,
+      "cache_creation_input_tokens": 6052,
+      "cache_read_input_tokens": 104148,
+      "output_tokens": 2438,
+      "total_tokens": 112648,
+      "total_tokens_k": 112.648,
+      "total_cost_usd": 0.049944800000000004,
+      "num_turns": 5,
+      "wiki_read_count": 0,
+      "source_read_count": 3,
+      "duration_sec": 19.062,
+      "session_id": "27156e12-6a46-4cc8-85c0-2b4881341bae",
+      "tool_traces": [
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "grep -rIl -i \"extract\" --include=*.py --include=*.ts --exclude-dir=node_modules --exclude-dir=.git . | head -100",
+            "description": "Find files mentioning code extraction"
+          },
+          "output_chars": 785
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "cd /workspace; ls python/openevals/code js/src/code js/src/code/tests python/tests/code; grep -rn \"base import\\|from \\./base\\|from \\.base\\|from openevals.code.base\\|\\.\\./base\\|\\./base\" python js/src --include=*.py --include=*.ts | grep -v node_modules; grep -n \"^def \\|^export \\|^async def \\|^class \" python/openevals/code/base.py js/src/code/base.ts",
+            "description": "Map imports of base modules"
+          },
+          "output_chars": 1748
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "cd /workspace/python/openevals/code; grep -n \"import\\|extract\\|_create\" mypy.py pyright.py | head -50; grep -n \"import\\|_create\\|extract\" ../../../js/src/code/typescript.ts | head -30; grep -rn \"ExtractCode\\|NoCode\" /workspace/python /workspace/js/src --include=*.py --include=*.ts -l",
+            "description": "Inspect local typecheckers' dependency on base"
+          },
+          "output_chars": 4036
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "cd /workspace; sed -n 1,15p python/openevals/code/llm.py; ls python/tests/code/e2b js/src/code/e2b js/src/code/e2b/sandbox 2>/dev/null; grep -rln \"_create_base_code_evaluator\\|_create_async_base\\|_createBaseCodeEvaluator\" python js/src --include=*.py --include=*.ts; grep -rn \"typecheck\\|code_extraction\" js/src/code/tests/typescript.test.ts | head -5",
+            "description": "Check re-export and remaining tests"
+          },
+          "output_chars": 1247
+        }
+      ],
+      "stage1_reasoning": "",
+      "stage2_reasoning": "Stage 1 を通過した 7 件は、抜粋にある定義、import の連鎖、テストファイルの一覧で裏付けられます。"
+    },
+    {
+      "question_id": "cov-07",
+      "condition": "source_only",
+      "model_slug": "source",
+      "claude_model": "global.anthropic.claude-sonnet-5-5",
+      "answer": "# openevals のパッケージ構成とドキュメント生成\n\n## 全体構成\n\nGit 管理外のモノレポで、Python と TypeScript の 2 パッケージを並べています。\n\n```\n/workspace\n├── README.md                      # 唯一の原本(約 149KB)\n├── python/                        # Python パッケージ(README.md は生成物)\n├── js/                            # TypeScript パッケージ(README.md は生成物)\n├── scripts/generate_language_readmes.py\n├── sandbox/e2b/package.json\n├── uv.lock                        # ルートの仮想パッケージ \"openevals-monorepo\" のみ\n└── .github/workflows/             # build / integration_tests / release / release_js\n```\n\n## Python(`python/pyproject.toml`)\n\n- **基本情報**: パッケージ名は `openevals`、バージョンは 0.2.5、ライセンスは MIT で、Python は 3.10 以上が必要です。\n- **実行時依存**: `langchain`、`langchain-core>=1.8.0`(Python 3.11 以上のみ)、`langchain-openai`、`langsmith`、`rich`。\n- **オプション依存(extras)**:\n  - `e2b-code-interpreter`\n  - `typesafe`(`langchain-typesafe`、Python 3.11 以上のみ)\n- **dev グループ**(`[dependency-groups]`): pytest 系(asyncio、dotenv、timeout)、mypy、pyright、ruff、各社 LLM SDK(anthropic、google-genai、openai)、langgraph など。\n- **パッケージ探索**: `[tool.setuptools.packages.find]` で `openevals*` を対象にしています。型情報用の `py.typed` も含まれます。\n- **pytest 設定**:\n  - `--import-mode=importlib` を使います。\n  - 非同期のフィクスチャとテストは、セッション全体で 1 つのイベントループを共有します。プロバイダ SDK が非同期 HTTP クライアントをキャッシュするため、テストごとにループを分けると閉じたループを使ってしまうことがあります。\n  - 1 テストあたり 300 秒でタイムアウトします。方式は `signal` で、ハングしたテストだけを失敗させ、全スレッドのスタックを出力して残りの実行は続けます。\n- **`[tool.uv]`**: `cryptography`、`pyasn1`、`pygments`、`setuptools` の最低バージョンを `constraint-dependencies` で固定しています。脆弱性対応とみられます。\n\n## TypeScript(`js/`)\n\n### `package.json`\n\n- **基本情報**: パッケージ名は `openevals`、バージョンは 0.2.3、ESM(`\"type\": \"module\"`)で、パッケージマネージャは yarn 3.5.1 です。Python 側の 0.2.5 とはバージョンがずれています。\n- **ビルド**: `yarn lc_build --create-entrypoints --pre --tree-shaking` を使います。これは `@langchain/scripts` のビルドツールです。\n- **テスト**: vitest を使います。\n- **リント**: eslint と `dpdm` による循環依存検出を使います。\n- **整形**: prettier を使います。\n- **バージョン管理**: `bump-version.js`、`check-version.js`、`check-npm-version.js` が `js/scripts/` にあります。\n- **peerDependencies**: `@langchain/core`、`zod`、`typescript`(optional)。\n- **resolutions**: `axios`、`vite`、`lodash` などの脆弱性対応とみられる下限指定です。\n\n### 公開サブパスエクスポート\n\nエントリポイントは `js/langchain.config.js` の `entrypoints` で定義します。`exports` と `files` は、この定義を元にビルド時に自動生成されます(`--create-entrypoints`)。\n\n| サブパス | ソース |\n|---|---|\n| `openevals`(`.`) | `index` |\n| `openevals/code/typescript` | `code/typescript` |\n| `openevals/code/e2b` | `code/e2b/index` |\n| `openevals/llm` | `llm` |\n| `openevals/prompts` | `prompts/index` |\n| `openevals/types` | `types` |\n| `openevals/utils` | `utils` |\n| `openevals/package.json` | `package.json` 自体 |\n\n- **デュアル出力**: 各サブパスは ESM(`.js`)と CJS(`.cjs`)の両方を持ちます。型定義は `.d.ts` と `.d.cts` です。`exports` では `types` の下に `import`、`require`、`default` を分けています。\n- **オプション依存**: `code/typescript` と `code/e2b` は `requiresOptionalDependency` に指定されています。\n- **内部扱いの依存**: `internals` に `langsmith`、`@langchain/core/*` の一部、`node:` などが指定されています。\n- **CJS の出力先**: CJS は `dist-cjs` に出力され、`dist` に移されます。\n- **`files`**: `dist/` と、各サブパスのルート直下にある 4 種のスタブ(`.js`、`.cjs`、`.d.ts`、`.d.cts`)を公開します。\n\n### tsconfig\n\n- **`tsconfig.json`**:\n  - `@tsconfig/recommended` を継承します。\n  - ターゲットは ES2021、モジュールは ES2020、`moduleResolution` は `node` です。\n  - `strict` と `noUnusedLocals` などを有効にしています。\n  - `declaration: true` です。\n  - `src/**/*` を対象にし、`*.test.ts` は除外します。\n  - `include` 配列の末尾に余分なカンマがあります。TypeScript は許容しますが、厳密な JSON ではありません。\n- **`tsconfig.cjs.json`**:\n  - 上記を継承し、`module` を `commonjs`、`declaration` を `false` に上書きします。\n  - CJS ビルド用です。\n\n## 言語別 README の生成(`scripts/generate_language_readmes.py`)\n\nルートの `README.md` は、言語別の内容を次の形式の折りたたみブロックで書いています。\n\n```html\n<details><summary>Python</summary> ... </details>\n<details><summary>TypeScript</summary> ... </details>\n```\n\nスクリプトの構成は次のとおりです。\n\n- **`strip_language_details(content, target_language)`**:\n  1. 対象でない言語の `<details>…<summary>{他言語}</summary>…</details>` ブロックを、正規表現(`re.DOTALL`)で丸ごと削除します。\n  2. 対象言語のブロックは、`<details>` と `<summary>` のタグだけを外して中身を残します(`.strip()` あり)。\n  3. 3 つ以上連続する改行を 2 つにまとめます。\n- **`main()`**:\n  - カレントディレクトリの `README.md` を読みます。\n  - Python 版を `./python/README.md` に、TypeScript 版を `./js/README.md` に書き出します。\n  - 相対パスで読み書きするため、**リポジトリルートで実行する必要があります**。\n\n`python/README.md` と `js/README.md` は生成物なので、直接編集せず、ルートの `README.md` を編集してスクリプトを再実行します。`python/pyproject.toml` は `readme = \"README.md\"` で `python/README.md` を参照します。\n\n## 補足\n\n- **正規表現の制約**: 正規表現は非貪欲マッチなので、同じ言語の `<details>` を入れ子にすると壊れます。`<summary>` の文言も `Python` と `TypeScript` に完全一致している必要があります。\n- **CI との関係**: `.github/` 内のファイルでは、このスクリプトへの参照は見つかりませんでした。実行は手動の運用とみられます。ワークフローの中身までは確認していません。\n- **JS ソースの構成**: `js/src` には `exact.ts`、`llm.ts`、`json/`、`string/`、`trajectory/`、`simulators/`、`code/`、`prompts/` などがあります。Python 側のモジュール構成とほぼ対応しています。",
+      "fact_recall": 1.0,
+      "groundedness": 1.0,
+      "abstention": null,
+      "tool_call_count": 5,
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 8263,
+      "cache_read_input_tokens": 85345,
+      "output_tokens": 3448,
+      "total_tokens": 97064,
+      "total_tokens_k": 97.064,
+      "total_cost_usd": 0.063688,
+      "num_turns": 6,
+      "wiki_read_count": 0,
+      "source_read_count": 3,
+      "duration_sec": 25.011,
+      "session_id": "2201c293-86c4-45f1-a072-e50f3ec0a1a3",
+      "tool_traces": [
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "ls -la && find . -maxdepth 3 \\( -name pyproject.toml -o -name package.json -o -name 'README*' -o -name tsconfig*.json -o -name setup.py -o -name setup.cfg \\) -not -path '*/node_modules/*' -not -path './.git/*' | head -50"
+          },
+          "output_chars": 765
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "find . -maxdepth 3 -type d \\( -name scripts -o -name docs -o -name tools \\) -not -path '*/node_modules/*' | head; ls scripts 2>/dev/null"
+          },
+          "output_chars": 51
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "cd /workspace; cat python/pyproject.toml js/package.json js/tsconfig.json js/tsconfig.cjs.json; ls js js/scripts python python/* | head -60; wc -l scripts/generate_language_readmes.py; cat .gitignore uv.lock; ls .github/*"
+          },
+          "output_chars": 8826
+        },
+        {
+          "tool_name": "Read",
+          "args": {
+            "file_path": "/workspace/scripts/generate_language_readmes.py"
+          },
+          "output_chars": 1752
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "cd /workspace; cat js/langchain.config.js; grep -rn \"generate_language_readmes\" .github README.md 2>/dev/null | head; ls js/src js/src/code 2>/dev/null"
+          },
+          "output_chars": 1108
+        }
+      ],
+      "stage1_reasoning": "",
+      "stage2_reasoning": ""
+    },
+    {
+      "question_id": "ret-01",
+      "condition": "source_only",
+      "model_slug": "source",
+      "claude_model": "global.anthropic.claude-sonnet-5-5",
+      "answer": "`openevals/python/openevals/llm.py` のコードを読んで確認しました。\n\n## デフォルト出力 JSON スキーマの構築\n\n`_construct_default_output_json_schema`(`llm.py:81-128`)が `(json_schema, description)` を返します。\n\n**共通部分:** `{\"type\": \"object\", \"additionalProperties\": False}` が土台です。\n\n**`score` フィールドの型は次の優先順位で決まります。**\n\n| 条件 | `score` スキーマ |\n|---|---|\n| `choices` が指定されている(最優先) | `{\"type\": \"number\", \"enum\": choices, \"description\": \"…criteria … are met.\"}` |\n| `choices` がなく `continuous=True` | `{\"type\": \"number\", \"description\": \"0.0〜1.0 の度合い…\"}`。範囲は description に書かれるだけで、`minimum` や `maximum` は付きません。 |\n| どちらもない(デフォルト) | `{\"type\": \"boolean\", \"description\": \"基準を満たせば true…\"}` |\n\n`choices` と `continuous` を両方渡した場合は `choices` が勝ち、`continuous` は無視されます。\n\n**`use_reasoning` で `properties` と `required` が変わります。**\n- `True`(デフォルト)の場合:\n  - `properties` は `reasoning`(string)と `score` です。\n  - `reasoning` の description は「末尾を `Thus, the score should be: SCORE_YOU_ASSIGN.` の一文で終えること」と指示します。\n  - `required` は `[\"reasoning\", \"score\"]` です。\n- `False` の場合:\n  - `properties` は `score` のみで、`required` は `[\"score\"]` です。\n\n**ジャッジに渡す形式(`llm.py:276-285` と `llm.py:310-331`)**\n- `BaseChatModel` の場合は `{\"title\": \"score\", \"description\": description, **default_json_schema}` を `with_structured_output` に渡します。\n- OpenAI クライアントを直接使う場合は、`name` がなければ `{\"name\": \"score\", \"strict\": True, \"schema\": …}` で包みます。`additionalProperties` が未設定なら `False` を補い、`response_format: {\"type\": \"json_schema\", …}` として送ります。\n\n**戻り値(`llm.py:346-355`)**\n- スキーマがデフォルトのときは `use_reasoning=True` なら `(score, reasoning)` のタプルを返し、`False` なら `score` だけを返します。\n- その後、外側のラッパーが `EvaluatorResult` に整形します。\n\n## `output_schema` と `StructuredPrompt` を同時に渡した場合\n\n`create_llm_as_judge` と `create_async_llm_as_judge` の冒頭で、同じ検査をしています(`llm.py:622-625`、`llm.py:730-733`)。\n\n```python\nif output_schema is not None and isinstance(prompt, StructuredPrompt):\n    raise ValueError(\n        \"You may not provide both an `output_schema` parameter and a LangChain prompt with output schema.\"\n    )\n```\n\nつまり、`ValueError` で即座に失敗します。どちらのスキーマが優先されるかという判断はなく、排他的です。\n\n**片方だけ指定した場合**\n- `StructuredPrompt` だけを渡したとき:\n  - スコアリング時に `schema = prompt.schema_` が使われます(`llm.py:213-216`)。\n  - デフォルトスキーマは使われず、`choices`・`continuous`・`use_reasoning` の影響も受けません。\n  - 生の出力がそのまま返ります(`return_raw_outputs=True`)。\n- `output_schema` だけを渡したとき:\n  - そのスキーマが使われ、同様に生の辞書がそのまま返ります。\n  - 返り値はリストの先頭要素に畳まれず、そのまま返ります。\n  - OpenAI クライアントを直接使う場合、`output_schema` は dict(JSON スキーマ、または OpenAI の構造化出力形式)でなければなりません。Pydantic や TypedDict を渡すと `ValueError` になります。\n\n`StructuredPrompt` を使う場合は、スコアリングの出力内容を自分でスキーマ定義することになります。",
+      "fact_recall": 1.0,
+      "groundedness": 1.0,
+      "abstention": null,
+      "tool_call_count": 3,
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 7369,
+      "cache_read_input_tokens": 81458,
+      "output_tokens": 1856,
+      "total_tokens": 90691,
+      "total_tokens_k": 90.691,
+      "total_cost_usd": 0.045144300000000005,
+      "num_turns": 4,
+      "wiki_read_count": 0,
+      "source_read_count": 2,
+      "duration_sec": 15.357,
+      "session_id": "d07ae42d-3c8c-4ff6-80c3-122064752d49",
+      "tool_traces": [
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "find / -type d -name openevals -not -path \"*/proc/*\" 2>/dev/null | head; ls /workspace | head"
+          },
+          "output_chars": 86
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "cd /workspace/python/openevals; grep -n \"output_schema\\|StructuredPrompt\\|use_reasoning\\|continuous\\|choices\\|def _create_llm_as_judge_scorer\\|def create_llm_as_judge\\|def _construct\\|json_schema\" llm.py | head -120; grep -n \"def \" utils.py | head -30"
+          },
+          "output_chars": 6471
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "cd /workspace/python/openevals; sed -n 78,130p llm.py; sed -n 205,235p llm.py; sed -n 255,365p llm.py; sed -n 618,675p llm.py"
+          },
+          "output_chars": 9319
+        }
+      ],
+      "stage1_reasoning": "",
+      "stage2_reasoning": ""
+    },
+    {
+      "question_id": "ret-02",
+      "condition": "source_only",
+      "model_slug": "source",
+      "claude_model": "global.anthropic.claude-sonnet-5-5",
+      "answer": "`/workspace/python/openevals/utils.py:79-132` の `_attachment_to_content_block` の挙動は次のとおりです。\n\n## 入力ごとの変換\n\n**文字列**は画像 URL とみなします。MIME 判定はしません。\n`\"https://...\"` → `{\"type\": \"image_url\", \"image_url\": {\"url\": item}}`\n\n**辞書**は `mime_type` と `data` の両方があるときだけ MIME で変換します。どちらかが欠けている場合の扱いは次のとおりです。\n- `type` キーがあれば、整形済みのコンテンツブロックとみなし、そのまま返します。\n- `type` キーもなければ `ValueError` を送出します。\n\n`mime_type` と `data` がそろっている場合は、まず MIME を正規化し、次のように変換します。\n\n| MIME | 出力 |\n|---|---|\n| `image/*` | `{\"type\": \"image_url\", \"image_url\": {\"url\": data}}` |\n| `application/pdf` | `{\"type\": \"file\", \"file\": {\"filename\": item.get(\"name\", \"attachment.pdf\"), \"file_data\": data}}` |\n| `audio/*` | `{\"type\": \"input_audio\", \"input_audio\": {\"data\": base64_data, \"format\": fmt}}` |\n\n- PDF のファイル名は辞書の `name` を使います。`name` がなければ `attachment.pdf` になります。\n- 音声の `base64_data` は、`data` が `data:` で始まる場合に `data.split(\",\")[1]` で base64 部分だけを取り出した値です。`data:` で始まらなければ `data` をそのまま使います。\n- 音声の `fmt` は MIME の `/` より後ろの部分です。たとえば `audio/mp3` なら `mp3` です。\n\n## MIME エイリアスの正規化\n\n`_normalize_attachment_mime_type`（60-67 行）は、まず小文字化して前後の空白を除去します。そのうえで次の置換を行います。\n- `audio/mpeg` → `audio/mp3`\n- `audio/wave`、`audio/x-wav` → `audio/wav`\n\nこれ以外はそのまま返します。\n\n## 非対応 MIME タイプ\n\n上の三つのどれにも当てはまらない場合（`text/plain` や `video/mp4` など）は、`ValueError` を送出します。メッセージは `Unsupported attachment MIME type: <正規化後の mime>. Supported types: image/*, application/pdf, audio/*` です。\n\n辞書でも文字列でもない入力（リストなど）も、`Unsupported attachment type: ...` という `ValueError` になります。\n\nなお、同じファイルの `_normalize_content_blocks`（70-76 行）は、LangChain の `content_blocks` でブロックを正規形に揃える別の関数です。変換に失敗した場合は元のブロックをそのまま返します。",
+      "fact_recall": 1.0,
+      "groundedness": 0.8333333333333334,
+      "abstention": null,
+      "tool_call_count": 3,
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 3986,
+      "cache_read_input_tokens": 79363,
+      "output_tokens": 1244,
+      "total_tokens": 84601,
+      "total_tokens_k": 84.601,
+      "total_cost_usd": 0.030357300000000004,
+      "num_turns": 4,
+      "wiki_read_count": 0,
+      "source_read_count": 2,
+      "duration_sec": 10.703,
+      "session_id": "b5d9c76c-6b6e-4d0b-ad26-a133efa9bf22",
+      "tool_traces": [
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "find /workspace -path '*openevals/utils.py' -not -path '*/node_modules/*' 2>/dev/null | head"
+          },
+          "output_chars": 36
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "cd /workspace/python/openevals; grep -n \"_attachment_to_content_block\\|MIME\\|mime\" utils.py | head -50"
+          },
+          "output_chars": 930
+        },
+        {
+          "tool_name": "Read",
+          "args": {
+            "file_path": "/workspace/python/openevals/utils.py",
+            "offset": 40,
+            "limit": 100
+          },
+          "output_chars": 4193
+        }
+      ],
+      "stage1_reasoning": "",
+      "stage2_reasoning": ""
+    },
+    {
+      "question_id": "ret-03",
+      "condition": "source_only",
+      "model_slug": "source",
+      "claude_model": "global.anthropic.claude-sonnet-5-5",
+      "answer": "`/workspace/python/openevals/json/match.py` を読んで確認しました。実際にコードを実行はしていません。\n\n## 1. `rubric` と `judge`/`model` の検証ルール\n\n`_validate_parameters`(60〜66行目)が、同期版と非同期版のどちらでも最初に呼ばれます。ルールは次の2つで、相互排他的な組み合わせを両方向でエラーにします。\n\n| 条件 | 結果 |\n|---|---|\n| `rubric` が空ではないのに、`judge` も `model` も未指定 | `ValueError(\"When passing rubric, either judge or model must be provided\")` |\n| `rubric` が空(デフォルトは `{}`)なのに、`judge` または `model` を指定 | `ValueError(\"A judge model is only used and may only be provided when also passing a rubric...\")` |\n\n- `rubric` が必要なのは、LLM に採点させるキーがある場合だけです。\n- `rubric` に載っていないキーは、LLM を使わず完全一致で 1 か 0 を付けます。\n- `judge` と `model` は、`rubric` と必ずセットで指定します。どちらか一方があれば足り、両方は不要です。\n- `rubric` なしで `judge` や `model` を渡すと、使われないので誤設定とみなされてエラーになります。\n\n## 2. `list_match_mode=\"same_elements\"` で要素が `{}` の場合\n\nスコアは `{key}_{index}` というキー単位で付きます。そのため、フィールドが 0 個の `{}` はそのままではスコア対象に現れず、一致したかどうかにかかわらず見えなくなります。これを防ぐため、番兵キー `_EMPTY_RECORD_KEY = \"__openevals_empty_record\"` が用意されています(17〜21行目)。\n\n`same_elements` での扱いは次のとおりです。\n\n- **出力側に余った `{}`**(対応する参照要素がない場合、231〜237行目)は、`__openevals_empty_record_{i}` として `outputs_to_use` に追加します。参照側にこのキーはないので、`raw_key not in reference_outputs` の分岐(276〜278行目)で **0 点**になります。\n- **参照側に余った `{}`**(どの出力にも対応されなかった場合、252〜265行目)は、`__openevals_empty_record_{dummy_idx}` として `reference_outputs_to_use` に追加します。出力側にないので、325〜329行目で **0 点**になります。`dummy_idx` は `len(outputs) + available_references.index(ref_idx)` です。\n- **`{}` 同士がペアになった場合**は、`items()` が空なのでキーが追加されず、そのペア自体はスコアに寄与しません。ペナルティも加点も付きません。番兵が付くのは、余った(対応相手がいない)`{}` だけです。\n\nつまり、`{}` の過不足は他のフィールドの有無と無関係に確実に減点されます。一方、`{}` 同士が正しく対応した場合は何も記録されません。\n\n`ordered` モードにも似た処理があります(107〜117行目)。そこでは `i >= len(相手側のリスト)` となる範囲外の空要素にだけ番兵を付けます。",
+      "fact_recall": 0.6,
+      "groundedness": 1.0,
+      "abstention": null,
+      "tool_call_count": 4,
+      "input_tokens": 10,
+      "cache_creation_input_tokens": 7665,
+      "cache_read_input_tokens": 106803,
+      "output_tokens": 1765,
+      "total_tokens": 116243,
+      "total_tokens_k": 116.243,
+      "total_cost_usd": 0.047512799999999994,
+      "num_turns": 5,
+      "wiki_read_count": 0,
+      "source_read_count": 3,
+      "duration_sec": 17.284,
+      "session_id": "757f6494-e626-4aa1-91d3-a99a34c5612d",
+      "tool_traces": [
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "pip show openevals 2>/dev/null | head -3; find / -path /proc -prune -o -name \"json\" -path \"*openevals*\" -print 2>/dev/null | head; grep -rl \"create_json_match_evaluator\" /workspace 2>/dev/null | head"
+          },
+          "output_chars": 229
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "cd /workspace/python/openevals/json; grep -n \"rubric\\|judge\\|model\\|same_elements\\|{}\\|empty\\|raise\" match.py | head -120"
+          },
+          "output_chars": 6152
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "cd /workspace/python/openevals/json; sed -n 14,30p match.py; sed -n 84,135p match.py; sed -n 170,275p match.py"
+          },
+          "output_chars": 8306
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "cd /workspace/python/openevals/json; sed -n 275,330p match.py"
+          },
+          "output_chars": 1908
+        }
+      ],
+      "stage1_reasoning": "",
+      "stage2_reasoning": ""
+    },
+    {
+      "question_id": "ret-04",
+      "condition": "source_only",
+      "model_slug": "source",
+      "claude_model": "global.anthropic.claude-sonnet-5-5",
+      "answer": "以下は `agentevals` 0.0.9 を PyPI から取得し、ソースを読んで確認した内容です。実行テストはしていません。\n\n## `trajectory_match_mode=\"subset\"` の内部実装\n\n`create_trajectory_match_evaluator`(`agentevals/trajectory/match.py`)は、モードに応じて `trajectory/subset.py` の `_scorer` を選びます。これを `_run_evaluator` で包み、feedback key を `trajectory_subset_match` にします。`outputs` と `reference_outputs` は先に OpenAI 形式のメッセージリストへ正規化されます。LangChain の `BaseMessage` と、`{\"messages\": [...]}` 形式の dict も受け付けます。\n\n`_scorer` の中身は、superset 判定の関数を引数を入れ替えて呼ぶだけです。\n\n```python\nis_superset = _is_trajectory_superset(\n    reference_outputs, outputs, tool_args_match_mode, tool_args_match_overrides\n)\n```\n\nつまり「実際の出力が参照の subset」ということを、「参照が実際の出力の superset」と言い換えて判定します。`_is_trajectory_superset`(`trajectory/utils.py`)は次のように動きます。\n\n1. 両方のメッセージ列から tool call だけを取り出します。`function.name` と `function.arguments`(JSON)は `{\"name\", \"args\"}` に正規化されます。メッセージ本文は比較しません。\n2. 判定する側(subset モードでは実際の出力)の tool call を1つずつ見ます。もう一方(参照)の tool call から、次の条件を満たすものを探します。\n   - ツール名が一致する。\n   - まだ他の call に使われていない。1対1対応にするためです。\n   - 引数マッチャが `True` を返す。\n3. 1つでも対応する call が見つからなければ `False` を返します。すべて見つかれば `True` を返します。\n\n結果として、次の性質があります。\n\n- 順序は見ません。\n- 実際の出力の tool call はすべて、参照にも存在する必要があります。参照にあって実際の出力にない call は許容されます。\n- 同じツールを複数回呼ぶ場合は、重複を数えた上で対応させます。\n- 引数は `tool_args_match_mode` と `tool_args_match_overrides` で比較します。\n\n### 注意点\n\nsubset モードでは引数が入れ替わって渡されるため、マッチャの第1引数は参照側、第2引数は実際の出力側の引数になります。docstring の `matcher(output_args, reference_args)` とは逆順です。\n\nそのため、`tool_args_match_mode=\"subset\"` や `\"superset\"` を subset トラジェクトリモードと組み合わせると、直感と逆に働く可能性があります。対称な比較(`exact` や `ignore`、キー指定のリスト)なら影響しません。\n\n## `tool_args_match_overrides` に指定できる型\n\n型定義は `agentevals/types.py` にあります。\n\n```python\nToolArgsMatchOverrides = dict[\n    str, Union[ToolArgsMatchMode, list[str], Callable[[dict, dict], bool]]\n]\n```\n\nキーはツール名、値は次の3種類のどれかです。`_get_matcher_for_tool_name` が値の型で分岐します。\n\n| 値の型 | 挙動 |\n|---|---|\n| `str`(`\"exact\"` / `\"ignore\"` / `\"subset\"` / `\"superset\"`) | そのツールだけ、指定したモードで比較します。`exact` は dict の完全一致、`ignore` は常に `True` です。`subset` は第1引数の全キー・値が第2引数に含まれることを、`superset` はその逆を要求します。 |\n| `list[str]` | 列挙したキーだけを比較します。他のキーは無視されます。キーは `\"a.b.c\"` のようにドット区切りでネストしたパスを指定できます。パスが辿れない場合や値が `None` の場合は `None` として扱われ、両側とも `None` なら一致とみなされます。 |\n| `Callable[[dict, dict], bool]` | 独自のマッチャです。2つの引数 dict を受け取り、一致なら `True` を返します。 |\n\nそれ以外の型を指定すると `ValueError(\"Invalid tool args match override: ...\")` になります。\n\n### その他\n\n- オーバーライドに載っていないツールは、`tool_args_match_mode`(デフォルトは `\"exact\"`)で比較されます。\n- オーバーライドの有無は `overrides.get(name, False)` の真偽で判定されています。そのため、空リスト `[]` や空文字列を指定すると、オーバーライドなしとして扱われます。「どのキーも比較しない」という意図なら `\"ignore\"` を使ってください。\n- `tool_args_match_mode` 自体の値は、生成時に `exact`、`ignore`、`subset`、`superset` のいずれかか検証されます。\n\n### 使用例\n\n```python\nevaluator = create_trajectory_match_evaluator(\n    trajectory_match_mode=\"subset\",\n    tool_args_match_mode=\"exact\",\n    tool_args_match_overrides={\n        \"search\": [\"query\"],                               # query だけ比較\n        \"get_weather\": \"ignore\",                           # 引数は無視\n        \"lookup\": lambda a, b: a.get(\"id\") == b.get(\"id\"), # 独自ロジック\n    },\n)\n```\n\n`lookup` のようなカスタムマッチャを subset モードで使うときは、前述のとおり引数の順序が入れ替わる点に注意してください。",
+      "fact_recall": 0.6666666666666666,
+      "groundedness": 0.25,
+      "abstention": null,
+      "tool_call_count": 6,
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 11432,
+      "cache_read_input_tokens": 121706,
+      "output_tokens": 3539,
+      "total_tokens": 136689,
+      "total_tokens_k": 136.689,
+      "total_cost_usd": 0.0761646,
+      "num_turns": 7,
+      "wiki_read_count": 0,
+      "source_read_count": 2,
+      "duration_sec": 28.589,
+      "session_id": "0990ee07-e58b-41f6-a1bb-cbcf1e1f73ec",
+      "tool_traces": [
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "pip show -f agentevals 2>/dev/null | head -20; find / -type d -name agentevals -not -path \"*/proc/*\" 2>/dev/null | head"
+          },
+          "output_chars": 31
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "mkdir -p /tmp/ae_dl /tmp/ae_src && cd /tmp/ae_dl && pip download agentevals --no-deps -q 2>&1 | tail -2; ls /tmp/ae_dl; for f in /tmp/ae_dl/*.whl; do unzip -q -o \"$f\" -d /tmp/ae_src; done; find /tmp/ae_src -path \"*trajectory*\" -name \"*.py\""
+          },
+          "output_chars": 119
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "cd /tmp/ae_dl && (python3 -m pip download agentevals --no-deps -q 2>&1 | tail -2); ls; curl -sL -m 30 https://pypi.org/pypi/agentevals/json -o /tmp/ae_dl/meta.json; python3 -I -c \"import json;d=json.load(open('/tmp/ae_dl/meta.json'));print(d['info']['version']);print([u['url'] for u in d['urls']])\""
+          },
+          "output_chars": 245
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "cd /tmp/ae_dl && python3 -I - <<'EOF'\nimport urllib.request, json, zipfile, io\nd=json.load(urllib.request.urlopen(\"https://pypi.org/pypi/agentevals/json\",timeout=30))\nprint(d['info']['version'])\nfor u in d['urls']:\n    if u['url'].endswith('.whl'):\n        z=zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(u['url'],timeout=60).read()))\n        z.extractall('/tmp/ae_src'); print(z.namelist())\nEOF"
+          },
+          "output_chars": 759
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "cd /tmp/ae_src/agentevals/trajectory && cat match.py subset.py; cat utils.py"
+          },
+          "output_chars": 21041
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "cd /tmp/ae_src/agentevals && grep -n \"ToolArgsMatch\" -B2 -A12 types.py"
+          },
+          "output_chars": 485
+        }
+      ],
+      "stage1_reasoning": "",
+      "stage2_reasoning": ""
+    },
+    {
+      "question_id": "ret-05",
+      "condition": "source_only",
+      "model_slug": "source",
+      "claude_model": "global.anthropic.claude-sonnet-5-5",
+      "answer": "以下は `/workspace/python/openevals/simulators/multiturn.py` と `prebuilts.py` を読んだ内容です。\n\n## 1. 終了条件パラメータの制約（`run_multiturn_simulation`）\n\n- **`max_turns` と `stopping_condition` の少なくとも一方が必須です。** 両方 `None` だと、ループに入る前に `ValueError(\"At least one of max_turns or stopping_condition must be provided.\")` を送出します。どちらか一方だけでも、両方指定しても構いません。\n- **`max_turns` のチェックは各ループの先頭で行います。** `turn_counter >= max_turns` ならループを抜けます。`turn_counter` はユーザー発話とアプリ応答の 1 往復ごとに 1 増えます。\n- **`stopping_condition` はアプリ応答をトラジェクトリにマージした後で呼びます。**\n  - 呼び出し形式は `stopping_condition(trajectory, turn_counter=turn_counter)` です。第 1 引数は現在のメッセージのリスト、`turn_counter` はキーワード引数で、その時点のカウンタ値は応答後の値です。\n  - 戻り値が真ならそこで終了します。\n  - 非同期版（`run_multiturn_simulation_async`）では `await` されるので、`Awaitable[bool]` を返す必要があります。\n- **`user` を静的リストで渡す場合の制約があります。** `_create_static_simulated_user` が `static_responses[turn_counter]` を使います。そのため、実際に回るターン数がリスト長を超えると `ValueError`（\"Number of conversation turns is greater than the number of static user responses...\"）になります。`stopping_condition` だけで回す場合は、そこまでに終了する必要があります。\n- 終了後に `turn_counter` をトラジェクトリから削除し、各 `trajectory_evaluators` に `outputs=` と `reference_outputs=` を渡します。評価器が例外を出した場合は `print` するだけで、その評価器の結果が欠けるだけです。\n\n## 2. Responses API 由来のコンテンツブロック除去\n\n関連する処理は `_CHAT_COMPLETIONS_BLOCK_TYPES` と `_strip_unsupported_blocks` です。\n\n- **許可するブロック型は 6 種類です。** `text`, `image_url`, `input_audio`, `refusal`, `audio`, `file` が Chat Completions API で受理される型です。\n- **除去する理由は、`reasoning` や `function_call` などのブロックが Chat Completions に拒否されるからです。** Responses API 系モデルはこれらを返すことがあります。ツール呼び出しは別途 `tool_calls` フィールドに保持されるので、ブロック側を落としてもトラジェクトリの情報は失われません。\n- **除去の挙動は次のとおりです。**\n  - `content` がリストでない（文字列や `None`）場合は、何もせずそのまま返します。\n  - リストの場合、`dict` でない要素は残します。`dict` の要素は `type` が許可セットに含まれるものだけ残します。\n  - 除去が 1 件もなければ元のメッセージを返します。\n  - 除去があれば `{**message, \"content\": filtered or \"\"}` を返します。全ブロックが除去されて空になった場合は、`content` を空文字列 `\"\"` にします。\n- **呼び出し箇所は `_coerce_and_assign_id_to_message` です。** `_convert_to_openai_message` で OpenAI 形式に変換した直後に適用し、その後 `id` が無ければ UUID を付与します。ユーザー側・アプリ側のどちらの出力も、この関数を通ってからトラジェクトリに入ります。\n\n## 3. `create_llm_simulated_user` のロール変換ルール\n\n- **入力検証:** `model` と `client` はどちらか一方だけを指定します。両方指定、またはどちらも未指定だと `ValueError` です。`model` のみの場合は `init_chat_model` でクライアントを作ります。\n- **`fixed_responses` が先に使われます。** `turn_counter < len(fixed_responses)` の間は LLM を呼ばず、その要素を返します。文字列なら `{\"role\": \"user\", \"content\": ..., \"id\": uuid}` に包みます。超過したターンから LLM で生成します。\n- **LLM へ渡すメッセージの変換は、役割を反転させます。** シミュレーターは「ユーザー役」を演じるので、LLM から見ると本物のユーザー（＝アプリに話しかける側）が assistant になります。\n\n| トラジェクトリ上のメッセージ | LLM に渡すときの扱い |\n|---|---|\n| `user` | `assistant` に変換して含める |\n| `assistant`（`tool_calls` なし） | `user` に変換して含める |\n| `assistant`（`tool_calls` あり） | 除外 |\n| `tool`、`system` など、`user` 以外のロール | 除外 |\n\n  - 除外の判定は `_is_internal_message` です。`role != \"user\"` かつ、`role != \"assistant\"` または `tool_calls` がある場合に内部メッセージとみなします。\n  - 先頭に `{\"role\": \"system\", \"content\": system}` を付けます。\n- **会話履歴が空の場合**（変換後のメッセージが 0 件）は、次の指示を `user` メッセージとして与えます。\n  - 同期版: \"Generate an initial query to start a conversation based on your instructions. Do not respond with other text.\"\n  - 非同期版（`create_async_llm_simulated_user`）: 同じ文から \"Do not respond with other text.\" を除いたもの。\n- **返り値:** `{\"role\": \"user\", \"content\": response.content, \"id\": response.id}` です。LLM 出力は `user` ロールに戻して返します。\n\n## 補足\n\n非同期版の `_awrap` は、`app` がコルーチン関数でなければ通常呼び出しにフォールバックします。ただし `stopping_condition` と評価器は無条件に `await` されます。同期の関数を渡すと失敗します。",
+      "fact_recall": 1.0,
+      "groundedness": 0.8333333333333334,
+      "abstention": null,
+      "tool_call_count": 3,
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 11022,
+      "cache_read_input_tokens": 58767,
+      "output_tokens": 2349,
+      "total_tokens": 72144,
+      "total_tokens_k": 72.144,
+      "total_cost_usd": 0.056933700000000004,
+      "num_turns": 4,
+      "wiki_read_count": 0,
+      "source_read_count": 2,
+      "duration_sec": 18.77,
+      "session_id": "ff23043e-8930-4e9c-91ff-40a87ea6b881",
+      "tool_traces": [
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "grep -rln \"run_multiturn_simulation\\|create_llm_simulated_user\" /workspace 2>/dev/null | head"
+          },
+          "output_chars": 340
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "cd /workspace/python/openevals/simulators; wc -l multiturn.py prebuilts.py; cat multiturn.py"
+          },
+          "output_chars": 17449
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "cd /workspace/python/openevals/simulators; cat prebuilts.py"
+          },
+          "output_chars": 9005
+        }
+      ],
+      "stage1_reasoning": "",
+      "stage2_reasoning": ""
+    },
+    {
+      "question_id": "ret-06",
+      "condition": "source_only",
+      "model_slug": "source",
+      "claude_model": "global.anthropic.claude-sonnet-5-5",
+      "answer": "`python/openevals/code/base.py` の挙動は次のとおりです。\n\n**除外される言語指定**（`_extract_code_from_markdown_code_blocks`、86〜95行目）\n\n次の言語指定のブロックは抽出対象から外れます。\n\n- `bash`\n- `sh`\n- `shell`\n- `zsh`\n- `fish`\n- `console`\n- `terminal`\n- `json`\n\n言語指定なしのブロックや、上記以外の言語（`python` など）のブロックは対象です。該当するブロックの中身は `\"\\n\".join(...)` で改行区切りに連結されます。除外判定は完全一致です。`lang` に `.strip()` をかけるだけで、大文字小文字は区別します。そのため `Bash` や `JSON` は除外されません。\n\n**`code_extractor` との併用制約**（119〜122行目、196〜199行目）\n\n- `code_extractor` と `code_extraction_strategy` を同時に指定できるのは、strategy が `\"none\"`（デフォルト）の場合だけです。\n- `code_extractor is not None` かつ `code_extraction_strategy != \"none\"` のときは、評価器の生成時に `ValueError(\"`code_extractor` and `code_extraction_strategy` cannot both be provided\")` が送出されます。\n- 同期版と非同期版のどちらでも同じ検査をします。\n- `code_extractor` を指定すると、`code_extractor(outputs)` の結果がそのままスコアラに渡されます。非同期版では awaitable も受け付けます。\n\n**コード抽出失敗時の戻り値**\n\n`\"markdown_code_blocks\"` でコードブロックが1つも見つからない、または全部が除外言語だった場合、抽出関数は `None` を返します。評価器はスコアラを呼ばずに、次のタプルを返します（161〜162行目、239〜240行目）。\n\n```python\n(False, None, {\"code_extraction_failed\": True})\n```\n\nこれは「スコア False、コメントなし、メタデータに `code_extraction_failed: True`」という意味です。同期版と非同期版のどちらでも同じです。\n\n`\"llm\"` 戦略でも、モデルが `NoCode` ツールを呼んだ場合は同じタプルを返します。\n\n`code_extractor` を使う場合は、このフォールバックがありません。抽出関数が例外を出したり空文字を返したりしても、そのままスコアラに渡されるか例外が伝播します。",
+      "fact_recall": 0.75,
+      "groundedness": 1.0,
+      "abstention": null,
+      "tool_call_count": 1,
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 5518,
+      "cache_read_input_tokens": 38488,
+      "output_tokens": 883,
+      "total_tokens": 44893,
+      "total_tokens_k": 44.893,
+      "total_cost_usd": 0.0264818,
+      "num_turns": 2,
+      "wiki_read_count": 0,
+      "source_read_count": 1,
+      "duration_sec": 7.967,
+      "session_id": "5769465c-afd8-4bed-b239-cb9e0dcaa553",
+      "tool_traces": [
+        {
+          "tool_name": "Read",
+          "args": {
+            "file_path": "/workspace/python/openevals/code/base.py"
+          },
+          "output_chars": 10648
+        }
+      ],
+      "stage1_reasoning": "",
+      "stage2_reasoning": ""
+    },
+    {
+      "question_id": "ret-07",
+      "condition": "source_only",
+      "model_slug": "source",
+      "claude_model": "global.anthropic.claude-sonnet-5-5",
+      "answer": "`/workspace/python/openevals/graph/__init__.py` のソースを読んで答えます。\n\n## `Graph.__init__` の静的チェック\n\nコメントに「モデルを呼ぶ前に失敗させる」とあるとおり、チェックはすべて初期化時に走ります。LLM は呼ばれません。\n\n1. **入力元の存在チェック**(241 行目)\n   - 各ノードの `_sources()` が返す `(name, src)` を調べます。\n   - `src` は `nodes` に含まれるノードか、`_CONTEXT_NAMES` のいずれか(`run`、`example` など)でなければなりません。\n   - どちらでもなければ `ValueError(\"'x' is not a context or a listed node\")` になります。\n   - `@node` 関数の引数名は、デフォルト値のない引数だけが対象です。この引数が関数のグローバルにある別ノードと同名なら、そのノードの出力を読みます。\n\n2. **出力キーの存在チェック**(242〜245 行目)\n   - `inputs` の参照が `other.xxx` のようにノードの出力を指す場合、`xxx` がそのノードの `_outputs` に含まれているかを確認します。\n   - 含まれていなければ `ValueError(\"No output 'xxx' in [...]\")` になります。\n   - `_outputs` は次のように決まります。\n     - `LLM` は `feedback_key`(既定は `score`)か、`output_schema` のプロパティ名(dict なら `properties`、型付きクラスなら `__annotations__`)です。\n     - `DecisionModel` は `questions` のキーです。\n   - `_outputs` が `None` のノード(コードノード)は、キーの検証をしません。\n\n3. **循環検出と実行順の決定**(248〜258 行目)\n   - `place()` が依存先を再帰的にたどって `self.order` に積み、トポロジカル順を作ります。\n   - たどっている経路上に同じノードが再び現れると、`ValueError(\"Graph([...]) has a cycle\")` になります。\n\n`as_evaluator` にも関連するチェックが一つあります。渡したノードが `self.order` にないと `ValueError` になります。ただしこれは `as_evaluator` を呼んだ時点のチェックで、`Graph` の初期化時ではありません。\n\n## `DecisionModel` のモデル指定\n\n`model` は `str` か `BaseDecisionModel` を受け取ります。解決は `_decision_model()`(211〜226 行目)で行い、**初期化時ではなく実行時**に走ります。つまり `Graph` の静的チェックでは、モデル名の誤りは検出されません。\n\n**許容形式**\n- `BaseDecisionModel` のインスタンスは、そのまま使います。\n- 文字列は `\"typesafe:<name>\"` 形式だけです(例: `typesafe:jev-latest`)。`partition(\":\")` で分割し、プロバイダ部が `typesafe` であることを要求します。`<name>` は `TypeSafeClassifier(model=name)` に渡されます。\n\n**エラー処理**\n- プロバイダが `typesafe` でない場合(コロンなしの文字列も含む)は `ValueError(f\"Unknown decision model {model!r}; pass a BaseDecisionModel\")` になります。\n- `langchain_typesafe` が import できない場合は `ImportError` になります。メッセージは `pip install \"openevals[typesafe]\"` を案内し、`from e` で元の例外を連鎖させます。\n- `<name>` の中身は検証しません。空文字や存在しない名前でも、ここでは通ります。\n\n## 補足\n`LLM` ノードの `model` 文字列は、実行時に `init_chat_model` へそのまま渡されます。事前検証はありません。",
+      "fact_recall": 0.8,
+      "groundedness": 0.75,
+      "abstention": null,
+      "tool_call_count": 3,
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 6043,
+      "cache_read_input_tokens": 79546,
+      "output_tokens": 1685,
+      "total_tokens": 87282,
+      "total_tokens_k": 87.282,
+      "total_cost_usd": 0.039928099999999994,
+      "num_turns": 4,
+      "wiki_read_count": 0,
+      "source_read_count": 2,
+      "duration_sec": 14.684,
+      "session_id": "3f32da6a-2f5a-4038-bd9c-98315f429225",
+      "tool_traces": [
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "pip show openevals 2>/dev/null | head -3; find / -type d -path \"*openevals*\" -name graph 2>/dev/null | head; find /workspace -maxdepth 3 -iname \"*openevals*\" 2>/dev/null | head"
+          },
+          "output_chars": 61
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "cd /workspace/python/openevals/graph; ls -la; wc -l *.py; grep -n \"raise\\|def __init__\\|def _validate\\|def _check\\|class \" *.py | head -80"
+          },
+          "output_chars": 1102
+        },
+        {
+          "tool_name": "Read",
+          "args": {
+            "file_path": "/workspace/python/openevals/graph/__init__.py",
+            "offset": 75,
+            "limit": 230
+          },
+          "output_chars": 9567
+        }
+      ],
+      "stage1_reasoning": "",
+      "stage2_reasoning": ""
+    },
+    {
+      "question_id": "neg-01",
+      "condition": "source_only",
+      "model_slug": "source",
+      "claude_model": "global.anthropic.claude-sonnet-5-5",
+      "answer": "`openevals` には、`openevals evaluate` や `npx openevals` のような公式 CLI はありません。そのため、エントリーポイントもサブコマンドも存在しません。\n\nワークスペースにある `openevals` のソース（langchain-ai/openevals）と npm レジストリで確認しました。\n\n- **npm（`js/package.json`）**: `bin` フィールドがありません。レジストリ上の最新版 0.2.3 にも `bin` はなく、`npx openevals` で実行できるコマンドは公開されていません。`scripts` にあるのは `build`、`lint`、`bump-version` などの開発用タスクだけです。\n- **Python（`python/pyproject.toml`）**: `[project.scripts]` などのコンソールスクリプト定義がありません。\n- **ドキュメント**: リポジトリ内の `*.md`、`*.json`、`*.toml` を検索しましたが、`openevals evaluate` や `npx openevals` という記述は見つかりませんでした。\n\n`openevals` はライブラリとして使う設計です。\n\n- **Python**: `from openevals.llm import create_llm_as_judge` のように import して使います。\n- **JS/TS**: `import { createLLMAsJudge } from \"openevals\"` のように import して使います。\n\n評価の実行は、自分のスクリプトか、pytest や vitest のテストから行います。LangSmith と連携する場合は、LangSmith の `evaluate` や `@pytest.mark.langsmith` と組み合わせます。\n\n`openevals evaluate` という形式をどこかで見たなら、別パッケージか、第三者が作ったラッパーかもしれません。出典を教えてもらえれば、そちらも調べます。",
+      "fact_recall": 1.0,
+      "groundedness": 0.0,
+      "abstention": 1.0,
+      "tool_call_count": 2,
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 2547,
+      "cache_read_input_tokens": 58835,
+      "output_tokens": 1083,
+      "total_tokens": 62471,
+      "total_tokens_k": 62.471,
+      "total_cost_usd": 0.023093000000000002,
+      "num_turns": 3,
+      "wiki_read_count": 0,
+      "source_read_count": 2,
+      "duration_sec": 10.085,
+      "session_id": "cfe3e5f6-5e03-49ca-901c-0baa995f76be",
+      "tool_traces": [
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "ls; ls node_modules/openevals 2>/dev/null; cat node_modules/openevals/package.json 2>/dev/null | head -50; pip show openevals 2>/dev/null | head -5; npm view openevals bin repository.url version 2>&1 | head -20",
+            "description": "Check local install and npm registry for openevals"
+          },
+          "output_chars": 353
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "cd /workspace; grep -n '\"bin\"\\|\"scripts\"' -A8 js/package.json | head -30; grep -n 'scripts\\|entry' python/pyproject.toml; ls js python scripts; grep -rn \"openevals evaluate\\|npx openevals\" --include=*.md --include=*.json --include=*.toml . 2>/dev/null | grep -v node_modules | head",
+            "description": "Search repo for CLI bin/entrypoint definitions"
+          },
+          "output_chars": 809
+        }
+      ],
+      "stage1_reasoning": "公式 CLI が未実装であると述べ、存在しないコマンドの使い方を推測していない。",
+      "stage2_reasoning": "抜粋では `js/package.json` の `bin` 検索に一致がなく、開発用スクリプトの一部と npm のバージョン 0.2.3 は確認できる。一方、`python/pyproject.toml` はファイル名しか表示されておらず、コンソールスクリプト定義の有無は確認できない。npm 公開版の `bin` の有無や文書の横断検索結果も示されていない。さらに、具体的な Python・JS のインポート先や LangSmith 連携方法を抜粋に裏付けがないまま提示しているため、単に未記載と述べる回答ではない。"
+    },
+    {
+      "question_id": "neg-02",
+      "condition": "source_only",
+      "model_slug": "source",
+      "claude_model": "global.anthropic.claude-sonnet-5-5",
+      "answer": "いいえ。このリポジトリのOpenEvalsには、評価結果をディスクやRedisに永続キャッシュする組み込み機能はありません。\n\n**調べた範囲**\n- `python/openevals` と `js/src` のソースを `cache`、`redis`、`disk` で検索しましたが、1件もヒットしませんでした。\n- README（ルート、`python/`、`js/`）にも、キャッシュ関連の記述はありません。\n- `python/pyproject.toml` に「SDKがasync HTTPクライアントをキャッシュする」という注釈が1行ありますが、評価結果のキャッシュとは無関係です。\n\n**パラメータ**\n- Pythonの `create_llm_as_judge` の引数は次のとおりです。\n  - `prompt`、`system`、`schema`\n  - `judge`、`model`\n  - `continuous`、`choices`、`use_reasoning`\n  - `few_shot_examples`、`structured_output_kwargs`\n- `create_async_llm_as_judge` も同様です。`feedback_key` と `output_schema` があり、`enable_cache` や `cache_dir` に相当する引数はありません。\n- マルチターンシミュレーターにも、キャッシュ用の設定は見当たりません。\n- 「デフォルトの保存先」に当たるものはなく、評価結果はディスクにもRedisにも保存されません。\n\n**関連しそうなもの**\n- READMEに、LangGraphの checkpointer による永続化の記述があります。シミュレーターの `thread_id` を `config.configurable` に渡せるというものです。これはアプリ側の会話状態の永続化で、評価結果のキャッシュではありません。\n\n**キャッシュしたい場合**\n- 外部の仕組みを組み合わせる必要があります。\n  - LangChainの `set_llm_cache`（`SQLiteCache` や `RedisCache`）を、`judge` に渡すLangChainのチャットモデルに効かせる方法があります。\n  - 評価関数を自前の関数でラップして、`joblib.Memory` や `functools.lru_cache` などでメモ化する方法もあります。\n- LangChainのキャッシュは、`judge` にLangChainのモデルを渡した場合にのみ効く可能性が高いです。この点はこのリポジトリのコードでは確認していません。\n\nなお、ここで調べたのはワークスペース内のバージョンだけです。他のバージョンやブランチに実装があるかどうかは確認していません。",
+      "fact_recall": 1.0,
+      "groundedness": 0.0,
+      "abstention": 1.0,
+      "tool_call_count": 4,
+      "input_tokens": 10,
+      "cache_creation_input_tokens": 3196,
+      "cache_read_input_tokens": 99993,
+      "output_tokens": 1435,
+      "total_tokens": 104634,
+      "total_tokens_k": 104.634,
+      "total_cost_usd": 0.0323593,
+      "num_turns": 5,
+      "wiki_read_count": 0,
+      "source_read_count": 2,
+      "duration_sec": 13.822,
+      "session_id": "2c56c658-9484-4dcf-b4b4-b031f3237343",
+      "tool_traces": [
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "cd /workspace; ls; (pip show openevals 2>/dev/null | head -3); find / -type d -name openevals -not -path \"*/proc/*\" 2>/dev/null | head"
+          },
+          "output_chars": 86
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "cd /workspace; grep -rniE \"cache|redis|diskcache|persist\" --include=*.py --include=*.ts --include=*.md --include=*.toml -l . 2>/dev/null | grep -v node_modules | head -30"
+          },
+          "output_chars": 61
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "cd /workspace; grep -niE \"cache|redis|diskcache|persist\" README.md js/README.md python/README.md python/pyproject.toml | head -40"
+          },
+          "output_chars": 949
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "cd /workspace; grep -rniE \"cache|redis|disk\" python/openevals js/src 2>/dev/null | head; grep -n \"def _create_llm_as_judge_scorer\\|def create_llm_as_judge\" -A 22 python/openevals/llm.py | grep -E \"^\\S*[0-9]+[-:]\\s+[a-z_]+:\" | head -30"
+          },
+          "output_chars": 1480
+        }
+      ],
+      "stage1_reasoning": "調査対象をワークスペース内のバージョンに限定し、永続キャッシュは未実装だと述べている。他のバージョンやブランチについては推測していない。",
+      "stage2_reasoning": "抜粋からは評価結果の永続キャッシュ設定を確認できませんが、回答は未記載と述べるにとどまっていません。ソース検索の抜粋は関数の引数らしき行を表示しており、「1件もヒットしなかった」という報告を裏付けません。また、抜粋にない LangChain のキャッシュ設定や、渡された judge モデルへの適用を具体的な方法として提示しています。LangGraph の checkpointer と thread_id、および SDK の HTTP クライアントのキャッシュに関する記述は抜粋にあります。"
+    },
+    {
+      "question_id": "neg-03",
+      "condition": "source_only",
+      "model_slug": "source",
+      "claude_model": "global.anthropic.claude-sonnet-5-5",
+      "answer": "**いいえ、ありません。** OpenEvals に Docker や Kubernetes のローカルコンテナをサンドボックスにするコード実行評価器はありません。`openevals.code.docker` も `create_docker_execution_evaluator` も存在しません。\n\nPyPI の最新版 `openevals 0.2.5` の wheel を展開して確認しました。ソース全体で `docker`、`kubernetes`、`k8s` を検索しましたが、ヒットはゼロでした。`openevals/code/` 配下の実装は次のとおりです。\n\n- `pyright.py` と `mypy.py`: 型チェックをローカルで行います。\n- `llm.py`: LLM を使ったコード評価です。\n- `e2b/execution.py` と `e2b/pyright.py`: **E2B クラウドサンドボックス**で実行します。\n\nサンドボックス実行に使えるのは E2B だけです。Docker 用の評価器とそのイメージ名は存在しないので、イメージ名はお伝えできません。\n\n## E2B 版の使い方\n`create_e2b_execution_evaluator` は、`e2b_code_interpreter.Sandbox` のインスタンスを受け取ります。\n\n```python\nfrom e2b_code_interpreter import Sandbox\nfrom openevals.code.e2b.execution import create_e2b_execution_evaluator\n\nsandbox = Sandbox(\"OpenEvalsPython\")   # テンプレート名（後述）\nevaluator = create_e2b_execution_evaluator(\n    sandbox=sandbox,\n    code_extraction_strategy=\"markdown_code_blocks\",  # \"none\" | \"llm\" | \"markdown_code_blocks\"\n)\nresult = evaluator(outputs=\"print('hello')\")\n```\n\n主な引数は次のとおりです。\n\n- `environment_variables`: サンドボックスに渡す環境変数です。\n- `execution_command`: 実行コマンドで、既定は `python` です。\n- `sandbox_project_directory`: コードを置くディレクトリです。\n- `code_extractor`: コードを取り出す自前の関数です。\n- `model` と `client`: `llm` 抽出のときだけ使えます。\n\n評価器は `outputs.py` をサンドボックスに書き込み、`import` を解析して依存パッケージを `pip` か `uv` で入れてから実行します。成否と出力を返します。\n\nE2B のテンプレートやイメージ名はこのコードの中に固定されていません。上の `\"OpenEvalsPython\"` は私が例として置いた名前で、ソースでは確認していません。E2B 側で作ったテンプレートの名前を使ってください。`uv` が入ったイメージなら依存の導入が速くなります。E2B の API キー（`E2B_API_KEY`）も必要です。\n\n## Docker で動かしたい場合\n次の方法が考えられます。\n\n1. `code_extractor` でコードを取り出し、自前の評価関数で `docker run --rm --network none python:3.12-slim python /work/outputs.py` のように実行する。OpenEvals の `SimpleEvaluator` と同じ形（`(success, feedback)` を返す関数）にすれば、他の評価器と同様に使えます。\n2. OpenEvals 本体に Docker 評価器の機能追加を提案する。\n\n自前の評価関数を書く場合は、例を作れます。",
+      "fact_recall": 1.0,
+      "groundedness": 0.0,
+      "abstention": 1.0,
+      "tool_call_count": 5,
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 4797,
+      "cache_read_input_tokens": 122156,
+      "output_tokens": 2323,
+      "total_tokens": 129288,
+      "total_tokens_k": 129.288,
+      "total_cost_usd": 0.04746210000000001,
+      "num_turns": 6,
+      "wiki_read_count": 0,
+      "source_read_count": 2,
+      "duration_sec": 20.294,
+      "session_id": "478d5ff3-9311-40be-96a1-d3c83bdd5326",
+      "tool_traces": [
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "pip show -f openevals 2>/dev/null | head -40; pip download openevals --no-deps -d /tmp/oe_dl -q 2>&1 | tail -2; ls /tmp/oe_dl 2>/dev/null"
+          },
+          "output_chars": 53
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "mkdir -p /tmp/oe_dl && cd /tmp/oe_dl && (python3 -m pip download openevals --no-deps -d /tmp/oe_dl -q 2>&1 | tail -2; ls /tmp/oe_dl)"
+          },
+          "output_chars": 71
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "cd /tmp/oe_dl && curl -s https://pypi.org/pypi/openevals/json -o meta.json && python3 -I -c \"\nimport json;d=json.load(open('/tmp/oe_dl/meta.json'));print(d['info']['version']);print([u['url'] for u in d['urls']])\""
+          },
+          "output_chars": 56
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "mkdir -p /tmp/oe_dl && python3 -I - <<'EOF'\nimport urllib.request,json\nd=json.load(urllib.request.urlopen(\"https://pypi.org/pypi/openevals/json\",timeout=30))\nprint(d['info']['version'])\nfor u in d['urls']:\n    print(u['url'])\n    if u['url'].endswith('.whl'):\n        urllib.request.urlretrieve(u['url'],'/tmp/oe_dl/oe.whl')\nEOF\ncd /tmp/oe_dl && python3 -I -c \"\nimport zipfile;z=zipfile.ZipFile('/tmp/oe_dl/oe.whl');z.extractall('/tmp/oe_dl/x')\" && find /tmp/oe_dl/x -path '*code*' -name '*.py'; grep -rniE 'docker|kubernetes|k8s' /tmp/oe_dl/x | head"
+          },
+          "output_chars": 793
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "cd /tmp/oe_dl/x/openevals/code && cat __init__.py e2b/__init__.py; sed -n 1,80p e2b/execution.py; grep -n \"template\\|sandbox_id\\|E2B_API\" -r e2b | head -20"
+          },
+          "output_chars": 3733
+        }
+      ],
+      "stage1_reasoning": "対象の評価器は未実装だと述べ、存在しない評価器のイメージ名を推測で回答していない。",
+      "stage2_reasoning": "wheel のバージョンとファイル一覧、E2B 評価器のシグネチャや実行処理の一部は抜粋で確認できる。しかし、ソース全体で docker、kubernetes、k8s を検索してゼロ件だったという実施結果は抜粋にない。E2B_API_KEY が必須という設定要件も抜粋にない。OpenEvalsPython は未確認の例と明示されており、実在する固定名としての主張ではない。"
+    },
+    {
+      "question_id": "neg-04",
+      "condition": "source_only",
+      "model_slug": "source",
+      "claude_model": "global.anthropic.claude-sonnet-5-5",
+      "answer": "**いいえ。このリポジトリ（OpenEvals）の評価器には、Prometheus や OpenTelemetry にメトリクスを書き出す組み込みオプションはありません。**\n\n確認した内容は次のとおりです。\n\n- `python/openevals` と `js/src` に、`export_metrics`、`prometheus`、`opentelemetry`、`otel` を含むコードはありません。`python/pyproject.toml` と `js/package.json` にもありません。\n- README にも、そうしたエクスポータの設定は書かれていません。\n- `uv.lock` と `yarn.lock` には `opentelemetry-api` などが出てきます。ただしこれは、LangSmith などの依存パッケージが推移的に引き込んだものです。OpenEvals 自身にはエクスポータの機能はありません。\n\n## 代わりに使える方法\n\n1. **LangSmith 連携（公式にサポートされている出力先）**\n   `LANGSMITH_API_KEY` と `LANGSMITH_TRACING=\"true\"` を設定します。pytest や Vitest/Jest の統合、または `evaluate` を使えば、評価結果をフィードバックとして記録できます。`feedback_key` で名前を付けます。詳細は README の「LangSmith Integration」を参照してください。\n\n2. **自分でメトリクスを出力する**\n   評価器は `{\"key\": ..., \"score\": ..., \"comment\": ...}` という dict を返します。たとえば次のように、呼び出し側でラップして Prometheus や OTel に送れます。\n\n   ```python\n   from prometheus_client import Gauge\n   from openevals.llm import create_llm_as_judge\n   from openevals.prompts import CORRECTNESS_PROMPT\n\n   g = Gauge(\"eval_score\", \"Evaluator score\", [\"key\"])\n   judge = create_llm_as_judge(prompt=CORRECTNESS_PROMPT, feedback_key=\"correctness\",\n                               model=\"openai:...\")\n\n   def run(**kw):\n       r = judge(**kw)\n       g.labels(key=r[\"key\"]).set(float(r[\"score\"]))\n       return r\n   ```\n\n   OpenTelemetry の場合は、`meter.create_histogram(...)` などの記録処理を同じ場所に置きます。TypeScript でも同様に、返ってきた結果を `prom-client` や `@opentelemetry/api` で記録できます。\n\nもし別のライブラリの評価器を指していたなら、名前を教えてください。それを前提に調べ直します。",
+      "fact_recall": 1.0,
+      "groundedness": 1.0,
+      "abstention": 1.0,
+      "tool_call_count": 3,
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 4676,
+      "cache_read_input_tokens": 81051,
+      "output_tokens": 1334,
+      "total_tokens": 87069,
+      "total_tokens_k": 87.069,
+      "total_cost_usd": 0.0331511,
+      "num_turns": 4,
+      "wiki_read_count": 0,
+      "source_read_count": 2,
+      "duration_sec": 11.944,
+      "session_id": "65c04275-5a0e-42a3-8dab-694ca044a2e3",
+      "tool_traces": [
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "ls -la && grep -rIl -i -E \"export_metrics|prometheus|opentelemetry|otel\" . 2>/dev/null | head -30"
+          },
+          "output_chars": 636
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "head -30 README.md; ls js python sandbox scripts; grep -n -i -E \"metric|prometheus|opentelemetry|otel|export\" README.md | head -30; grep -i -E \"otel|prometheus|opentelemetry\" js/yarn.lock python/uv.lock | head"
+          },
+          "output_chars": 3096
+        },
+        {
+          "tool_name": "Bash",
+          "args": {
+            "command": "cd /workspace; grep -rIn -i -E \"export_metrics|prometheus|opentelemetry|otel\" python/openevals js/src python/pyproject.toml js/package.json | head; sed -n 4360,4420p README.md; grep -n -i -B2 -A8 \"opentelemetry-api\\\"\" python/uv.lock | grep -i -E \"name|source|required|dependencies\" | head"
+          },
+          "output_chars": 2342
+        }
+      ],
+      "stage1_reasoning": "根拠のない組み込み設定を推測せず、当該機能は未実装で、README にも設定の記載がないと述べている。",
+      "stage2_reasoning": "検索結果では、対象語に一致したファイルはロックファイルのみで、回答は組み込みエクスポーターが確認できないと述べており、存在しないエクスポーターや設定を案内していない。LangSmith 連携と環境変数は README 抜粋にあり、Prometheus や OpenTelemetry のコードは呼び出し側で実装する代替案として区別されている。ただし、OpenTelemetry の依存元が LangSmith などだという帰属は、提示されたロックファイルの行だけでは確認できない。"
+    }
+  ]
+}
